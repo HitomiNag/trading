@@ -108,6 +108,11 @@ table.cmp td.hl{background:#fdecea;color:var(--ng);font-weight:700}
 }
 </style>
 <style>
+.no{display:inline-block;min-width:28px;height:28px;line-height:28px;text-align:center;border-radius:14px;background:#222;color:#fff;font-size:15px;font-weight:700;margin-right:6px;padding:0 4px;vertical-align:1px}
+.done-doc{background:#fff8e1;border:2px solid #e0a800;border-radius:10px;padding:12px 14px;margin:12px 0}
+.done-doc b{font-size:19px;color:#8a5a00}
+.done-doc p{margin:4px 0 8px;font-size:16px}
+.done-doc button{background:#c05a00}
 .stop{background:#1a5fb4;color:#fff;border-radius:10px;padding:12px 14px;margin:12px 0;font-weight:700;font-size:18px;text-align:center}
 .stop small{display:block;font-weight:400;font-size:15px;color:#dce8f7;margin-top:2px}
 .tag.nt{background:#fff;color:#1a5fb4;border:1px dashed #1a5fb4}
@@ -121,6 +126,8 @@ table.cmp td.hl{background:#fdecea;color:var(--ng);font-weight:700}
 .prev h2{font-size:17px;margin:0 0 6px}
 .prev ol{margin:0;padding-left:1.4em;font-size:15px}
 .sheet .lbl{font-size:12.5px}
+.sheet .lbl td{padding:1px 6px}
+.sheet .qt{font-size:12.5px}.sheet .qt td{padding:2px 6px;line-height:1.4}
 .sheet h4{font:600 14px/1.3 Arial,"Hiragino Sans",sans-serif;margin:10px 0 2px}
 .sheet .sm{font-size:12px}
 </style></head><body><main>
@@ -174,6 +181,7 @@ table.cmp td.hl{background:#fdecea;color:var(--ng);font-weight:700}
 <div id="pvs"></div>
 <button id="print" style="margin-top:8px;width:100%">2ページPDFで保存（印刷 → PDFに保存）</button>
 <div class="msg" id="pm"></div>
+<button class="g w" id="back" style="margin-top:8px">↑ ④の続きに戻る</button>
 </section>
 
 <details class="card" id="help"><summary style="cursor:pointer;font-weight:700">困ったとき</summary>
@@ -248,11 +256,12 @@ function steps(){return [
  /* 2 */ {sec:'日本語ラベル',nt:1,q:'日本語ラベル（食品表示）の欄　話を聞きながら、1行ずつ進める',
   walk:[['①','名称','','みかん・シラップづけ（ライト）','「みかん」の次に、充てん液の種類'],
         ['②','原材料名','','みかん、砂糖／酸味料','「／」のあとは添加物'],
-        ['③','内容総量・固形量','','425 g・234 g','缶詰は2つとも書く'],
-        ['④','賞味期限','','缶底に記載','工場で缶に刻印する'],
-        ['⑤','保存方法','','直射日光を避け、常温で保存',''],
-        ['⑥','原産国名','','中国','作った国'],
-        ['⑦','輸入者','','あなたの会社の名前と住所','次の問いで確かめる']],
+        ['③','内容総量','','425 g','シラップも入れた、缶の中身全部'],
+        ['④','固形量','','234 g','みかんだけの重さ。缶詰は③と④の両方を書く'],
+        ['⑤','賞味期限','','缶底に記載','工場で缶に刻印する'],
+        ['⑥','保存方法','','直射日光を避け、常温で保存',''],
+        ['⑦','原産国名','','中国','作った国'],
+        ['⑧','輸入者','','あなたの会社の名前と住所','次の問いで確かめる']],
   m:'日本で売る食品には、食品表示法にもとづく日本語の表示が必要です。輸入品は「原産国名」と「輸入者」を書きます。ラベルの中身は輸入者が作り、責任を持ちます（表示は授業用の例です）。'},
  /* 3 */ ch({sec:'日本語ラベル',nt:1,q:'ラベルの「輸入者」の欄に書くのは？',how:'',
   c:['あなたの会社の名前と住所','ORANGE HARBOR FOODS（売り手）','上海の工場'],a:0,
@@ -361,6 +370,8 @@ function labelHtml(full){
  var w=ok[2]||full;
  return '<div class="lbl"><table>'+row('名称','みかん・シラップづけ（ライト）',w)+row('原材料名','みかん、砂糖／酸味料',w)+row('内容総量','425 g',w)+row('固形量','234 g',w)+row('賞味期限','缶底に記載',w)+row('保存方法','直射日光を避け、常温で保存',w)+row('原産国名','中国',w)+row('輸入者',esc(c||'（会社名）')+'<br>'+esc(a||'（住所）'),ok[3]||full)+'</table></div>';
 }
+function docHtml(tab,title,body){return '<div class="done-doc"><b>📄 '+title+'</b><p>'+body+'</p><button class="w" data-doc="'+tab+'">下にスクロールして、書類を見てみよう</button></div>'}
+var DOCS={3:[0,'書類になった！　品質要求書と日本語ラベル','選んできた基準とラベルが、売り手に送る書類（PDF ①）になっています。あなたの会社名と住所も入っています。'],20:[1,'今日の書類がそろった！','② の下に「支払いと原価のメモ」も入りました。①②の2ページが、今日あなたが作った書類です。']};
 function stopHtml(t){return '<div class="stop">ここまで。前のスクリーンを見てください<small>'+t+'</small></div>'}
 var STOPS={10:'答え合わせのあと、銀行（先生）が審査します',15:'答え合わせで、前を見ます',20:'答え合わせのあと、PDF を保存します'};
 function footItems(){return [
@@ -379,7 +390,7 @@ function renderSteps(){
   if(i===LOCK_AT)box.appendChild(lockEl());
   var d=document.createElement('div'),dn=ok[i],isCur=(i===c&&!blocked);d.className='step'+(dn?' done':(!isCur?' lock':''));
   var tg=s.nt?'<span class="tag nt">聞いて選ぶ｜'+s.sec+'</span>':'<span class="tag wk">▶ '+s.sec+'</span>';
-  var head='<div class="qq">'+tg+esc(s.q)+'</div>';
+  var head='<div class="qq">'+noB(i<LOCK_AT?i+1:i+2)+tg+esc(s.q)+'</div>';
   var pre=((i===2||i===3)&&(dn||isCur)?labelHtml(false):'');
   if(s.walk){
    if(dn)d.innerHTML=head+walkHtml(s,i,s.walk.length)+pre+'<div class="mean"><b>意味</b>　'+esc(s.m)+'</div>';
@@ -393,6 +404,7 @@ function renderSteps(){
    else d.innerHTML=head+hw+'<p class="how2" style="font-weight:700;color:#1d4f9e;margin:2px 0 6px">入力のしかた：'+s.cur+' ＿＿（通貨は数字の前）</p><div class="row"><input id="in" inputmode="text" autocomplete="off" placeholder="'+s.cur+' ＿＿"><button id="go">答える</button></div><div class="msg" id="ms"></div><div class="hint" id="ht">'+esc(s.hint)+'</div><button class="g" id="hb" style="margin-top:8px">ヒント</button>';
   }else d.innerHTML=head;
   box.appendChild(d);
+  if(dn&&DOCS[i]){var dc=document.createElement('div');dc.innerHTML=docHtml(DOCS[i][0],DOCS[i][1],DOCS[i][2]);box.appendChild(dc.firstChild)}
   if(s.stop&&dn){var st=document.createElement('div');st.innerHTML=stopHtml(STOPS[i]||'');box.appendChild(st.firstChild)}
  });
  if(c>=N){var e=document.createElement('div');e.className='foot';e.innerHTML='<h3>今日の足あと（あなたがやったこと）</h3><ol>'+footItems().map(function(x){return '<li>'+esc(x[1])+'</li>'}).join('')+'</ol><p class="how2" style="margin:8px 0 0">この足あとは、PDF の1ページ目にも載ります。次回（第11回）は、ここから始まります。</p>';box.appendChild(e)}
@@ -404,14 +416,16 @@ function renderSteps(){
    else{$('go').onclick=check;var inp=$('in');
     inp.addEventListener('keydown',function(e){if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter'){e.preventDefault();check()}});
     inp.addEventListener('input',function(){var m=$('ms');if(m){m.className='msg';m.textContent=''}})}}}
+ box.querySelectorAll('[data-doc]').forEach(function(b){b.onclick=function(){tab=+b.dataset.doc;renderDocs();$('tabs').scrollIntoView({behavior:'smooth',block:'start'})}});
  var w=$('wd');if(w){$('nx').onclick=openGo;w.addEventListener('keydown',function(e){if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter')openGo()})}
 }
+function noB(n){return '<span class="no">'+n+'</span>'}
 function issuedHtml(){return '<span class="stamp"><b>ISSUED</b><small>L/C No. '+LCNO+'</small><small>2 DEC 2026　'+BANK.replace(', LTD.','')+'</small></span>'}
 function lockEl(){
  var d=document.createElement('div');
- if(go){d.className='step done';d.innerHTML='<div class="qq"><span class="tag">銀行</span>銀行が審査して、L/C を発行しました</div><div class="okbox">'+issuedHtml()+'<div style="flex:1 1 200px;font-size:16px">発行銀行：'+BANK+'<br>L/C No. '+LCNO+'<br>通知銀行を通して、ORANGE HARBOR に届きます。</div></div><div class="mean"><b>意味</b>　L/C の発行は、銀行があなたの会社に信用を与えること（与信）です。銀行が「この会社なら、代わりに払うと約束してよい」と認めました（p.90〜91）。売り手は L/C が届いてから、安心して生産と船積みの準備を始めます。</div>';return d}
+ if(go){d.className='step done';d.innerHTML='<div class="qq">'+noB(LOCK_AT+1)+'<span class="tag">銀行</span>銀行が審査して、L/C を発行しました</div><div class="okbox">'+issuedHtml()+'<div style="flex:1 1 200px;font-size:16px">発行銀行：'+BANK+'<br>L/C No. '+LCNO+'<br>通知銀行を通して、ORANGE HARBOR に届きます。</div></div><div class="mean"><b>意味</b>　L/C の発行は、銀行があなたの会社に信用を与えること（与信）です。銀行が「この会社なら、代わりに払うと約束してよい」と認めました（p.90〜91）。売り手は L/C が届いてから、安心して生産と船積みの準備を始めます。</div>'+docHtml(1,'L/C 開設依頼書に ISSUED の印！','あなたが書いた依頼書（PDF ②）に、銀行の ISSUED の印が押されました。');return d}
  var ready=ok.slice(0,LOCK_AT).every(Boolean);d.className='lockcard'+(ready?'':' step lock');
- d.innerHTML='<div class="qq">銀行の審査：先生（発行銀行）が「発行します」と言うと、合言葉が出ます</div>'+(ready?'<p class="how2">銀行（先生）に依頼書を見せてください。合言葉を入れてください（半角英字）。</p><div class="row"><input id="wd" autocomplete="off" placeholder="合言葉（半角英字）"><button id="nx">OK</button></div><div class="msg" id="wm"></div>':'<p class="how2">L/C 開設依頼書ができると、ここに入力欄が出ます。</p>');
+ d.innerHTML='<div class="qq">'+noB(LOCK_AT+1)+'銀行の審査：先生（発行銀行）が「発行します」と言うと、合言葉が出ます</div>'+(ready?'<p class="how2">銀行（先生）に依頼書を見せてください。合言葉を入れてください（半角英字）。</p><div class="row"><input id="wd" autocomplete="off" placeholder="合言葉（半角英字）"><button id="nx">OK</button></div><div class="msg" id="wm"></div>':'<p class="how2">L/C 開設依頼書ができると、ここに入力欄が出ます。</p>');
  return d;
 }
 function openGo(){var w=z($('wd').value).replace(/[Ａ-Ｚａ-ｚ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).trim().toLowerCase();if(w!==WORD){var m=$('wm');m.className='msg ng';m.textContent='合言葉が違います。先生（銀行）が言う言葉を、半角英字で入れてください';return}go=true;render()}
@@ -421,10 +435,10 @@ function B(x,w){x=(x==null?'':String(x)).trim();return x?esc(x):'<span class="bl
 function A(i,t,w){return ok[i]?t:B('',w||8)}
 function sheet1(){
  var c=val('company'),sg=val('signer');
- var it=[['Net content','425 g (drained weight 234 g) per can','内容総量・固形量'],['Cans','No dents, rust or swelling','へこみ・さび・膨らみなし'],['Syrup','Light syrup, Brix 14% or more and less than 18%, clear','シラップの糖度（ライト）'],['Segments','Whole segments, size M: 21–35 segments per 100 g; broken segments max. 10%','粒の大きさ・粒数（M）'],['Carton','24 cans per carton; shipping marks as instructed by the Buyer; strong enough for stacking','外箱・荷印・強さ'],['Label','Japanese label as per the Buyer\'s artwork, applied at the factory','日本語ラベルを工場で貼る'],['Inspection','Inspection before shipment; send photos to the Buyer','船積み前の検品・写真']];
+ var it=[['Net content','425 g per can','内容総量'],['Drained weight','234 g per can','固形量'],['Cans','No dents, rust or swelling','へこみ・さび・膨らみなし'],['Syrup','Light syrup, Brix 14% or more and less than 18%, clear','シラップの糖度（ライト）'],['Segments','Whole segments, size M: 21–35 segments per 100 g; broken segments max. 10%','粒の大きさ・粒数（M）'],['Carton','24 cans per carton; shipping marks as instructed by the Buyer; strong enough for stacking','外箱・荷印・強さ'],['Label','Japanese label as per the Buyer\'s artwork, applied at the factory','日本語ラベルを工場で貼る'],['Inspection','Inspection before shipment; send photos to the Buyer','船積み前の検品・写真']];
  return '<h3>QUALITY REQUIREMENTS</h3><div class="h3s">品質要求書（売り手に送る）</div>'+
  '<table class="ft"><colgroup><col style="width:20%"><col style="width:80%"></colgroup><tr><th>To</th><td>'+C.seller+'</td></tr><tr><th>From</th><td>'+B(c,14)+'　'+B(sg,12)+'</td></tr><tr><th>Date ／ Re</th><td>'+TODAY+' ／ Sales Contract No. OHF-2026-118, Canned Mandarin Oranges, 1,600 cartons</td></tr></table>'+
- '<table><colgroup><col style="width:6%"><col style="width:15%"><col style="width:55%"><col style="width:24%"></colgroup><tr><th>No.</th><th>Item</th><th>Requirement</th><th>日本語</th></tr>'+it.map(function(r,j){return '<tr><td>'+(j+1)+'</td><td>'+r[0]+'</td><td>'+(ok[1]?r[1]:B('',16))+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</table>'+
+ '<table class="qt"><colgroup><col style="width:6%"><col style="width:17%"><col style="width:49%"><col style="width:28%"></colgroup><tr><th>No.</th><th>Item</th><th>Requirement</th><th>日本語</th></tr>'+it.map(function(r,j){return '<tr><td>'+(j+1)+'</td><td>'+r[0]+'</td><td>'+(ok[1]?r[1]:B('',16))+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</table>'+
  '<h4>日本語ラベル（食品表示）の版下　※授業用の例</h4>'+labelHtml(false)+
  '<h4>今日の足あと</h4><table class="ft"><tr><td>'+footItems().map(function(x){return (x[0]?'✓ ':'□ ')+esc(x[1])}).join('<br>')+'</td></tr></table>';
 }
@@ -475,6 +489,7 @@ function render(){renderSteps();renderDocs();renderChecks();renderFlow();$('prev
 
 KEYS.forEach(function(k){$(k).addEventListener('input',function(){saveIn();renderDocs();renderChecks()})});
 $('imp').onclick=function(){var m=$('impMsg'),g=applyPrev();saveIn();render();m.className=g.length?'msg ok':'msg ng';m.textContent=g.length?'読み込みました：'+g.join('・')+'。目で確認してください。住所は自分で入れてください。':'読み込める内容がありません。手で入力するか、困ったときの「見本を入れる」を使ってください。'};
+$('back').onclick=function(){var e=document.querySelector('#steps .step:not(.done):not(.lock)')||document.querySelector('#steps .lockcard')||$('steps');e.scrollIntoView({behavior:'smooth',block:'center'})};
 $('print').onclick=function(){var old=document.title,cn=val('company').replace(/[^\w\-]+/g,'_').replace(/^_+|_+$/g,'');document.title='LC_application_'+(cn||'draft');$('pm').className='msg';$('pm').textContent='印刷画面で「PDFに保存」を選んでください（2ページ）。';try{window.print()}catch(e){$('pm').textContent='印刷画面を開けませんでした。ブラウザのメニューから印刷してください。'}setTimeout(function(){document.title=old},800)};
 function fillFrom(one){var g=0;while(g++<40){var c=ok.indexOf(false);if(c<0)break;if(c>=LOCK_AT&&!go)break;ok[c]=true;if(one)break}}
 $('h1').onclick=function(){var c=ok.indexOf(false);if(c<0)return;if(c>=LOCK_AT&&!go){$('hm').textContent='ここから先は、先生（銀行）の OK が必要です。合言葉を待ってください。';return}fillFrom(true);render();$('hm').textContent='答えを入れました。「意味」を確認してください。'};
