@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L/C 開設フォーム（第10回）</title>
+<style>
+:root{--fg:#1d2733;--sub:#5b6773;--line:#d9dee3;--ac:#1a5fb4;--ok:#1b7a3d;--ng:#b3261e;--bg:#fff;--soft:#f4f6f8;--red:#c62828}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:18px;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:22px;margin:8px 0 4px}
+h2.sec{font-size:19px;margin:20px 0 4px}
+.sub{color:var(--sub);font-size:16px;margin:0 0 12px}
+.card{background:var(--soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.card h2{font-size:17px;margin:0 0 6px}
+.card table.t{width:100%;border-collapse:collapse;font-size:17px}
+.card table.t td{padding:2px 0;vertical-align:top}.card table.t td:last-child{text-align:right;padding-left:8px}
+.f{margin:8px 0}
+.f label{display:block;font-size:15px;color:var(--sub);margin-bottom:2px}
+.f input{width:100%;font-size:18px;padding:9px 10px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--fg)}
+.two{display:flex;gap:10px;flex-wrap:wrap}.two .f{flex:1 1 220px;min-width:0}
+.offer{background:#fff;border:1px solid #888;border-radius:6px;padding:10px 12px;font:15px/1.55 Arial,"Hiragino Sans",sans-serif}
+.offer b{font-size:16px}.offer .q{color:#b3261e;font-weight:700}.offer .d{color:#555;font-size:14px}
+.flow{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 4px;font-size:14px}
+.flow span{padding:3px 8px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--sub)}
+.flow span.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+.flow span.dn{background:#e3f2e8;border-color:#b9dcc4;color:var(--ok)}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:4px;width:0;transition:width .3s}
+.step{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.step.done{background:#f3faf5;border-color:#b9dcc4}
+.step.lock{opacity:.45}
+.tag{display:inline-block;font-size:13px;color:#fff;background:var(--sub);border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.qq{font-weight:700;margin:2px 0 4px}
+.how2{color:var(--sub);font-size:16px;margin:0 0 8px}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0;font-size:20px;padding:10px;border:2px solid var(--line);border-radius:8px}
+button{font-size:18px;padding:10px 16px;border:0;border-radius:8px;background:var(--ac);color:#fff;cursor:pointer}
+button.g{background:var(--soft);color:var(--fg);border:1px solid var(--line)}
+button.o{background:#fff;color:#c05a00;border:2px solid #c05a00}
+button.w{width:100%;margin:4px 0}
+.msg{margin:8px 0 0;font-size:17px}.msg.ok{color:var(--ok);font-weight:700}.msg.ng{color:var(--ng)}
+.hint{display:none;background:#fff8e1;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:16px}
+.chs button{display:block;width:100%;margin:6px 0;text-align:left;background:#fff;color:var(--fg);border:2px solid var(--line)}
+.chk{list-style:none;padding:0;margin:0;font-size:16px}.chk li{padding:2px 0}.chk .y{color:var(--ok)}.chk .n{color:var(--ng)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tabs button{background:#fff;color:var(--ac);border:2px solid var(--ac);font-size:16px;padding:8px 12px}
+.tabs button.on{background:var(--ac);color:#fff}
+#tbar{display:none;position:sticky;top:0;z-index:9;background:#fff3cd;border:1px solid #e0c36a;border-radius:8px;padding:8px;margin:0 0 8px;font-size:14px}
+#tbar button{font-size:14px;padding:6px 10px;margin:2px}
+.mean{font-size:16px;color:#1d4f9e;background:#eef4fc;border-radius:8px;padding:6px 10px;margin-top:8px}
+.lockcard{background:#fff;border:2px dashed var(--ac);border-radius:10px;padding:14px;margin:12px 0}
+.reply{border:2px solid var(--ok);border-radius:8px;padding:10px 12px;margin:6px 0 10px;background:#fff;font:15px/1.55 Arial,"Hiragino Sans",sans-serif}
+/* 比較表（スマホ幅） */
+table.cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;margin:4px 0 4px;background:#fff}
+table.cmp th,table.cmp td{border-top:1px solid var(--line);padding:6px 3px;text-align:center}
+table.cmp th{background:var(--soft);font-weight:700}
+table.cmp td.k{text-align:left;color:var(--sub);padding-left:6px}
+table.cmp td small{font-size:12px;color:var(--sub)}
+table.cmp td.hl{background:#fdecea;color:var(--ng);font-weight:700}
+.cmpn{font-size:14px;color:var(--sub);margin:0 0 8px}
+/* 式を追う */
+.wk{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 10px;margin:6px 0}
+.wr{display:grid;grid-template-columns:28px 1fr auto;gap:6px;align-items:start;padding:7px 0;border-top:1px solid var(--line);font-size:16px}
+.wr:first-child{border-top:0}
+.wr .n{color:var(--ac);font-weight:700}
+.wr .fm{display:block;color:var(--sub);font-size:14px}
+.wr .v{font-weight:700;text-align:right;white-space:nowrap}
+.wr.off .v,.wr.off .lb{color:#aab3bc}
+.wr .why{grid-column:2/4;font-size:14px;color:#1d4f9e;background:#eef4fc;border-radius:6px;padding:4px 8px}
+.wr .why.warn{color:var(--ng);background:#fdecea;font-weight:700}
+/* 印 */
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);border-radius:8px;padding:4px 12px;transform:rotate(-8deg);font-weight:700;text-align:center;line-height:1.25;font-family:Arial,"Hiragino Sans",sans-serif;background:rgba(255,255,255,.6)}
+.stamp b{display:block;font-size:24px;letter-spacing:.2em}
+.stamp small{display:block;font-size:12px;letter-spacing:.05em}
+.okbox{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+/* 足あと */
+.foot{border:2px solid var(--ac);border-radius:10px;padding:12px 14px;margin:14px 0;background:#f7faff}
+.foot h3{margin:0 0 6px;font-size:18px}
+.foot ol{margin:0;padding-left:1.4em;font-size:16px}.foot li{margin:3px 0}
+/* 書類 */
+.pv{width:100%;overflow:hidden;margin:8px 0}
+.pv.tabhide{display:none}
+.sheet{width:794px;min-height:1123px;padding:44px 52px;background:#fff;color:#18202b;font:14px/1.55 Arial,"Hiragino Sans",sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.2),0 6px 20px rgba(0,0,0,.12);transform-origin:0 0;position:relative}
+.sheet *{box-sizing:border-box}
+.sheet h3{text-align:center;font:600 24px/1.2 Arial,"Hiragino Sans",sans-serif;letter-spacing:.1em;margin:0 0 4px}
+.sheet .h3s{text-align:center;font-size:12px;color:#444;margin:0 0 10px}
+.sheet table{width:100%;border-collapse:collapse;margin:6px 0;table-layout:fixed}
+.sheet td,.sheet th{border:1px solid #222;padding:4px 7px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.sheet th{font:600 12px/1.35 Arial,"Hiragino Sans",sans-serif;background:#eee}
+.sheet .r{text-align:right}
+.sheet .blank{display:inline-block;min-width:7em;height:1.1em;border-bottom:1px solid #888;vertical-align:baseline}
+.sheet .note{font-size:11.5px;color:#333}
+.sheet .mail table td{border:none;border-bottom:1px solid #ccc;padding:3px 4px}
+.sheet .mail .k{width:22%;color:#555}
+.sheet .ft{font-size:12.5px}.sheet .ft td{padding:2px 7px}
+.sheet .stamp b{font-size:20px}
+.sheet .rep{border:1.5px solid #1b7a3d;border-radius:4px;padding:8px 10px;margin-top:14px;font-size:13px}
+@page{size:A4;margin:10mm}
+@media print{
+ body{background:#fff}
+ main{max-width:none;padding:0}
+ main>*:not(#docs){display:none!important}
+ #docs>*:not(#pvs){display:none!important}
+ #pvs{display:block!important}
+ .pv{height:auto!important;overflow:visible!important;display:block!important;margin:0;width:auto}
+ .pv .sheet{transform:none!important;box-shadow:none;width:auto;height:auto;min-height:0;padding:4mm 6mm;overflow:visible;page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid}
+ .pv.lastp .sheet{page-break-after:auto;break-after:auto}
+}
+</style>
+<style>
+.stop{background:#1a5fb4;color:#fff;border-radius:10px;padding:12px 14px;margin:12px 0;font-weight:700;font-size:18px;text-align:center}
+.stop small{display:block;font-weight:400;font-size:15px;color:#dce8f7;margin-top:2px}
+.tag.nt{background:#fff;color:#1a5fb4;border:1px dashed #1a5fb4}
+.tag.wk{background:#1a5fb4}
+.lbl{border:1.5px solid #222;border-radius:4px;background:#fff;font:14px/1.5 "Hiragino Sans","Noto Sans JP",sans-serif;margin:6px 0}
+.lbl table{width:100%;border-collapse:collapse}
+.lbl td{border-bottom:1px solid #ccc;padding:3px 6px;vertical-align:top}
+.lbl td.k{width:30%;background:#f4f4f4;white-space:nowrap}
+.lbl tr:last-child td{border-bottom:0}
+.prev{border:2px solid #888;border-radius:10px;padding:10px 14px;margin:12px 0;background:#fafafa}
+.prev h2{font-size:17px;margin:0 0 6px}
+.prev ol{margin:0;padding-left:1.4em;font-size:15px}
+.sheet .lbl{font-size:12.5px}
+.sheet h4{font:600 14px/1.3 Arial,"Hiragino Sans",sans-serif;margin:10px 0 2px}
+.sheet .sm{font-size:12px}
+</style></head><body><main>
+<h1>L/C 開設フォーム</h1>
+<p class="sub">あなたは日本の輸入者です。今日は <b>2 December 2026</b>。<br>A 社（ORANGE HARBOR FOODS）と契約しました。契約と同時に「あれもこれも」が始まります。<br>品質要求書と日本語ラベルを作って売り手に送り、銀行に信用状（L/C）の発行を頼みます。最後に、利益を守る手を打ちます。</p>
+<div id="tbar"></div>
+<div class="flow" id="flow"></div>
+
+<div class="prev" id="prev"></div>
+
+<div class="card"><h2>① あなたの会社（輸入者）</h2>
+<button class="g w" id="imp">前回までのフォームの内容を読み込む</button>
+<div class="msg" id="impMsg"></div>
+<div class="two">
+<div class="f"><label>会社名（Applicant）</label><input id="company" autocomplete="off" placeholder="例：○○ TRADING CO., LTD."></div>
+<div class="f"><label>署名する人（名前、役職・英語）</label><input id="signer" autocomplete="off" placeholder="例：Taro Yamada, Import Manager"></div>
+</div>
+<div class="f"><label>会社の住所（日本語。ラベルの「輸入者」に載る）</label><input id="addr" autocomplete="off" placeholder="例：静岡県静岡市清水区○○町1-2-3"></div>
+</div>
+
+<div class="card"><h2>② 契約書の要点（Sales Contract No. OHF-2026-118、27 November 2026）</h2>
+<table class="t">
+<tr><td>売り手（Seller）</td><td>ORANGE HARBOR FOODS CO., LTD.<br>Shanghai, China</td></tr>
+<tr><td>商品</td><td>Canned Mandarin Oranges<br>425 g × 24 cans per carton</td></tr>
+<tr><td>数量 ／ 単価</td><td>1,600 ctn ／ USD 10.00 CFR Shimizu</td></tr>
+<tr><td>合計</td><td>USD 16,000.00</td></tr>
+<tr><td>品質</td><td>As per buyer's specifications</td></tr>
+<tr><td>船積み</td><td>by 15 January 2027（上海 → 清水）</td></tr>
+<tr><td>支払い</td><td>Irrevocable L/C at sight</td></tr>
+<tr><td>保険</td><td>To be covered by the Buyer（あなた）</td></tr>
+</table></div>
+<div class="card"><h2>③ 使う数字の表</h2>
+<table class="t">
+<tr><td>見積もりのレート（第9回）</td><td>1 USD ＝ JPY 158</td></tr>
+<tr><td>L/C の発行手数料（授業用）</td><td>円にした金額の 0.3%<br>（最低 JPY 7,000）</td></tr>
+<tr><td>電信料（授業用）</td><td>JPY 7,000</td></tr>
+<tr><td>為替予約のレート（授業用）</td><td>1 USD ＝ JPY 159</td></tr>
+<tr><td>第9回の輸入原価 ／ 卸値</td><td>JPY 2,016 ／ JPY 2,200（1ケース）</td></tr>
+<tr><td><b>端数</b></td><td><b>ドルはセントまで（四捨五入）<br>円は1円未満を切り上げ</b></td></tr>
+</table></div>
+
+<h2 class="sec">④ 契約のあとの仕事</h2>
+<p class="sub"><span class="tag nt">聞いて選ぶ</span>前のスライドの話を聞いて、答えをタップする。<br><span class="tag wk">▶ 作業</span>青いスライドが出たら、自分で考えて答える。<br>「次の行に進む」を押すと、1行ずつ進みます。</p>
+<div class="bar"><i id="pg"></i></div>
+<div id="steps"></div>
+
+<section id="docs">
+<h2 class="sec">⑤ 書類を確認して、PDFで保存</h2>
+<div class="card"><h2>提出前チェック（×があっても、PDFは保存できます）</h2><ul class="chk" id="checks"></ul></div>
+<div class="tabs" id="tabs"></div>
+<div id="pvs"></div>
+<button id="print" style="margin-top:8px;width:100%">2ページPDFで保存（印刷 → PDFに保存）</button>
+<div class="msg" id="pm"></div>
+</section>
+
+<details class="card" id="help"><summary style="cursor:pointer;font-weight:700">困ったとき</summary>
+<p class="sub" style="margin:8px 0">わからなくなったら、答えを入れてもらえます。入った答えと「意味」を読んで、確認しましょう。</p>
+<button class="w" id="h1">この問題の答えを入れる</button>
+<button class="w" id="h2">ここから最後まで、答えを入れる（銀行の OK の前までと、OK のあと）</button>
+<button class="w o" id="h3">自分でやり直す（④を最初から）</button>
+<button class="g w" id="hS">①に見本を入れる（前回までのデータがないとき）</button>
+<div class="msg" id="hm"></div></details>
+</main>
+<script>
+(function(){
+'use strict';
+var E=1e-9;
+var R=function(x,n){var p=Math.pow(10,n);return Math.round((x+E)*p)/p};
+var U=function(x){return Math.ceil(x-E)};
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var VER='boeki10-lc-v1',WORD='credit',KS=['boeki9-import-v3_in','boeki9-import-v2_in','boeki9-import-v1_in','boeki8-advice-v1_in','boeki7-otsunaka-v1_in','boeki6-docs-v1_in'];
+var KEYS=['company','signer','addr'];
+var TODAY='2 December 2026',BANK='HARBOR CITY BANK, LTD.',LCNO='HCB-LC-2612-0118';
+var C={qty:1600,unit:10,rate:158,fwd:159,feeP:0.003,feeMin:7000,cable:7000,cost9:2016,whs:2200,seller:'ORANGE HARBOR FOODS CO., LTD.'};
+var teacher=location.hash==='#teacher';
+/* 数字 */
+var tot=R(C.qty*C.unit,2),yen=tot*C.rate,fee=Math.max(U(yen*C.feeP),C.feeMin),fees=fee+C.cable,feeRaw=fees/C.qty,feeC=U(feeRaw);
+var pay159=tot*C.fwd,pay165=tot*165,pay150=tot*150,d165=pay165-pay159,d150=pay159-pay150;
+var fxC=U(C.unit*(C.fwd-C.rate)),cost=C.cost9+feeC+fxC,pr=C.whs-cost,pr1=pr*C.qty;
+var fx165=U(C.unit*(165-C.rate)),cost165=C.cost9+feeC+fx165,pr165=C.whs-cost165,pct=R(pr/C.whs*100,1);
+var LOCK_AT=11,N=21,ok=[],go=false,tab=0,S=[],wk={};
+for(var i=0;i<N;i++)ok.push(false);
+
+function z(s){return String(s==null?'':s).replace(/[０-９．，]/g,function(c){return c==='．'?'.':c==='，'?',':String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function val(k){return $(k).value.trim()}
+function nf(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function wr(k,o){try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+function saveIn(){var o={};KEYS.forEach(function(k){o[k]=$(k).value});wr(VER+'_in',o)}
+function savePg(){if(teacher)return;wr(VER+'_pg',{ok:ok,go:go});
+ if(ok[N-1])wr(VER+'_sum',{bank:BANK,lcNo:LCNO,issued:TODAY,expiry:'30 January 2027',latest:'15 January 2027',rate:C.fwd,fee:fees,cost:cost,wholesale:C.whs,profit:pr})}
+function applyPrev(){var got=[];['company','signer'].forEach(function(k){for(var i=0;i<KS.length;i++){var j=rd(KS[i]);if(j&&j[k]&&String(j[k]).trim()){$(k).value=String(j[k]).replace(/Export Manager/,'Import Manager');got.push(k==='company'?'会社名':'署名');break}}});return got}
+function loadAll(){
+ var o=rd(VER+'_in');
+ if(o){KEYS.forEach(function(k){$(k).value=o[k]||''})}else if(!teacher){var g=applyPrev();if(g.length){saveIn();$('impMsg').className='msg ok';$('impMsg').textContent='前回までのデータを読み込みました：'+g.join('・')+'。目で確認してください。住所は自分で入れてください。'}}
+ var p=rd(VER+'_pg');if(p&&Array.isArray(p.ok)&&p.ok.length===N){ok=p.ok;go=!!p.go}
+}
+/* 前回の足あと */
+function prevHtml(){
+ var s=rd('boeki9-import-v3_sum'),own=!!s;
+ if(!s)s={seller:C.seller,contract:'OHF-2026-118',date:'27 November 2026',qty:1600,total:16000,terms:'CFR Shimizu',payment:'L/C at sight',shipment:'by 15 January 2027',cost:2016,wholesale:2200,profit:184};
+ return '<h2>前回（第9回）の足あと'+(own?'':'<span style="font-weight:400;font-size:14px;color:#5b6773">（前回のデータが見つからないので、標準の契約を出しています）</span>')+'</h2><ol>'+
+ '<li>10社の上位3社を比べ、相手・実物・数量・値段・日程を確かめた</li>'+
+ '<li>'+esc(s.seller)+' から買うと決めた（輸入原価 JPY '+nf(+s.cost||2016)+'、利益 1ケース JPY '+nf(+s.profit||184)+'）</li>'+
+ '<li>Counter Offer → 契約書 '+esc(s.contract)+'（'+esc(s.date)+'）に署名：'+nf(+s.qty||1600)+' ctn、USD '+nf(+s.total||16000,2)+'、'+esc(s.terms)+'、'+esc(s.payment)+'、船積み '+esc(s.shipment)+'</li>'+
+ '<li>次にやること：品質要求書・日本語ラベル・L/C ← <b>今日はここから</b></li></ol>';
+}
+
+function ch(o){o.choice=o.c;return o}
+function steps(){return [
+ /* 0 */ ch({sec:'品質要求書',nt:1,q:'品質要求書は、何のために送る？',how:'前のスライド「品質要求書」を見る',
+  c:['買い手の基準（仕様書）を伝えて、そのとおりに作ってもらう','売り手の見本を、買い手が確かめるため','税関に出すため'],a:0,
+  ng:['','見本どおりは、輸出（第4〜5回）のとき。今度は、あなたの基準です','税関には出しません。売り手に送るものです'],
+  f:'買い手の基準を伝えて、そのとおりに作ってもらう',m:'契約は As per buyer\'s specifications（買い手の仕様書どおり）。「仕様書どおり」と書いただけでは、売り手は何をすればよいかわかりません。基準を具体的に書いて送ります（教科書 p.56〜57 品質条件）。',hint:'契約書の「品質」の欄'}),
+ /* 1 */ {sec:'品質要求書',nt:1,q:'品質要求書に書く基準　話を聞きながら、1行ずつ進める',
+  walk:[['①','内容量','1缶','内容総量 425 g／固形量 234 g','ラベルに書く数字と同じ'],
+        ['②','缶','','へこみ・さび・膨らみなし','へこんだ缶は、店に並べられない'],
+        ['③','シラップの糖度','Brix','14％以上18％未満','ラベルの「ライト」と同じ範囲。澄んでいる'],
+        ['④','粒の大きさ・粒数','100 g 中の粒数','M：21〜35粒、割れ粒は10%以下','細かく決めるほど、工場は選別の手間が増える。嫌がられ、値段に跳ね返ることも',1],
+        ['⑤','外箱','1 ctn ＝ 24缶','荷印は買い手の指示どおり','積み重ねに耐える強さ'],
+        ['⑥','日本語ラベル','','買い手の版下どおり、工場で貼る','版下＝あなたが作る原稿'],
+        ['⑦','検品','','船積みの前に検品、写真を送る','品質を確かめてから積む']],
+  m:'へこみ・ラベル・内容量は、日本のお客様が見るところです。サンプルで確かめた品質を、文書にして約束してもらいます。書いていないことは、あとで「言っていない」になります。日本には、糖度（ライト 14〜18%）や 100 g 中の粒数（L 20粒以下／M 21〜35粒／S 38粒以上）の基準があり、買い手はここまで指定します。ただ、細かいほど工場には手間で、嫌われることもある。お客様に必要な所を、はっきり書きます。'},
+ /* 2 */ {sec:'日本語ラベル',nt:1,q:'日本語ラベル（食品表示）の欄　話を聞きながら、1行ずつ進める',
+  walk:[['①','名称','','みかん・シラップづけ（ライト）','「みかん」の次に、充てん液の種類'],
+        ['②','原材料名','','みかん、砂糖／酸味料','「／」のあとは添加物'],
+        ['③','内容総量・固形量','','425 g・234 g','缶詰は2つとも書く'],
+        ['④','賞味期限','','缶底に記載','工場で缶に刻印する'],
+        ['⑤','保存方法','','直射日光を避け、常温で保存',''],
+        ['⑥','原産国名','','中国','作った国'],
+        ['⑦','輸入者','','あなたの会社の名前と住所','次の問いで確かめる']],
+  m:'日本で売る食品には、食品表示法にもとづく日本語の表示が必要です。輸入品は「原産国名」と「輸入者」を書きます。ラベルの中身は輸入者が作り、責任を持ちます（表示は授業用の例です）。'},
+ /* 3 */ ch({sec:'日本語ラベル',nt:1,q:'ラベルの「輸入者」の欄に書くのは？',how:'',
+  c:['あなたの会社の名前と住所','ORANGE HARBOR FOODS（売り手）','上海の工場'],a:0,
+  ng:['','売り手は「製造者」。日本で責任を持つのは、輸入したあなたです','工場は中国にあります。日本のお客様が問い合わせられる相手を書きます'],
+  f:'あなたの会社の名前と住所（①に入れた住所）',m:'日本のお客様から問い合わせやクレームが来たら、受けるのはあなたの会社です。ラベルに名前が載る＝責任を持つ、ということです。',hint:'日本で責任を持つのは？'}),
+ /* 4 */ ch({sec:'L/C 開設依頼',wk:1,q:'信用状発行依頼書（Application for Opening L/C）。申請者（Applicant）は？',how:'②の契約書を見る。L/C を開いてもらうのは誰？',
+  c:['あなたの会社（輸入者）','ORANGE HARBOR FOODS（輸出者）','発行銀行'],a:0,
+  ng:['','ORANGE HARBOR は L/C を受け取る側です','銀行は L/C を「発行する」側。依頼するのはあなたです'],
+  f:'あなたの会社',m:'輸入者が、自分の取引銀行に「輸出者あての L/C を発行してください」と依頼します（教科書 p.90）。',hint:'お金を払うのは？'}),
+ /* 5 */ ch({sec:'L/C 開設依頼',wk:1,q:'受益者（Beneficiary）＝ L/C で代金を受け取る人は？',how:'',
+  c:['ORANGE HARBOR FOODS CO., LTD.','あなたの会社','通知銀行'],a:0,
+  ng:['','あなたは払う側（申請者）です','通知銀行は、L/C を輸出者に届ける銀行です'],
+  f:'ORANGE HARBOR FOODS CO., LTD.',m:'名前と住所は、スペルまで契約書と合わせます。1文字違うだけで、輸出者は訂正を頼んできます（p.226〜227）。',hint:'品物を売って、お金を受け取るのは？'}),
+ /* 6 */ {sec:'L/C 開設依頼',wk:1,q:'L/C の金額（Amount）は？',how:'契約書の合計を見る',cur:'USD',a:tot,tol:.005,
+  f:'USD '+nf(tot,2),m:'L/C の金額は、契約の合計と同じにします（Invoice の 100%）。通貨も確かめます。',hint:'単価 × 数量。契約書の合計',rough:'1万ドル台'},
+ /* 7 */ ch({sec:'L/C 開設依頼',wk:1,q:'船積み期限（Latest Shipment）は？',how:'契約書の「船積み」の欄',
+  c:['15 January 2027','27 November 2026','18 January 2027'],a:0,
+  ng:['','27 November は、契約した日です','18 January は清水に着く日（予定）。L/C に書くのは「積む」期限です'],
+  f:'15 January 2027',m:'L/C の日付は3つ：発行日・船積み期限・有効期限（p.224〜227）。船積み期限は契約書と同じにします。',hint:'契約書の Shipment'}),
+ /* 8 */ ch({sec:'L/C 開設依頼',wk:1,q:'有効期限（Expiry）は？　書類は「船積み後15日以内」に出してもらう',how:'船積み期限 15 January ＋ 15日',
+  c:['30 January 2027','15 January 2027','31 December 2026'],a:0,
+  ng:['','船積み期限と同じだと、積んだあと書類を作る日がありません','船積み期限より前に切れてしまいます'],
+  f:'30 January 2027',m:'教科書の見本も、船積み期限（11月30日）の15日後が有効期限（12月15日）です（p.226〜231）。輸出者は、積んでから書類をそろえて銀行に出すまでの日数が要ります。',hint:'15 ＋ 15'}),
+ /* 9 */ ch({sec:'L/C 開設依頼',wk:1,q:'求める書類のうち、B/L（船荷証券）はどう書く？',how:'第6回：L/C 取引では、荷受人は TO ORDER',
+  c:['FULL SET OF CLEAN ON BOARD B/L MADE OUT TO ORDER AND BLANK ENDORSED, FREIGHT PREPAID, NOTIFY APPLICANT','B/L CONSIGNED TO APPLICANT, FREIGHT COLLECT','COPY OF SURRENDERED B/L'],a:0,
+  ng:['','第7回は T/T 前払いだったので記名式でした。L/C では B/L は銀行の担保。CFR なので運賃は FREIGHT PREPAID','サレンダーは、代金を受け取り済みの送金の取引で使います（第8回）。L/C では原本が要ります'],
+  f:'TO ORDER・BLANK ENDORSED・FREIGHT PREPAID・NOTIFY APPLICANT',m:'L/C では、代金を払うまで B/L は銀行の担保です。だから荷受人を決めない「指図式（TO ORDER）」にします。CFR なので運賃は前払い（FREIGHT PREPAID）。着いたら連絡が来るよう、通知先はあなた（p.228〜229）。',hint:'第6回の SI の意味カード'}),
+ /* 10 */ ch({sec:'L/C 開設依頼',wk:1,stop:1,q:'教科書の見本は、保険証券（Insurance Policy）を求めている。今回は？',how:'教科書の見本は CIF。今回は CFR Shimizu',
+  c:['求めない。保険はあなた（買い手）がかける','求める（送り状金額の 110%）','保険はかけない'],a:0,
+  ng:['','CIF なら売り手が保険をかけるので、保険証券を求めます。今回は CFR です','CFR でも、危険は上海で積んだ時点で、あなたに移ります（第9回）'],
+  f:'求めない。保険はあなたが予定保険をかける',m:'CFR では、保険は買い手。船積みの前に保険会社に予定保険を申し込み、船積通知とインボイスが届いたら確定します（第11回）。L/C で売り手に保険証券を求めると、矛盾した依頼書になります。'}),
+ /* 11 */ {sec:'手数料・相場',nt:1,q:'L/C の発行にかかるお金　式を追う',
+  walk:[['①','L/C の金額','','USD '+nf(tot,2),'契約の合計'],
+        ['②','円にする','① × 158','JPY '+nf(yen),'見積もりのレート'],
+        ['③','発行手数料','② × 0.3%（最低 7,000）','JPY '+nf(fee),'銀行に払う'],
+        ['④','電信料','','JPY '+nf(C.cable),'L/C を海外の銀行へ送る'],
+        ['⑤','合計','③ ＋ ④','JPY '+nf(fees),'1回の取引で'],
+        ['⑥','1ケースあたり','⑤ ÷ 1,600 ＝ '+R(feeRaw,3),'JPY '+nf(feeC),'円は1円未満を切り上げ']],
+  m:'手数料の率は銀行や取引で違います（地方銀行の公表例をもとにした授業用の数字）。L/C は安心な分、手数料がかかります。'},
+ /* 12 */ ch({sec:'手数料・相場',nt:1,q:'輸入者がドルを買って払うとき、銀行が使う相場は？',how:'「売り」「買い」は、銀行の立場で呼ぶ',
+  c:['売り相場（銀行がドルを売る）','買い相場（銀行がドルを買う）','仲値そのまま'],a:0,
+  ng:['','買い相場は、輸出者がドルを銀行に売るとき','仲値に、銀行の手数料が乗ります'],
+  f:'売り相場',m:'輸入者は円を払ってドルを買う＝銀行はドルを売る。だから「売り相場」（p.190）。輸出者（第4〜8回）は、受け取ったドルを銀行に売るので「買い相場」でした。',hint:'銀行から見て'}),
+ /* 13 */ ch({sec:'手数料・相場',nt:1,q:'L/C の一覧払い（at sight）で払うときの相場は？',how:'教科書 p.191',
+  c:['Acceptance Rate（電信売り相場 ＋ 書類が届くまでの金利）','TTB（電信買い相場）','Cash Selling Rate（現金の売り相場）'],a:0,
+  ng:['','TTB は買い相場。輸出者が使います','現金の外貨を買うときの相場です'],
+  f:'Acceptance Rate',m:'発行銀行は、書類が届く前に輸出地の銀行へ立て替えて払っています。その間の金利を足したのが Acceptance Rate（信用状付一覧払輸入手形決済相場）。TTS より少し高くなります（p.191、p.94〜95）。',hint:'信用状付・一覧払・輸入'}),
+ /* 14 */ {sec:'為替予約',wk:1,q:'USD 16,000.00 を払うのは1月の終わりごろ。レートが動いたら？　式を追う',
+  walk:[['①','今日、予約したら','16,000 × 159','JPY '+nf(pay159),'1月にいくらになっても、159円で払う'],
+        ['②','予約せず、165円になったら','16,000 × 165','JPY '+nf(pay165),'円安'],
+        ['③','①との差','② − ①','JPY '+nf(d165),'これだけ多く払う',1],
+        ['④','予約せず、150円になったら','16,000 × 150','JPY '+nf(pay150),'円高'],
+        ['⑤','①との差','① − ④','JPY '+nf(d150),'予約しなければ、これだけ安かった']],
+  m:'為替予約は、将来のレートを今日決める約束です（p.90〜91、p.76）。円安になっても高く払わずにすむ。かわりに、円高になっても得はしません。'},
+ /* 15 */ ch({sec:'為替予約',wk:1,stop:1,q:'あなたの会社は、為替予約をする？',how:'1ケースの利益は、第9回で JPY 184 しかなかった',
+  c:['する。原価を今日決めて、利益を守る','しない。円高になれば得をする','半分だけ払っておく'],a:0,
+  ng:['','円安で 165円になれば、利益は1ケース JPY '+nf(pr165)+' まで減ります。当てものに会社のお金を賭けない','L/C at sight なので、書類が来たときに全額払います'],
+  f:'する（159円で予約）',m:'利益が薄い取引では、為替で利益が消えます。輸入者の仕事は、レートを当てることではなく、原価を決めて利益を守ることです。'}),
+ /* 16 */ ch({sec:'払い方',nt:1,q:'書類が届いたのに、売れるまでお金が払えない。銀行に頼むのは？',how:'教科書 p.192〜193',
+  c:['輸入ユーザンス（支払いを待ってもらう）＋ T/R で貨物を借りる','売り手に「待って」とメールする','書類を受け取らずに放っておく'],a:0,
+  ng:['','売り手は、もう輸出地の銀行から代金を受け取っています','貨物が引き取れず、港で保管料がかかり続けます'],
+  f:'輸入ユーザンス（本邦ローン）＋ T/R',m:'発行銀行が支払いを猶予します（本邦ローン）。払う前は貨物は銀行の担保なので、輸入担保荷物保管証（Trust Receipt）を出して貨物を借り、売った代金で払います。'}),
+ /* 17 */ ch({sec:'払い方',nt:1,q:'L/C を使わない荷為替手形。D/P と D/A の違いは？',how:'教科書 p.188〜189',
+  c:['D/P は払って書類。D/A は手形を引き受けて書類（払うのは期日）','D/P も D/A も、払ってから書類','D/A は前払い'],a:0,
+  ng:['','D/A は、引き受ける（期日に払うと約束する）だけで、書類がもらえます','前払いは送金（T/T）。第5〜8回の輸出で使いました'],
+  f:'D/P＝支払いで書類（一覧払）、D/A＝引き受けで書類（期限付）',m:'D/P・D/A は銀行の支払い保証がありません。売り手から見ると、D/A がいちばん不安です。だから、信用の薄い新しい相手とは L/C を使います。'}),
+ /* 18 */ {sec:'原価',wk:1,q:'輸入原価を仕上げる　式を追う',
+  walk:[['①','第9回の見積もり','158円で計算','JPY '+nf(C.cost9),'課税価格・関税・諸掛り'],
+        ['②','L/C の費用','式の⑥','＋ JPY '+nf(feeC),'1ケースあたり'],
+        ['③','為替（158 → 159円）','10.00 × 1円','＋ JPY '+nf(fxC),'予約で決めたレートで払う'],
+        ['④','輸入原価（仕上げ）','① ＋ ② ＋ ③','JPY '+nf(cost),''],
+        ['⑤','利益（1ケース）','2,200 − ④','JPY '+nf(pr),'卸値の約 '+pct+'%'],
+        ['⑥','利益（コンテナ1本）','⑤ × 1,600','JPY '+nf(pr1),'この取引のもうけ'],
+        ['⑦','予約せず165円なら','10.00 × 7円 ＝ 70','利益 JPY '+nf(pr165),'利益が4割近く消える',1]],
+  m:'関税の課税価格は、税関が週ごとに決めるレートで計算するので、①のまま変えません。払うドルの分だけ、予約レートとの差を足します。'},
+ /* 19 */ ch({sec:'原価',wk:1,q:'利益 JPY '+nf(pr)+' は、卸値 JPY 2,200 の何%？（計算しないで、勘で）',how:'',
+  c:['約7%','約70%','約0.7%'],a:0,ng:['','位が違います。2,200 の1割で 220','位が違います。2,200 の1%で 22'],
+  f:'約7%（'+pct+'%）',m:'食品の卸売の会社は、ふつう売上の約2割が粗利（中小企業庁の経営指標）。そこから人件費・倉庫・配送を引くと、残るのは1%前後です。この取引は、その粗利が約7%。とても薄い。',hint:'2,200 の1割は 220'}),
+ /* 20 */ ch({sec:'原価',wk:1,stop:1,q:'薄い利益を守るために、輸入者ができることは？',how:'',
+  c:['為替予約で原価を決め、くり返しの注文と量で稼ぐ','予約せず、円高を待つ','保険をやめて、保険料を浮かせる'],a:0,
+  ng:['','円安になれば赤字に近づきます。会社のお金で当てものはしない','保険料は1ケース約2円。事故のときの損は 1本分（約320万円）です'],
+  f:'原価を決めて、量とくり返しで稼ぐ',m:'まだ原価に入れていない費用（ラベル、倉庫、配送、人件費）もあります。次の交渉で仕入れ値か卸値を見直す、量を増やす、くり返し買ってもらう。輸入者は「守って、続けて、稼ぐ」。'})
+ ];}
+var PERM={0:[1,0,2],3:[2,0,1],4:[1,2,0],5:[2,0,1],7:[1,0,2],8:[2,1,0],9:[1,0,2],10:[1,2,0],12:[1,0,2],13:[2,1,0],15:[1,0,2],16:[2,0,1],17:[1,2,0],19:[2,0,1],20:[1,2,0]};
+
+function bad(t){var m=$('ms');if(m){m.className='msg ng';m.textContent=t}}
+function parseU(t){t=z(t);var m=t.match(/-?\d[\d,]*\.?\d*|\.\d+/);if(!m)return null;var cl=function(x){return x.replace(/\s/g,'').toLowerCase().replace('$','usd').replace('¥','jpy').replace('円','jpy').replace('ドル','usd')};return {n:parseFloat(m[0].replace(/,/g,'')),pre:cl(t.slice(0,m.index)),post:cl(t.slice(m.index+m[0].length))}}
+function cur(){var c=ok.indexOf(false);return c<0?N:c}
+function check(){
+ var s=S[cur()],raw=$('in').value;if(!raw.trim())return bad('答えを入れてから「答える」を押してください');
+ var v=parseU(raw);if(!v)return bad('数字が見つかりません。例：'+s.cur+' 100');
+ var c=s.cur.toLowerCase();if(!v.pre&&!v.post)return bad('通貨がありません。数字の前に '+s.cur+' を付けてください（例：'+s.cur+' 100）');if(!v.pre&&v.post)return bad('通貨は数字の前に書きます（例：'+s.cur+' 100）');if(v.pre!==c)return bad('通貨が違います。ここは '+s.cur+' です');
+ if(Math.abs(v.n-s.a)<=s.tol+E){ok[cur()]=true;render();return}
+ if(Math.abs(v.n-19000)<.01)return bad('それは Offer の 1,900 ctn のときの合計です。契約書は 1,600 ctn');
+ var r=v.n/s.a;if([10,.1,100,.01,1000,.001].some(function(k){return Math.abs(r-k)<k*.01}))return bad('位が違います。'+(s.rough||''));
+ bad('もう一度。契約書の合計を確認してみましょう');
+}
+function answerChoice(i){var s=S[cur()];if(i===s.a){ok[cur()]=true;render();return}bad(s.ng&&s.ng[i]?s.ng[i]:'もう一度考えてみましょう')}
+function walkHtml(s,i,n){
+ return '<div class="wk">'+s.walk.map(function(r,j){var on=j<n,last=on&&(j===n-1||ok[i]);
+  return '<div class="wr'+(on?'':' off')+'"><span class="n">'+r[0]+'</span><span class="lb">'+esc(r[1])+'<span class="fm">'+(r[2]?esc(r[2]):'&nbsp;')+'</span></span><span class="v">'+(on?esc(r[3]):'？')+'</span>'+(on&&(last||r[5])&&r[4]?'<span class="why'+(r[5]?' warn':'')+'">'+esc(r[4])+'</span>':'')+'</div>'}).join('')+'</div>';
+}
+function labelHtml(full){
+ var c=val('company'),a=val('addr');
+ var row=function(k,v,on){return '<tr><td class="k">'+k+'</td><td>'+(on?v:'<span style="color:#aab3bc">＿＿＿＿</span>')+'</td></tr>'};
+ var w=ok[2]||full;
+ return '<div class="lbl"><table>'+row('名称','みかん・シラップづけ（ライト）',w)+row('原材料名','みかん、砂糖／酸味料',w)+row('内容総量','425 g',w)+row('固形量','234 g',w)+row('賞味期限','缶底に記載',w)+row('保存方法','直射日光を避け、常温で保存',w)+row('原産国名','中国',w)+row('輸入者',esc(c||'（会社名）')+'<br>'+esc(a||'（住所）'),ok[3]||full)+'</table></div>';
+}
+function stopHtml(t){return '<div class="stop">ここまで。前のスクリーンを見てください<small>'+t+'</small></div>'}
+var STOPS={10:'答え合わせのあと、銀行（先生）が審査します',15:'答え合わせで、前を見ます',20:'答え合わせのあと、PDF を保存します'};
+function footItems(){return [
+ [ok[1],'品質要求書：内容量・缶・糖度・粒数・外箱・ラベル・検品の基準を確かめた'],
+ [ok[3],'日本語ラベル：名称〜原産国名、輸入者はあなたの会社'],
+ [ok[10],'L/C 開設依頼書：USD '+nf(tot,2)+'、船積み 15 Jan 2027、有効 30 Jan 2027、B/L は TO ORDER、保険証券は求めない'],
+ [go,'銀行が審査して L/C を発行（'+LCNO+'）'],
+ [ok[13],'L/C の費用 JPY '+nf(fees)+'（1ケース JPY '+nf(feeC)+'）。払うときは売り相場（Acceptance Rate）'],
+ [ok[15],'為替予約 159円（165円なら JPY '+nf(d165)+' 多く払うところ）'],
+ [ok[17],'払えないときは輸入ユーザンス・T/R。L/C なしなら D/P・D/A'],
+ [ok[20],'輸入原価 JPY '+nf(cost)+'、利益 1ケース JPY '+nf(pr)+'（1本 JPY '+nf(pr1)+'）']]}
+function renderSteps(){
+ S=steps();var box=$('steps');box.innerHTML='';
+ var c=cur(),blocked=(c>=LOCK_AT&&!go);
+ S.forEach(function(s,i){
+  if(i===LOCK_AT)box.appendChild(lockEl());
+  var d=document.createElement('div'),dn=ok[i],isCur=(i===c&&!blocked);d.className='step'+(dn?' done':(!isCur?' lock':''));
+  var tg=s.nt?'<span class="tag nt">聞いて選ぶ｜'+s.sec+'</span>':'<span class="tag wk">▶ '+s.sec+'</span>';
+  var head='<div class="qq">'+tg+esc(s.q)+'</div>';
+  var pre=((i===2||i===3)&&(dn||isCur)?labelHtml(false):'');
+  if(s.walk){
+   if(dn)d.innerHTML=head+walkHtml(s,i,s.walk.length)+pre+'<div class="mean"><b>意味</b>　'+esc(s.m)+'</div>';
+   else if(isCur){var n=wk[i]||1;d.innerHTML=head+walkHtml(s,i,n)+'<button class="w" id="wn" style="margin-top:8px">'+(n<s.walk.length?'次の行に進む（'+n+'／'+s.walk.length+'）':'確かめた')+'</button>'}
+   else d.innerHTML=head;
+  }else if(dn)d.innerHTML=head+pre+'<div class="msg ok">'+esc(s.f)+'</div><div class="mean"><b>意味</b>　'+esc(s.m)+'</div>';
+  else if(isCur){
+   var hw=s.how?'<p class="how2">'+esc(s.how)+'</p>':'';
+   if(s.choice){var pm=PERM[i]||s.choice.map(function(_,j){return j});
+    d.innerHTML=head+pre+hw+'<div class="chs">'+pm.map(function(j){return '<button data-c="'+j+'">'+esc(s.choice[j])+'</button>'}).join('')+'</div><div class="msg" id="ms"></div>'+(s.hint?'<div class="hint" id="ht">'+esc(s.hint)+'</div><button class="g" id="hb" style="margin-top:8px">ヒント</button>':'')}
+   else d.innerHTML=head+hw+'<p class="how2" style="font-weight:700;color:#1d4f9e;margin:2px 0 6px">入力のしかた：'+s.cur+' ＿＿（通貨は数字の前）</p><div class="row"><input id="in" inputmode="text" autocomplete="off" placeholder="'+s.cur+' ＿＿"><button id="go">答える</button></div><div class="msg" id="ms"></div><div class="hint" id="ht">'+esc(s.hint)+'</div><button class="g" id="hb" style="margin-top:8px">ヒント</button>';
+  }else d.innerHTML=head;
+  box.appendChild(d);
+  if(s.stop&&dn){var st=document.createElement('div');st.innerHTML=stopHtml(STOPS[i]||'');box.appendChild(st.firstChild)}
+ });
+ if(c>=N){var e=document.createElement('div');e.className='foot';e.innerHTML='<h3>今日の足あと（あなたがやったこと）</h3><ol>'+footItems().map(function(x){return '<li>'+esc(x[1])+'</li>'}).join('')+'</ol><p class="how2" style="margin:8px 0 0">この足あとは、PDF の1ページ目にも載ります。次回（第11回）は、ここから始まります。</p>';box.appendChild(e)}
+ $('pg').style.width=(ok.filter(Boolean).length/N*100)+'%';
+ if(c<N&&!blocked){var s=S[c];
+  if(s.walk){$('wn').onclick=function(){var n=wk[c]||1;if(n<s.walk.length){wk[c]=n+1;renderSteps()}else{ok[c]=true;render()}}}
+  else{var hb=$('hb');if(hb)hb.onclick=function(){$('ht').style.display='block'};
+   if(s.choice)box.querySelectorAll('.chs button').forEach(function(b){b.onclick=function(){answerChoice(+b.dataset.c)}});
+   else{$('go').onclick=check;var inp=$('in');
+    inp.addEventListener('keydown',function(e){if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter'){e.preventDefault();check()}});
+    inp.addEventListener('input',function(){var m=$('ms');if(m){m.className='msg';m.textContent=''}})}}}
+ var w=$('wd');if(w){$('nx').onclick=openGo;w.addEventListener('keydown',function(e){if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter')openGo()})}
+}
+function issuedHtml(){return '<span class="stamp"><b>ISSUED</b><small>L/C No. '+LCNO+'</small><small>2 DEC 2026　'+BANK.replace(', LTD.','')+'</small></span>'}
+function lockEl(){
+ var d=document.createElement('div');
+ if(go){d.className='step done';d.innerHTML='<div class="qq"><span class="tag">銀行</span>銀行が審査して、L/C を発行しました</div><div class="okbox">'+issuedHtml()+'<div style="flex:1 1 200px;font-size:16px">発行銀行：'+BANK+'<br>L/C No. '+LCNO+'<br>通知銀行を通して、ORANGE HARBOR に届きます。</div></div><div class="mean"><b>意味</b>　L/C の発行は、銀行があなたの会社に信用を与えること（与信）です。銀行が「この会社なら、代わりに払うと約束してよい」と認めました（p.90〜91）。売り手は L/C が届いてから、安心して生産と船積みの準備を始めます。</div>';return d}
+ var ready=ok.slice(0,LOCK_AT).every(Boolean);d.className='lockcard'+(ready?'':' step lock');
+ d.innerHTML='<div class="qq">銀行の審査：先生（発行銀行）が「発行します」と言うと、合言葉が出ます</div>'+(ready?'<p class="how2">銀行（先生）に依頼書を見せてください。合言葉を入れてください（半角英字）。</p><div class="row"><input id="wd" autocomplete="off" placeholder="合言葉（半角英字）"><button id="nx">OK</button></div><div class="msg" id="wm"></div>':'<p class="how2">L/C 開設依頼書ができると、ここに入力欄が出ます。</p>');
+ return d;
+}
+function openGo(){var w=z($('wd').value).replace(/[Ａ-Ｚａ-ｚ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).trim().toLowerCase();if(w!==WORD){var m=$('wm');m.className='msg ng';m.textContent='合言葉が違います。先生（銀行）が言う言葉を、半角英字で入れてください';return}go=true;render()}
+
+/* 書類 */
+function B(x,w){x=(x==null?'':String(x)).trim();return x?esc(x):'<span class="blank" style="min-width:'+(w||7)+'em"></span>'}
+function A(i,t,w){return ok[i]?t:B('',w||8)}
+function sheet1(){
+ var c=val('company'),sg=val('signer');
+ var it=[['Net content','425 g (drained weight 234 g) per can','内容総量・固形量'],['Cans','No dents, rust or swelling','へこみ・さび・膨らみなし'],['Syrup','Light syrup, Brix 14% or more and less than 18%, clear','シラップの糖度（ライト）'],['Segments','Whole segments, size M: 21–35 segments per 100 g; broken segments max. 10%','粒の大きさ・粒数（M）'],['Carton','24 cans per carton; shipping marks as instructed by the Buyer; strong enough for stacking','外箱・荷印・強さ'],['Label','Japanese label as per the Buyer\'s artwork, applied at the factory','日本語ラベルを工場で貼る'],['Inspection','Inspection before shipment; send photos to the Buyer','船積み前の検品・写真']];
+ return '<h3>QUALITY REQUIREMENTS</h3><div class="h3s">品質要求書（売り手に送る）</div>'+
+ '<table class="ft"><colgroup><col style="width:20%"><col style="width:80%"></colgroup><tr><th>To</th><td>'+C.seller+'</td></tr><tr><th>From</th><td>'+B(c,14)+'　'+B(sg,12)+'</td></tr><tr><th>Date ／ Re</th><td>'+TODAY+' ／ Sales Contract No. OHF-2026-118, Canned Mandarin Oranges, 1,600 cartons</td></tr></table>'+
+ '<table><colgroup><col style="width:6%"><col style="width:15%"><col style="width:55%"><col style="width:24%"></colgroup><tr><th>No.</th><th>Item</th><th>Requirement</th><th>日本語</th></tr>'+it.map(function(r,j){return '<tr><td>'+(j+1)+'</td><td>'+r[0]+'</td><td>'+(ok[1]?r[1]:B('',16))+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</table>'+
+ '<h4>日本語ラベル（食品表示）の版下　※授業用の例</h4>'+labelHtml(false)+
+ '<h4>今日の足あと</h4><table class="ft"><tr><td>'+footItems().map(function(x){return (x[0]?'✓ ':'□ ')+esc(x[1])}).join('<br>')+'</td></tr></table>';
+}
+function sheet2(){
+ var c=val('company'),a=val('addr'),sg=val('signer');
+ var r=function(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>'};
+ return '<h3>APPLICATION FOR OPENING L/C</h3><div class="h3s">信用状発行依頼書　To: '+BANK+'（授業用・架空）　Date: '+TODAY+'</div>'+
+ '<div style="position:relative"><table class="ft"><colgroup><col style="width:27%"><col style="width:73%"></colgroup>'+
+ r('Form of credit','IRREVOCABLE DOCUMENTARY CREDIT, available by draft at sight for 100% of invoice value')+
+ r('Applicant（申請者）',A(4,esc(c||'（会社名）')+'　'+esc(a),14))+
+ r('Beneficiary（受益者）',A(5,C.seller+', Shanghai, China',14))+
+ r('Amount（金額）',A(6,'USD '+nf(tot,2)+' (U.S. DOLLARS SIXTEEN THOUSAND ONLY)',12))+
+ r('Latest shipment（船積み期限）',A(7,'15 January 2027',8))+
+ r('Expiry（有効期限）',A(8,'30 January 2027',8))+
+ r('Shipment','From Shanghai, China to Shimizu, Japan　Partial shipment: NOT ALLOWED　Transhipment: NOT ALLOWED')+
+ r('Goods','Canned Mandarin Oranges, 425 g × 24 cans, 1,600 cartons, USD 10.00 per carton CFR Shimizu, as per buyer\'s specifications, Sales Contract No. OHF-2026-118')+
+ r('Documents required','- Commercial Invoice in triplicate<br>- '+A(9,'Full set of clean on board B/L made out to order and blank endorsed, freight prepaid, notify applicant',20)+'<br>- Packing List in duplicate')+
+ r('Insurance',A(10,'To be covered by the Applicant (no insurance policy required)',16))+
+ r('Presentation','Within 15 days after shipment, but within the validity of the credit')+
+ r('Signature',B(sg,12)+'　'+B(c,12))+r('Issuing bank',go?'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>'+BANK+'<br>L/C No. '+LCNO+'</span>'+issuedHtml()+'</div>':'（銀行が審査して発行）')+'</table></div>'+
+ '<h4>支払いと原価のメモ</h4><table class="ft"><colgroup><col style="width:42%"><col style="width:58%"></colgroup>'+
+ '<tr><td>L/C の費用（発行手数料 0.3% ＋ 電信料）</td><td class="r">'+A(11,'JPY '+nf(fee)+' ＋ '+nf(C.cable)+' ＝ JPY '+nf(fees)+'（1ケース '+nf(feeC)+'）',14)+'</td></tr>'+
+ '<tr><td>払うときの相場</td><td class="r">'+A(13,'売り相場：Acceptance Rate（TTS ＋ 金利）',14)+'</td></tr>'+
+ '<tr><td>為替予約（1月渡し）</td><td class="r">'+A(15,'159円 → JPY '+nf(pay159)+'（165円なら ＋'+nf(d165)+'）',14)+'</td></tr>'+
+ '<tr><td><b>輸入原価（2,016 ＋ L/C '+feeC+' ＋ 為替 '+fxC+'）</b></td><td class="r">'+A(18,'<b>JPY '+nf(cost)+'</b>',6)+'</td></tr>'+
+ '<tr><td><b>利益（卸値 2,200 − 原価）</b></td><td class="r">'+A(18,'<b>JPY '+nf(pr)+'</b>（約 '+pct+'%、1本 '+nf(pr1)+'）。予約せず165円なら '+nf(pr165),14)+'</td></tr></table>'+
+ '<table class="ft sm"><colgroup><col style="width:16%"><col style="width:42%"><col style="width:42%"></colgroup><tr><th>払い方</th><th>書類（貨物）が手に入るとき</th><th>売り手から見た安心</th></tr>'+
+ '<tr><td>前払い（T/T）</td><td>先に払う。品物は来るまで不安</td><td>いちばん安心（第5〜8回）</td></tr>'+
+ '<tr><td>L/C at sight</td><td>発行銀行に払って書類</td><td>銀行が支払いを約束</td></tr>'+
+ '<tr><td>D/P</td><td>手形を払って書類（一覧払）</td><td>銀行の約束なし</td></tr>'+
+ '<tr><td>D/A</td><td>手形を引き受けて書類（期限付）</td><td>いちばん不安</td></tr></table>'+
+ '<div class="note">手数料・予約レート・L/C No.・銀行名は授業用。払えないときは輸入ユーザンス（本邦ローン）と T/R（p.192〜193）。</div>';
+}
+function renderDocs(){
+ var hs=[sheet1(),sheet2()];
+ $('pvs').innerHTML=hs.map(function(h,i){return '<div class="pv'+(i!==tab?' tabhide':'')+(i===1?' lastp':'')+'"><div class="sheet">'+h+'</div></div>'}).join('');
+ $('tabs').innerHTML=['① 品質要求書・ラベル','② L/C 開設依頼書'].map(function(t,i){return '<button data-t="'+i+'" class="'+(i===tab?'on':'')+'">'+t+'</button>'}).join('');
+ $('tabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){tab=+b.dataset.t;renderDocs()}});fit();
+}
+function fit(){document.querySelectorAll('.pv').forEach(function(pv){var sh=pv.firstElementChild,w=pv.clientWidth;if(!w)return;var k=Math.min(1,w/794);sh.style.transform=k<1?'scale('+k+')':'';pv.style.height=k<1?Math.ceil(sh.offsetHeight*k)+'px':''})}
+window.addEventListener('resize',fit);
+function all(a,b){return ok.slice(a,b).every(Boolean)}
+function renderFlow(){var st=[['品質要求書',all(0,2)],['日本語ラベル',all(2,4)],['L/C 開設依頼',all(4,11)],['銀行の OK',go],['手数料・相場',all(11,14)],['為替予約',all(14,16)],['払い方',all(16,18)],['原価',all(18,21)]];var on=st.findIndex(function(x){return !x[1]});
+ $('flow').innerHTML=st.map(function(x,i){return '<span class="'+(x[1]?'dn':(i===on?'on':''))+'">'+(x[1]?'✓ ':'')+x[0]+'</span>'}).join('<span style="border:0;background:none;padding:3px 0">→</span>')}
+function renderChecks(){var L=[];function add(c,t){L.push('<li class="'+(c?'y':'n')+'">'+(c?'○ ':'× ')+t+'</li>')}
+ add(!!val('company')&&!!val('signer'),'会社名と署名する人が入っている');add(!!val('addr'),'住所が入っている（ラベルの輸入者）');add(all(0,4),'品質要求書と日本語ラベルを確かめた');add(all(4,11),'L/C 開設依頼書が埋まっている');add(go,'銀行が L/C を発行した');add(all(11,21),'手数料・為替予約・原価まで出した');$('checks').innerHTML=L.join('')}
+function render(){renderSteps();renderDocs();renderChecks();renderFlow();$('prev').innerHTML=prevHtml();savePg()}
+
+KEYS.forEach(function(k){$(k).addEventListener('input',function(){saveIn();renderDocs();renderChecks()})});
+$('imp').onclick=function(){var m=$('impMsg'),g=applyPrev();saveIn();render();m.className=g.length?'msg ok':'msg ng';m.textContent=g.length?'読み込みました：'+g.join('・')+'。目で確認してください。住所は自分で入れてください。':'読み込める内容がありません。手で入力するか、困ったときの「見本を入れる」を使ってください。'};
+$('print').onclick=function(){var old=document.title,cn=val('company').replace(/[^\w\-]+/g,'_').replace(/^_+|_+$/g,'');document.title='LC_application_'+(cn||'draft');$('pm').className='msg';$('pm').textContent='印刷画面で「PDFに保存」を選んでください（2ページ）。';try{window.print()}catch(e){$('pm').textContent='印刷画面を開けませんでした。ブラウザのメニューから印刷してください。'}setTimeout(function(){document.title=old},800)};
+function fillFrom(one){var g=0;while(g++<40){var c=ok.indexOf(false);if(c<0)break;if(c>=LOCK_AT&&!go)break;ok[c]=true;if(one)break}}
+$('h1').onclick=function(){var c=ok.indexOf(false);if(c<0)return;if(c>=LOCK_AT&&!go){$('hm').textContent='ここから先は、先生（銀行）の OK が必要です。合言葉を待ってください。';return}fillFrom(true);render();$('hm').textContent='答えを入れました。「意味」を確認してください。'};
+$('h2').onclick=function(){fillFrom(false);render();$('hm').textContent=go?'最後まで入りました。入った答えと「意味」を読んでください。':'L/C 開設依頼書まで入りました。この先は、先生（銀行）の OK のあとです。'};
+$('h3').onclick=function(){ok=ok.map(function(){return false});wk={};render();$('hm').textContent='④の最初に戻りました。（銀行の OK は、そのままです）'};
+$('hS').onclick=function(){if(!val('company'))$('company').value='SAMPLE TRADING CO., LTD.';if(!val('signer'))$('signer').value='Hanako Sato, Import Manager';if(!val('addr'))$('addr').value='静岡県静岡市清水区○○町1-2-3';saveIn();render();$('hm').textContent='見本を入れました。会社名などは、自分のものに直してください。'};
+if(teacher){var tb=$('tbar');tb.style.display='block';
+ tb.innerHTML='<b>先生用</b>　合言葉（銀行）：<b>'+WORD+'</b>　L/C USD '+nf(tot,2)+'／船積み 15 Jan 2027／有効 30 Jan 2027／手数料 '+nf(fees)+'（1ケース '+feeC+'）／予約159円 '+nf(pay159)+'（165円なら＋'+nf(d165)+'）／原価 '+nf(cost)+' 利益 '+pr+'（1本 '+nf(pr1)+'）、165円なら '+pr165+'<br><button id="tA">OK の前まで全部入れる</button> <button id="tP">OK を出す</button> <button id="tB">全部入れる</button> <button id="tC">最初から</button>';
+ $('tA').onclick=function(){for(var i=0;i<LOCK_AT;i++)ok[i]=true;render()};$('tP').onclick=function(){go=true;render()};$('tB').onclick=function(){go=true;ok=ok.map(function(){return true});render()};$('tC').onclick=function(){ok=ok.map(function(){return false});go=false;wk={};render()};}
+loadAll();render();
+})();
+</script>
+</body></html>
