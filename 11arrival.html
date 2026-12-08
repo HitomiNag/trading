@@ -353,8 +353,9 @@ function steps(){return [
         ['②','保険金額','CFR × 110%','USD '+nf(INSAMT,2),'USD 11.00 × 1,600'],
         ['③','保険料','② × 0.1%','USD '+nf(PREM,2),'1ケース約1円60銭'],
         ['④','条件','','All Risks（全危険担保）','教科書 p.194'],
-        ['⑤','船積通知が来たら','本船名・出港日を知らせる','確定保険にする','予定 → 確定（p.154）']],
-  m:'船積みの前に、本船が決まらないまま「予定保険」を申し込みます。船積通知で本船名と積んだ日がわかったら、保険会社に知らせて「確定保険」にします（p.154）。'},
+        ['⑤','船積通知が来たら','本船名・出港日を知らせる','確定保険にする','予定 → 確定（p.154）'],
+        ['⑥','確定すると','保険会社から届く','保険証券（Insurance Policy）','事故のとき、これで保険金を請求する']],
+  m:'船積みの前に、本船が決まらないまま「予定保険」を申し込みます。船積通知で本船名と積んだ日がわかったら、保険会社に知らせて「確定保険」にします（p.154）。確定すると、保険会社から保険証券（Insurance Policy）が届きます。事故のときは、これを出して保険金を請求します。'},
  /* 8 */ ch({sec:'保険',nt:1,q:'この保険は、いつから弊社の貨物を守ってくれる？',how:'CFR：危険は、上海で船に積んだ時点で買い手に移る（第9回）',
   c:['上海で船に積んだときから','上海の工場を出たときから','契約した日から'],a:0,
   ng:['','CFR では、積む前は売り手の危険です。弊社が損をする立場になるのは、積んでから','契約した日には、まだ品物は工場の中です'],
@@ -448,7 +449,7 @@ function designCartonHtml(){
  '<div class="cart front" id="cartpv">'+cartonSvg()+'</div><div class="lk">外箱は黒1色刷り。缶ラベルとちがって、色は使いません。側面のブランド名は、③で決めたもの。天面は積むと見えないので刷らない。</div><button class="w" id="dok" style="margin-top:6px">この外箱で決める</button>';
 }
 function docHtml(t,title,body){return '<div class="done-doc"><b>📄 '+title+'</b><p>'+body+'</p><button class="w" data-doc="'+t+'">下にスクロールして、書類を見てみよう</button></div>'}
-var DOCS={4:[0,'書類になった！　ラベルの版下と外箱','あなたがデザインしたラベルと外箱が、中国の工場に送る版下（PDF ①）になりました。'],10:[1,'書類になった！　船積通知と到着案内','届いた2つの書類と、確定した保険が PDF ② に入りました。'],21:[2,'今日の書類がそろった！','L/G・D/O・輸入申告の控えが PDF ③ に入りました。']};
+var DOCS={7:[1,'保険証券が届いた！　チェックしよう','保険会社から保険証券（Insurance Policy）が届きました（PDF ②）。被保険者が弊社か、本船・保険金額（USD 17,600.00）・条件（All Risks）が合っているか、確かめよう。'],4:[0,'書類になった！　ラベルの版下と外箱','あなたがデザインしたラベルと外箱が、中国の工場に送る版下（PDF ①）になりました。'],10:[1,'書類になった！　船積通知と到着案内','船積通知・保険証券・到着案内が PDF ② にそろいました。'],21:[2,'今日の書類がそろった！','L/G・D/O・輸入申告の控えが PDF ③ に入りました。']};
 function stopHtml(t){return '<div class="stop">ここまで。前のスクリーンを見てください<small>'+t+'</small></div>'}
 var STOPS={4:'答え合わせで前を見ます',12:'答え合わせのあと、船会社（先生）に L/G を出します',17:'答え合わせで前を見ます',21:'答え合わせのあと、PDF を保存します'};
 function footItems(){return [
@@ -533,8 +534,7 @@ function sheet2(){
  return '<div class="doc"><div style="text-align:center;font-weight:700">'+SELLER+'<br><span style="font-weight:400;font-size:11.5px">Shanghai, China</span></div><h5>SHIPPING ADVICE</h5><div style="text-align:right">Date: January 15, 2027</div><div>Messrs. '+esc(c)+'<br>'+esc(a)+'</div><p style="margin:6px 0">We are pleased to inform you that we have shipped your order as follows:</p><table>'+
  r('Name of Vessel',A(6,VSL+' Voy. '+VOY,10))+r('ETD',A(6,'January 15, 2027',8))+r('Port of Loading',A(6,'Shanghai, China',8))+r('Port of Discharge',A(6,'Shimizu, Japan',8))+r('ETA',A(6,'January 18, 2027',8))+r('Number of Packages',A(6,'1,600 CARTONS (38,400 CANS)',10))+r('Remarks',A(6,'20\' x 1 CONTAINER　L/C NO. '+LCNO+'<br>B/L NO. '+BLNO,12))+
  '</table><p style="margin:6px 0 0">We trust that this shipment will reach you in good order.　　'+SELLER+'</p></div>'+
- '<h4>保険：予定保険を申し込み → 船積通知で確定</h4><table class="ft sm"><tr><th>保険金額（CFR × 110%）</th><th>保険料（0.1%）</th><th>本船・出港日</th><th>守ってくれるのは</th></tr><tr><td>'+A(7,'USD '+nf(INSAMT,2),6)+'</td><td>'+A(7,'USD '+nf(PREM,2),5)+'</td><td>'+A(7,VSL+'、15 Jan 2027',8)+'</td><td>'+A(8,'上海で積んだときから',8)+'</td></tr></table>'+
- '<div class="doc"><div style="text-align:center;font-weight:700">'+LINE+'<br><span style="font-weight:400;font-size:11.5px">SHIMIZU OFFICE</span></div><h5>ARRIVAL NOTICE</h5><div style="text-align:right">DATE: 2027/01/15</div><div>Messrs. '+esc(c)+'</div><table>'+
+ '<div class="doc"><div style="text-align:center;font-weight:700">HARBOR MARINE INSURANCE CO., LTD.</div><h5>MARINE INSURANCE POLICY</h5><div style="text-align:right">Policy No. '+A(7,'HMI-2701-0115',6)+'</div><table>'+r('Assured',A(7,esc(c),10))+r('Vessel ／ Sailing on',A(7,VSL+' Voy. '+VOY+'　JAN. 15, 2027',10))+r('From ／ To',A(7,'SHANGHAI → SHIMIZU',8))+r('Subject-matter',A(7,'1,600 CTNS CANNED MANDARIN ORANGES',10))+r('Amount Insured',A(7,'USD '+nf(INSAMT,2)+'（CFR × 110%）',8))+r('Conditions',A(7,'ALL RISKS',6))+r('Premium',A(7,'USD '+nf(PREM,2)+'（0.1%）',6))+r('守ってくれるのは',A(8,'上海で積んだときから',8))+'</table><div class="sm">予定保険を申し込み → 船積通知で確定 → この保険証券が届く（事故のときは、これで請求）</div></div>'+'<div class="doc"><div style="text-align:center;font-weight:700">'+LINE+'<br><span style="font-weight:400;font-size:11.5px">SHIMIZU OFFICE</span></div><h5>ARRIVAL NOTICE</h5><div style="text-align:right">DATE: 2027/01/15</div><div>Messrs. '+esc(c)+'</div><table>'+
  r('Vessel ／ Voy. No.',A(9,VSL+'　'+VOY,8))+r('Shipped',A(9,'JANUARY 15, 2027',8))+r('ETA',A(9,'JANUARY 18, 2027',8))+r('Port of Loading ／ Discharge',A(9,'SHANGHAI, CHINA ／ SHIMIZU, JAPAN',10))+r('Shipper',A(9,SELLER,10))+r('Container No. ／ B/L No.',A(9,CNTR+'　／　'+BLNO,10))+r('Description of Goods',A(9,'CANNED MANDARIN ORANGES',8))+r('Packages',A(9,'1,600 CTNS　19,200 KGS　27.000 M3　20\'X1',10))+
  r('FREIGHT &amp; CHARGES',A(9,'THC　JPY 30,000<br>DOC FEE　JPY 6,000<br>TOTAL　JPY 36,000',8))+r('Free Time',A(10,'5 DAYS (JAN 18 – JAN 22)',8))+'</table></div>'+
  '<div class="note">船会社・本船名・番号は授業用（架空）。書式は教科書 p.246・p.248 の見本にならった。料金は船会社の料金表（タリフ）の例をもとにした授業用の数字。</div>';
@@ -574,7 +574,7 @@ function renderChecks(){var L=[];function add(c,t){L.push('<li class="'+(c?'y':'
 function scrollNext(){if(jump<0)return;var j=jump;jump=-1;
  var t=document.querySelector('#steps .stop.j'+j)||document.querySelector('#steps .done-doc.j'+j)||document.querySelector('#steps .step:not(.done):not(.lock)')||document.querySelector('#steps .lockcard')||document.querySelector('#steps .foot');
  if(!t)return;var r=t.getBoundingClientRect();if(r.top<60||r.top>window.innerHeight*0.6){try{t.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){t.scrollIntoView()}}}
-function render(){renderSteps();renderDocs();renderChecks();renderFlow();$('prev').innerHTML=prevHtml();savePg();scrollNext()}
+function render(){if(jump>=0&&$('hm'))$('hm').textContent='';renderSteps();renderDocs();renderChecks();renderFlow();$('prev').innerHTML=prevHtml();savePg();scrollNext()}
 
 KEYS.forEach(function(k){$(k).addEventListener('input',function(){saveIn();renderDocs();renderChecks()})});
 $('imp').onclick=function(){var m=$('impMsg'),g=applyPrev();saveIn();render();m.className=g.length?'msg ok':'msg ng';m.textContent=g.length?'読み込みました：'+g.join('・')+'。目で確認してください。':'読み込める内容がありません。手で入力するか、困ったときの「見本を入れる」を使ってください。'};
@@ -582,7 +582,7 @@ $('back').onclick=function(){var e=document.querySelector('#steps .step:not(.don
 $('print').onclick=function(){var old=document.title,cn=val('company').replace(/[^\w\-]+/g,'_').replace(/^_+|_+$/g,'');document.title='Import_docs_'+(cn||'draft');$('pm').className='msg';$('pm').textContent='印刷画面で「PDFに保存」を選んでください（3ページ）。';try{window.print()}catch(e){$('pm').textContent='印刷画面を開けませんでした。ブラウザのメニューから「印刷」を選んでください。'}setTimeout(function(){document.title=old},1500)};
 function fillFrom(one){var g=0;while(g++<40){var c=ok.indexOf(false);if(c<0)break;if(c>=LOCK_AT&&!go)break;if(c===3&&!D.ini)D.ini=ini();ok[c]=true;if(one)break}saveD()}
 $('h1').onclick=function(){var c=ok.indexOf(false);if(c<0)return;if(c>=LOCK_AT&&!go){$('hm').textContent='ここから先は、先生（船会社）の OK が必要です。合言葉を待ってください。';return}fillFrom(true);render();$('hm').textContent='答えを入れました。「意味」を確認してください。'};
-$('h2').onclick=function(){fillFrom(false);render();$('hm').textContent=go?'最後まで入りました。入った答えと「意味」を読んでください。':'L/G まで入りました。この先は、先生（船会社）の OK のあとです。'};
+$('h2').onclick=function(){fillFrom(false);render();$('hm').textContent=ok.every(Boolean)?'最後まで入りました。入った答えと「意味」を読んでください。':'L/G まで入りました。この先は、先生（船会社）の OK のあとです。合言葉を入れたら、もう一度このボタンを押せます。'};
 $('h3').onclick=function(){ok=ok.map(function(){return false});wk={};render();$('hm').textContent='④の最初に戻りました。（船会社の OK とラベルのデザインは、そのままです）'};
 $('hS').onclick=function(){if(!val('company'))$('company').value='SAMPLE TRADING CO., LTD.';if(!val('signer'))$('signer').value='Hanako Sato, Import Manager';if(!val('addr'))$('addr').value='静岡県静岡市清水区○○町1-2-3';saveIn();render();$('hm').textContent='見本を入れました。会社名などは、自分のものに直してください。'};
 if(teacher){var tb=$('tbar');tb.style.display='block';
