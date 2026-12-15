@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>クレームと品質要求書の改訂（第12回）</title>
+<style>
+:root{--fg:#1d2733;--sub:#5b6773;--line:#d9dee3;--ac:#1a5fb4;--ok:#1b7a3d;--ng:#b3261e;--bg:#fff;--soft:#f4f6f8;--red:#c62828}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:18px;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:22px;margin:8px 0 4px}
+h2.sec{font-size:19px;margin:20px 0 4px}
+.sub{color:var(--sub);font-size:16px;margin:0 0 12px}
+.card{background:var(--soft);border-radius:10px;padding:12px 14px;margin:12px 0}
+.card h2{font-size:17px;margin:0 0 6px}
+.card table.t{width:100%;border-collapse:collapse;font-size:17px}
+.card table.t td{padding:2px 0;vertical-align:top}.card table.t td:last-child{text-align:right;padding-left:8px}
+.f{margin:8px 0}
+.f label{display:block;font-size:15px;color:var(--sub);margin-bottom:2px}
+.f input{width:100%;font-size:18px;padding:9px 10px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--fg)}
+.two{display:flex;gap:10px;flex-wrap:wrap}.two .f{flex:1 1 220px;min-width:0}
+.offer{background:#fff;border:1px solid #888;border-radius:6px;padding:10px 12px;font:15px/1.55 Arial,"Hiragino Sans",sans-serif}
+.offer b{font-size:16px}.offer .q{color:#b3261e;font-weight:700}.offer .d{color:#555;font-size:14px}
+.flow{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 4px;font-size:14px}
+.flow span{padding:3px 8px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--sub)}
+.flow span.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+.flow span.dn{background:#e3f2e8;border-color:#b9dcc4;color:var(--ok)}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:4px;width:0;transition:width .3s}
+.step{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.step.done{background:#f3faf5;border-color:#b9dcc4}
+.step.lock{opacity:.45}
+.tag{display:inline-block;font-size:13px;color:#fff;background:var(--sub);border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.qq{font-weight:700;margin:2px 0 4px}
+.how2{color:var(--sub);font-size:16px;margin:0 0 8px}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0;font-size:20px;padding:10px;border:2px solid var(--line);border-radius:8px}
+button{font-size:18px;padding:10px 16px;border:0;border-radius:8px;background:var(--ac);color:#fff;cursor:pointer}
+button.g{background:var(--soft);color:var(--fg);border:1px solid var(--line)}
+button.o{background:#fff;color:#c05a00;border:2px solid #c05a00}
+button.w{width:100%;margin:4px 0}
+.msg{margin:8px 0 0;font-size:17px}.msg.ok{color:var(--ok);font-weight:700}.msg.ng{color:var(--ng)}
+.hint{display:none;background:#fff8e1;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:16px}
+.chs button{display:block;width:100%;margin:6px 0;text-align:left;background:#fff;color:var(--fg);border:2px solid var(--line)}
+.chk{list-style:none;padding:0;margin:0;font-size:16px}.chk li{padding:2px 0}.chk .y{color:var(--ok)}.chk .n{color:var(--ng)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tabs button{background:#fff;color:var(--ac);border:2px solid var(--ac);font-size:16px;padding:8px 12px}
+.tabs button.on{background:var(--ac);color:#fff}
+#tbar{display:none;position:sticky;top:0;z-index:9;background:#fff3cd;border:1px solid #e0c36a;border-radius:8px;padding:8px;margin:0 0 8px;font-size:14px}
+#tbar button{font-size:14px;padding:6px 10px;margin:2px}
+.mean{font-size:16px;color:#1d4f9e;background:#eef4fc;border-radius:8px;padding:6px 10px;margin-top:8px}
+.lockcard{background:#fff;border:2px dashed var(--ac);border-radius:10px;padding:14px;margin:12px 0}
+.reply{border:2px solid var(--ok);border-radius:8px;padding:10px 12px;margin:6px 0 10px;background:#fff;font:15px/1.55 Arial,"Hiragino Sans",sans-serif}
+/* 比較表（スマホ幅） */
+table.cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;margin:4px 0 4px;background:#fff}
+table.cmp th,table.cmp td{border-top:1px solid var(--line);padding:6px 3px;text-align:center}
+table.cmp th{background:var(--soft);font-weight:700}
+table.cmp td.k{text-align:left;color:var(--sub);padding-left:6px}
+table.cmp td small{font-size:12px;color:var(--sub)}
+table.cmp td.hl{background:#fdecea;color:var(--ng);font-weight:700}
+.cmpn{font-size:14px;color:var(--sub);margin:0 0 8px}
+/* 式を追う */
+.wk{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 10px;margin:6px 0}
+.wr{display:grid;grid-template-columns:28px 1fr auto;gap:6px;align-items:start;padding:7px 0;border-top:1px solid var(--line);font-size:16px}
+.wr:first-child{border-top:0}
+.wr .n{color:var(--ac);font-weight:700}
+.wr .fm{display:block;color:var(--sub);font-size:14px}
+.wr .v{font-weight:700;text-align:right;white-space:nowrap}
+.wr.off .v,.wr.off .lb{color:#aab3bc}
+.wr .why{grid-column:2/4;font-size:14px;color:#1d4f9e;background:#eef4fc;border-radius:6px;padding:4px 8px}
+.wr .why.warn{color:var(--ng);background:#fdecea;font-weight:700}
+/* 印 */
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);border-radius:8px;padding:4px 12px;transform:rotate(-8deg);font-weight:700;text-align:center;line-height:1.25;font-family:Arial,"Hiragino Sans",sans-serif;background:rgba(255,255,255,.6)}
+.stamp b{display:block;font-size:24px;letter-spacing:.2em}
+.stamp small{display:block;font-size:12px;letter-spacing:.05em}
+.okbox{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+/* 足あと */
+.foot{border:2px solid var(--ac);border-radius:10px;padding:12px 14px;margin:14px 0;background:#f7faff}
+.foot h3{margin:0 0 6px;font-size:18px}
+.foot ol{margin:0;padding-left:1.4em;font-size:16px}.foot li{margin:3px 0}
+/* 書類 */
+.pv{width:100%;overflow:hidden;margin:8px 0}
+.pv.tabhide{display:none}
+.sheet{width:794px;min-height:1123px;padding:44px 52px;background:#fff;color:#18202b;font:14px/1.55 Arial,"Hiragino Sans",sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.2),0 6px 20px rgba(0,0,0,.12);transform-origin:0 0;position:relative}
+.sheet *{box-sizing:border-box}
+.sheet h3{text-align:center;font:600 24px/1.2 Arial,"Hiragino Sans",sans-serif;letter-spacing:.1em;margin:0 0 4px}
+.sheet .h3s{text-align:center;font-size:12px;color:#444;margin:0 0 10px}
+.sheet table{width:100%;border-collapse:collapse;margin:6px 0;table-layout:fixed}
+.sheet td,.sheet th{border:1px solid #222;padding:4px 7px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.sheet th{font:600 12px/1.35 Arial,"Hiragino Sans",sans-serif;background:#eee}
+.sheet .r{text-align:right}
+.sheet .blank{display:inline-block;min-width:7em;height:1.1em;border-bottom:1px solid #888;vertical-align:baseline}
+.sheet .note{font-size:11.5px;color:#333}
+.sheet .mail table td{border:none;border-bottom:1px solid #ccc;padding:3px 4px}
+.sheet .mail .k{width:22%;color:#555}
+.sheet .ft{font-size:12.5px}.sheet .ft td{padding:2px 7px}
+.sheet .stamp b{font-size:20px}
+.sheet .rep{border:1.5px solid #1b7a3d;border-radius:4px;padding:8px 10px;margin-top:14px;font-size:13px}
+@page{size:A4;margin:10mm}
+@media print{
+ body{background:#fff}
+ main{max-width:none;padding:0}
+ main>*:not(#docs){display:none!important}
+ #docs>*:not(#pvs){display:none!important}
+ #pvs{display:block!important}
+ .pv{height:auto!important;overflow:visible!important;display:block!important;margin:0;width:auto}
+ .pv .sheet{transform:none!important;box-shadow:none;width:auto;height:auto;min-height:0;padding:4mm 6mm;overflow:visible;page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid}
+ .pv.lastp .sheet{page-break-after:auto;break-after:auto}
+}
+</style>
+<style>
+html,body,button,input,.opt{touch-action:manipulation}
+body{overflow-x:hidden}
+.wr{grid-template-columns:28px minmax(0,1fr) minmax(0,1.15fr)}
+.wr .v{white-space:normal;overflow-wrap:anywhere}
+.wr .lb{overflow-wrap:anywhere}
+.no{display:inline-block;min-width:28px;height:28px;line-height:28px;text-align:center;border-radius:14px;background:#222;color:#fff;font-size:15px;font-weight:700;margin-right:6px;padding:0 4px;vertical-align:1px}
+.step:not(.done):not(.lock) .no{min-width:36px;height:36px;line-height:36px;border-radius:18px;font-size:19px;background:#c05a00}
+.done-doc{background:#fff8e1;border:2px solid #e0a800;border-radius:10px;padding:12px 14px;margin:12px 0}
+.done-doc b{font-size:19px;color:#8a5a00}
+.done-doc p{margin:4px 0 8px;font-size:16px}
+.done-doc button{background:#c05a00}
+.stop{background:#1a5fb4;color:#fff;border-radius:10px;padding:12px 14px;margin:12px 0;font-weight:700;font-size:18px;text-align:center}
+.stop small{display:block;font-weight:400;font-size:15px;color:#dce8f7;margin-top:2px}
+.tag.nt{background:#fff;color:#1a5fb4;border:1px dashed #1a5fb4}
+.tag.wk{background:#1a5fb4}
+.prev{border:2px solid #888;border-radius:10px;padding:10px 14px;margin:12px 0;background:#fafafa}
+.prev h2{font-size:17px;margin:0 0 6px}
+.prev ol{margin:0;padding-left:1.4em;font-size:15px}
+.step input.qin{width:100%;font-size:18px;padding:9px 10px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--fg)}
+.oldl{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;font:15px/1.5 Arial,"Hiragino Sans",sans-serif}
+.oldl s{color:#b3261e}
+.ghost{color:#b8c0c8;font:16px/1.5 Arial,sans-serif;margin:2px 0 6px;letter-spacing:.02em}
+.evr{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;background:#fff}
+.evr.d{background:#f3faf5;border-color:#b9dcc4}
+.evr .tx{font-size:16px;font-weight:700}
+.evr .rs{font-size:14px;color:#1d4f9e;margin-top:2px}
+.evr .bt{display:flex;gap:8px;margin-top:6px}
+.evr .bt button{flex:1;font-size:16px;padding:8px 6px}
+.evr .bt button.no2{background:#fff;color:#b3261e;border:2px solid #b3261e}
+.evr .lab{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:6px;color:#fff}
+.evr .lab.y{background:#1b7a3d}.evr .lab.n{background:#b3261e}
+.lk{font-size:15px;color:#7a5200;background:#fff8e1;border:1px solid #e0a800;border-radius:8px;padding:6px 10px;margin:8px 0}
+.sheet .sm{font-size:12px}
+.sheet h4{font:600 14px/1.3 Arial,"Hiragino Sans",sans-serif;margin:10px 0 2px}
+.sheet .chg td,.sheet tr.chg td{background:#fff3e0}
+.sheet .chg b{color:#c05a00}
+.sheet .letter{font:13px/1.55 Arial,"Hiragino Sans",sans-serif}
+.sheet .letter p{margin:6px 0}
+.sheet .photo{border:1px solid #888;padding:4px;text-align:center;font-size:11px;color:#555}
+.sheet .photo svg{display:block;width:100%}
+.sheet .two2{display:flex;gap:10px}.sheet .two2>div{flex:1 1 0;min-width:0}
+.sheet .ok2{color:#1b7a3d;font-weight:700}.sheet .ng2{color:#b3261e;font-weight:700}
+</style></head><body><main>
+<h1>クレームと品質要求書の改訂</h1>
+<p class="sub">あなたは日本の輸入者です。時計は <b>19 January 2027</b>。<br>弊社の倉庫でコンテナを開けると……。事件を追いながら証拠ファイルを集め、売り手にクレームを出し、次の取引のために品質要求書を書き直します。</p>
+<div id="tbar"></div>
+<div class="flow" id="flow"></div>
+
+<div class="prev" id="prev"></div>
+
+<div class="card"><h2>① あなたの会社（輸入者）</h2>
+<button class="g w" id="imp">前回までのフォームの内容を読み込む</button>
+<div class="msg" id="impMsg"></div>
+<div class="two">
+<div class="f"><label>会社名</label><input id="company" autocomplete="off" placeholder="例：○○ TRADING CO., LTD."></div>
+<div class="f"><label>署名する人（名前、役職・英語）</label><input id="signer" autocomplete="off" placeholder="例：Taro Yamada, Import Manager"></div>
+</div>
+<div class="f"><label>会社の住所（日本語）</label><input id="addr" autocomplete="off" placeholder="例：静岡県静岡市清水区○○町1-2-3"></div>
+</div>
+
+<div class="card"><h2>② この取引（契約 OHF-2026-118）</h2>
+<table class="t">
+<tr><td>売り手（輸出者）</td><td>ORANGE HARBOR FOODS CO., LTD.<br>Shanghai, China</td></tr>
+<tr><td>品物 ／ 数量</td><td>Canned Mandarin Oranges<br>1,600 ctn</td></tr>
+<tr><td>単価 ／ 条件</td><td>USD 10.00／ctn（CFR Shimizu）</td></tr>
+<tr><td>代金</td><td>USD 16,000.00（L/C at sight）<br>為替予約 159円 ＝ JPY 2,544,000</td></tr>
+<tr><td>保険</td><td>All Risks、保険金額 USD 17,600.00<br>保険証券 HMI-2701-0115</td></tr>
+<tr><td>お客様</td><td>1月21日に店に並べる</td></tr>
+</table></div>
+<div class="card"><h2>③ 使う数字の表</h2>
+<table class="t">
+<tr><td>バンニング・封印（工場）</td><td>11 Jan ／ Seal SH 271563</td></tr>
+<tr><td>船に積む（出港）</td><td>15 Jan（ここから弊社の危険）</td></tr>
+<tr><td>開封（弊社の倉庫）</td><td>19 Jan</td></tr>
+<tr><td>へこんだ数</td><td>80 ctn</td></tr>
+<tr><td>解決しやすい順（p.197）</td><td>和解 ＞ 調停 ＞ 仲裁 ＞ 訴訟</td></tr>
+</table></div>
+
+<h2 class="sec">④ 事件の記録</h2>
+<p class="sub"><span class="tag nt">聞いて選ぶ</span>前のスライドの話を聞いて、答えをタップする。<br><span class="tag wk">▶ 作業</span>青いスライドが出たら、自分で考えて答える。<br>いまやるカードは、<b style="color:#c05a00">オレンジの番号</b>。前のスライドの「ツール n」と同じ番号です。</p>
+<div class="bar"><i id="pg"></i></div>
+<div id="steps"></div>
+
+<section id="docs">
+<h2 class="sec">⑤ 書類を確認して、PDFで保存</h2>
+<div class="card"><h2>提出前チェック（×があっても、PDFは保存できます）</h2><ul class="chk" id="checks"></ul></div>
+<div class="tabs" id="tabs"></div>
+<div id="pvs"></div>
+<button id="print" style="margin-top:8px;width:100%">3ページPDFで保存（印刷 → PDFに保存）</button>
+<div class="msg" id="pm"></div>
+<button class="g w" id="back" style="margin-top:8px">↑ ④の続きに戻る</button>
+</section>
+
+<details class="card" id="help"><summary style="cursor:pointer;font-weight:700">困ったとき</summary>
+<p class="sub" style="margin:8px 0">わからなくなったら、答えを入れてもらえます。入った答えと「意味」を読んで、確認しましょう。</p>
+<button class="w" id="h1">この問題の答えを入れる</button>
+<button class="w" id="h2">ここから最後まで、答えを入れる（売り手の返事の前までと、返事のあと）</button>
+<button class="w o" id="h3">自分でやり直す（④を最初から）</button>
+<button class="g w" id="hS">①に見本を入れる（前回までのデータがないとき）</button>
+<div class="msg" id="hm"></div></details>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var VER='boeki12-claim-v1',WORD='claim',KS=['boeki11-arrival-v1_in','boeki10-lc-v1_in','boeki9-import-v3_in','boeki9-import-v2_in','boeki8-advice-v1_in','boeki7-otsunaka-v1_in','boeki6-docs-v1_in'];
+var KEYS=['company','signer','addr'];
+var SELLER='ORANGE HARBOR FOODS CO., LTD.',VSL='SURUGA BRIDGE',VOY='2702E',BLNO='SRBG27SHZ0118',CNTR='SBLU 2701158',SEAL='SH 271563',POLICY='HMI-2701-0115',SURV='SHIMIZU SURVEY CO., LTD.',SURVNO='SSC-2701-0042';
+var teacher=location.hash==='#teacher';
+var QTY=1600,DENT=80,UNIT=10,PCT=Math.round(DENT/QTY*1000)/10,CLAIM=DENT*UNIT,GOOD=QTY-DENT,PAY=16000*159;
+var LOCK_AT=10,N=15,ok=[],go=false,tab=0,S=[],wk={},jump=-1;
+for(var i=0;i<N;i++)ok.push(false);
+var GHOST='No dents of any size on the body or the seam';
+var EVID=[
+ {t:'日時入りの写真（19 Jan、倉庫で撮った）',a:true,r:'へこんだ状態を、そのまま残した証拠'},
+ {t:'サーベイ・レポート（鑑定人の報告書、20 Jan）',a:true,r:'第三者が、数と原因を確かめた報告書（教科書 p.197）'},
+ {t:'封印番号 SH 271563（D/O と同じ。切られていない）',a:true,r:'積んだあと、コンテナを開けていない証拠'},
+ {t:'運送会社の事故の記録・EIR（12 Jan）',a:true,r:'事故が、積む前（12 Jan）に起きた記録'},
+ {t:'保険証券（HMI-2701-0115）',a:false,r:'売り手に出す書類ではない。出すのは保険会社（積む前の事故は出ない）'},
+ {t:'L/C の控え（HCB-LC-2612-0118）',a:false,r:'L/C は銀行との約束。品質の証拠にはならない'}];
+var D={ev:[0,0,0,0,0,0],q:''};
+
+function z(s){return String(s==null?'':s).replace(/[０-９．，]/g,function(c){return c==='．'?'.':c==='，'?',':String.fromCharCode(c.charCodeAt(0)-0xFEE0)})}
+function val(k){return $(k).value.trim()}
+function nf(x,d){return x.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function wr(k,o){try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+function saveIn(){var o={};KEYS.forEach(function(k){o[k]=$(k).value});wr(VER+'_in',o)}
+function saveD(){wr(VER+'_doc',D)}
+function qline(){var q=(D.q||'').trim();return q||GHOST}
+function savePg(){if(teacher)return;wr(VER+'_pg',{ok:ok,go:go});
+ if(ok[N-1])wr(VER+'_sum',{dent:DENT,pct:PCT,claim:CLAIM,qline:qline(),seal:SEAL,survey:SURVNO})}
+function applyPrev(){var got=[];['company','signer','addr'].forEach(function(k){for(var i=0;i<KS.length;i++){var j=rd(KS[i]);if(j&&j[k]&&String(j[k]).trim()){$(k).value=String(j[k]).replace(/Export Manager/,'Import Manager');got.push(k==='company'?'会社名':k==='signer'?'署名する人':'住所');break}}});return got}
+function loadAll(){
+ var o=rd(VER+'_in');
+ if(o){KEYS.forEach(function(k){$(k).value=o[k]||''})}else if(!teacher){var g=applyPrev();if(g.length){saveIn();$('impMsg').className='msg ok';$('impMsg').textContent='前回までのデータを読み込みました：'+g.join('・')+'。目で確認してください。'}}
+ var p=rd(VER+'_pg');if(p&&Array.isArray(p.ok)&&p.ok.length===N){ok=p.ok.map(Boolean);go=!!p.go}
+ var d=rd(VER+'_doc');if(d&&typeof d==='object'){if(Array.isArray(d.ev)&&d.ev.length===EVID.length)D.ev=d.ev.map(function(x){return x?1:0});if(typeof d.q==='string')D.q=d.q.slice(0,80)}
+}
+/* 前回の足あと */
+function prevHtml(){
+ var s=rd('boeki11-arrival-v1_sum'),own=!!(s&&typeof s==='object');
+ if(!own)s={brand:'ひなたみかん',ini:'ST',vessel:VSL+' Voy. '+VOY,cleared:'19 January 2027'};
+ return '<h2>前回（第11回）の足あと'+(own?'':'<span style="font-weight:400;font-size:14px;color:#5b6773">（前回のデータが見つからないので、標準の数字を出しています）</span>')+'</h2><ol>'+
+ '<li>ラベル「'+esc(s.brand||'')+'」と外箱（荷印 '+esc(s.ini||'')+'）を、中国の工場へ</li>'+
+ '<li>船積通知（'+esc(s.vessel||'')+'、15 Jan 出港）で保険が確定。保険証券 '+POLICY+'</li>'+
+ '<li>B/L より先に着いて、L/G → D/O → 輸入申告。'+esc(s.cleared||'19 January 2027')+' に輸入許可、コンテナは弊社の倉庫へ</li>'+
+ '<li>まだ残っていること：倉庫でコンテナを開ける ← <b>今日はここから</b></li></ol>';
+}
+function ch(o){o.choice=o.c;return o}
+function steps(){return [
+ /* 0 */ ch({sec:'開封',wk:1,q:'19 Jan、倉庫でコンテナを開けたら、奥の段の缶がへこんでいた。最初にすることは？',how:'教科書 p.197（サーベイ・レポート）',
+  c:['現場はそのまま。日時入りの写真を撮り、へこんだ数を数える','へこんだ缶を先に片づけて、倉庫を空ける','今日は何もせず、様子を見る'],a:0,
+  ng:['','片づけると、証拠が消えます。売り手にも保険会社にも見せられません','様子を見ても、へこみは減りません。時間がたつと「いつ傷んだか」があいまいになります'],
+  f:'現場のまま、写真と数',m:'損傷を見つけたら、まず現場を残して、日時入りの写真を撮ります。あとで売り手や保険会社に見せる証拠になります。公的な第三者に調べてもらった報告書が「サーベイ・レポート」（p.197）。',hint:'片づけたら、証拠はどうなる？'}),
+ /* 1 */ ch({sec:'開封',wk:1,stop:1,q:'へこんだのは 80 ctn。1,600 ctn のうち、何％？',how:'80 ÷ 1,600',
+  c:['5.0％','0.5％','50％'],a:0,
+  ng:['','位がちがいます。1,600 ctn の 1％ は 16 ctn。80 ctn は、もっと多い','半分ではありません。80 は 1,600 の少しだけです'],
+  f:'5.0％（80 ÷ 1,600）',m:'貨物の一部だけが損害を受けた場合を「分損（Partial Loss）」といいます（p.194）。全部なら全損（Total Loss）。1,520 ctn は無事なので、店には並べられます。',hint:'1,600 ÷ 100 ＝ 16。80 は 16 の何倍？'}),
+ /* 2 */ ch({sec:'封印',nt:1,q:'コンテナの封印は SH 271563。D/O（第11回）と同じ番号で、切られていなかった。何がわかる？',how:'第7回：封印は「開けていない証拠」',
+  c:['積んだあと、コンテナは開けられていない（へこみは、閉じた箱の中で起きた）','倉庫で缶を落とした','船会社が途中で開けた'],a:0,
+  ng:['','倉庫で開けたとき、封印は無事でした。落としたのは別の話です','船会社が開けたなら、封印の番号が変わっているはずです'],
+  f:'積んだあと開けていない（閉じた箱の中で起きた）',m:'Seal の番号を控えておいたので、「積んだあと誰も開けていない」と言えます（用語集 p.4）。第7回に番号を控えたのが、ここで効きました。',hint:'封印が切られていたら？'}),
+ /* 3 */ ch({sec:'保険',nt:1,q:'保険会社の返事：「今回は出ない見込みです」。なぜ？',how:'第11回：保険は、損をする立場になってから効く',
+  c:['事故は積む前（12 Jan）。弊社が損をする立場になる前だったから','All Risks は、へこみを含まないから','保険料が少なかったから'],a:0,
+  ng:['','All Risks は、範囲がいちばん広い保険です（p.194）。問題は「いつ」の事故か','保険料の額は関係ありません'],
+  f:'積む前の事故だから（弊社が損をする前）',m:'弊社の保険が守るのは、危険が弊社に移ったあと（上海で船に積んだ 15 Jan から）。事故は積む前の 12 Jan、売り手の危険の間でした。保険は、損をする立場になってから効きます。',hint:'事故の日は？ 積んだ日は？'}),
+ /* 4 */ ch({sec:'L/C',nt:1,q:'20 Jan、銀行から書類が届いた（L/C どおり）。缶はへこんでいる。代金は？',how:'第10回：銀行が見るのは、書類か、品物か',
+  c:['書類が L/C どおりなので、払う','缶がへこんでいるので、払わない','半分だけ払う'],a:0,
+  ng:['','銀行が見るのは書類だけ。品物が壊れていても、書類どおりなら払うのが L/C です','弊社が勝手に減らすことはできません'],
+  f:'払う（書類どおりだから）',m:'L/C は「書類」で払う約束で、品物の出来は見ません。代金 USD 16,000.00（為替予約 159円で JPY '+nf(PAY)+'）は、もう払いました。L/C は品質を守りません。品質は、契約と品質要求書で決めます。',hint:'銀行は、品物を見に行く？'}),
+ /* 5 */ ch({sec:'B/L',nt:1,q:'B/L には CLEAN（無故障）とあった。へこみを、船会社に言える？',how:'B/L の欄：SHIPPER\'S LOAD & COUNT／SAID TO CONTAIN（教科書 p.214）',
+  c:['言えない。中身は荷主が積んで数えた。船会社は見ていない','言える。船会社が運んだ貨物だから','言える。B/L に書いてあるから'],a:0,
+  ng:['','船会社が運んだのは「封をした箱」です。中身は見ていません','B/L の CLEAN は、船会社が受け取ったとき、外から見て故障がなかったという意味です'],
+  f:'言えない（中身は船会社が見ていない）',m:'コンテナの中は荷主が積んで封をしました。船会社は「SAID TO CONTAIN（〜入りと言われている）」としか書けません。封印も切られていないので、「箱は無事に届けた」と言えます。',hint:'船会社は、箱の中を見た？'}),
+ /* 6 */ ch({sec:'検品',nt:1,q:'第9回の工場の検品（20 Nov）で、見ていなかったことは？',how:'工場の中で見たのは、できあがった品物',
+  c:['積み込みと、港までのトラック輸送','缶そのものの品質','缶の数'],a:0,
+  ng:['','缶の品質は、検品で見ました','数も、検品で見ました'],
+  f:'積み込みと、港までの輸送',m:'検品で見たのは、できあがった品物です。積み込み（バンニング）と港までの輸送は見ていません。次の取引では、積み込みの立ち会いか、検査会社の日時入りの写真付き報告書を頼みます。教科書 p.206〜207：バンニングは、輸出者の注意と工夫が必要。',hint:'工場の中の検品。積み込みは？'}),
+ /* 7 */ {sec:'原因',wk:1,q:'原因を調べよう　1行ずつ進める',
+  walk:[['①','11 Jan','工場でバンニング・封印','Seal SH 271563','封をしたのは、この日'],
+        ['②','12 Jan','港へ（トラック）','途中で、軽い衝突','運送会社の事故の記録（売り手に問い合わせて入手）',1],
+        ['③','12 Jan','CY に搬入（EIR）','コンテナ側面のかすり傷','EIR＝コンテナを受け取ったときの状態の記録（用語集 p.6）'],
+        ['④','15 Jan','船に積む（出港）','ここから弊社の危険','CFR：危険は、船に積んだときに移る'],
+        ['⑤','19 Jan','弊社の倉庫で開封','80 ctn にへこみ','封印は SH 271563 のまま'],
+        ['⑥','20 Jan','サーベイ・レポート',SURVNO,'原因：外からの衝撃（衝突）。80 ctn']],
+  m:'日付を並べると、事故（12 Jan）は積む前（15 Jan）。コンテナは閉じたまま（封印 SH 271563）。運送会社の記録・EIR・鑑定人の報告書が、同じことを言っています。'},
+ /* 8 */ ch({sec:'原因',wk:1,q:'事故は 12 Jan、積んだのは 15 Jan。CFR で、損害の危険を負うのは誰？',how:'CFR：危険は、船に積んだときに移る（第9回）',
+  c:['売り手（積む前だから）','弊社（買い手）','船会社'],a:0,
+  ng:['','弊社に危険が移るのは、船に積んだあとです','船会社が貨物を受け取ったのは、事故のあとです'],
+  f:'売り手（積む前の事故）',m:'運送中の損傷は「運送クレーム」（運送事業者の責任）ですが、弊社が契約しているのは売り手です（p.196）。弊社が言う相手は売り手で、売り手が運送会社に言います。',hint:'危険が移る日は？'}),
+ /* 9 */ {sec:'証拠',wk:1,stop:1,ev:1,q:'売り手に出す証拠ファイル。使える／使えないを選ぼう',
+  m:'売り手に突きつけるのは、事実を示す証拠です。保険証券は保険会社に、L/C は銀行との約束で、売り手との争いの証拠にはなりません。写真・鑑定人の報告書・封印・事故の記録がそろっているから、戦えます。'},
+ /* 10 */ ch({sec:'揉める',nt:1,q:'売り手は「この程度は売れる」。和解（話し合い）でもまとまらない。教科書の順で、次は？',how:'教科書 p.197：和解 ＞ 調停 ＞ 仲裁 ＞ 訴訟（解決しやすい順）',
+  c:['調停（第三者が案を出す。従う義務はない）','訴訟（すぐ裁判所へ）','仲裁（仲裁人の判断に従う）'],a:0,
+  ng:['','訴訟は、いちばん最後の手段です。時間も費用もかかります','仲裁は、調停でもまとまらないときです'],
+  f:'調停（Mediation）',m:'和解（Compromise）＝当事者の話し合い／調停（Mediation）＝第三者が案を出す・従う義務なし／仲裁（Arbitration）＝第三者の判断（Award）に強制力あり／訴訟＝裁判（p.197）。だから契約書に、揉めたときの決め方（仲裁条項）を書いておきます。',hint:'和解の次は？'}),
+ /* 11 */ ch({sec:'へこみ',nt:1,q:'さび・へこみ・膨らみ。工場が「問題ない」と思いがちなのは？',how:'先生の話を聞こう',
+  c:['へこみ（中身は無事だから）','さび','膨らみ'],a:0,
+  ng:['','さびは、中身が傷んだサイン。工場も「品質が悪い」とわかります','膨らみも、中身が傷んだサイン。工場もわかります'],
+  f:'へこみ',m:'さび・膨らみは、工場も品質不良とわかります。へこみは「中身は無事。問題ない」と思いがち。でも日本の店頭には、へこみがあると出せません（1つもダメ）。公的な mm の基準はないので、契約で決めます。',hint:'中身が無事なのは？'}),
+ /* 12 */ {sec:'書き直し',wk:1,stop:1,type:1,q:'品質要求書を書き直そう。「へこみ」の行を、どう直す？',
+  m:'「No dents」だけでは、どの程度から不良か、決まっていませんでした。大きさを問わず、缶の胴と巻き締め部（seam）まで書くと、食い違いが減ります。ほかの行も、今日の「あああ！」から直しました。'},
+ /* 13 */ ch({sec:'値引き',nt:1,q:'80 ctn 分の値引き。USD 10.00 × 80 ctn ＝？',how:'位に注意',
+  c:['USD 800.00','USD 8,000.00','USD 80.00'],a:0,
+  ng:['','位がちがいます。10 × 80 は 800','位がちがいます。USD 10.00 × 80 は、80 より大きい'],
+  f:'USD 800.00',m:'証拠を突きつけて、80 ctn 分 USD 800.00 の値引きまで持っていきました。返金はまずなく、値引きや、次回の代金から差し引く形がふつうです。原価の見直しは、第13回で。',hint:'10 × 80'}),
+ /* 14 */ ch({sec:'まとめ',nt:1,q:'売り手と戦えたのは、何があったから？',how:'',
+  c:['証拠（写真・封印・鑑定人・事故の記録）がそろっていたから','声が大きかったから','運がよかったから'],a:0,
+  ng:['','交渉は、声の大きさではなく、事実で決まります','運だけでは、売り手は値引きしません'],
+  f:'証拠がそろっていた',m:'輸入は、届くまでが仕事ではなく、届いたあとのトラブルまでが仕事です。「後出しで、あああ！」を、次の取引の品質要求書に書き込むのが、経験を力に変えること。'})
+ ];}
+var PERM={0:[1,0,2],1:[2,0,1],2:[1,2,0],3:[2,1,0],4:[1,0,2],5:[2,0,1],6:[1,2,0],8:[2,0,1],10:[1,0,2],11:[2,1,0],13:[1,2,0],14:[2,0,1]};
+
+function bad(t){var m=$('ms');if(m){m.className='msg ng';m.textContent=t}}
+function cur(){var c=ok.indexOf(false);return c<0?N:c}
+function answerChoice(i){var s=S[cur()];if(i===s.a){jump=cur();ok[cur()]=true;render();return}bad(s.ng&&s.ng[i]?s.ng[i]:'もう一度考えてみましょう')}
+function walkHtml(s,i,n){
+ return '<div class="wk">'+s.walk.map(function(r,j){var on=j<n,last=on&&(j===n-1||ok[i]);
+  return '<div class="wr'+(on?'':' off')+'"><span class="n">'+r[0]+'</span><span class="lb">'+esc(r[1])+'<span class="fm">'+(r[2]?esc(r[2]):'&nbsp;')+'</span></span><span class="v">'+(on?esc(r[3]):'？')+'</span>'+(on&&(last||r[5])&&r[4]?'<span class="why'+(r[5]?' warn':'')+'">'+esc(r[4])+'</span>':'')+'</div>'}).join('')+'</div>';
+}
+function evHtml(done){
+ return EVID.map(function(e,j){var d=done||D.ev[j];
+  if(d)return '<div class="evr d"><span class="lab '+(e.a?'y':'n')+'">'+(e.a?'使える':'使えない')+'</span><span class="tx">'+esc(e.t)+'</span><div class="rs">'+esc(e.r)+'</div></div>';
+  return '<div class="evr"><div class="tx">'+esc(e.t)+'</div><div class="bt"><button data-e="'+j+'" data-v="1">使える</button><button class="no2" data-e="'+j+'" data-v="0">使えない</button></div></div>'}).join('');
+}
+function docHtml(t,title,body){return '<div class="done-doc"><b>📄 '+title+'</b><p>'+body+'</p><button class="w" data-doc="'+t+'">下にスクロールして、書類を見てみよう</button></div>'}
+var DOCS={9:[0,'書類になった！　事件ファイル','写真・封印・鑑定人の報告書・事故の記録をそろえた「事件ファイル」が PDF ① になりました。誰に言えて、誰に言えないかの表も入っています。'],13:[1,'書類になった！　クレーム・レター','売り手（ORANGE HARBOR）に出すクレーム・レターが PDF ② になりました。80 ctn × USD 10.00 ＝ USD 800.00。'],12:[2,'書類になった！　品質要求書（改訂版）','次の取引のための品質要求書が PDF ③ になりました。直した行が、オレンジ色です。']};
+function stopHtml(t){return '<div class="stop">ここまで。前のスクリーンを見てください<small>'+t+'</small></div>'}
+var STOPS={1:'答え合わせで前を見ます',9:'答え合わせのあと、売り手（先生）にクレームを出します',12:'答え合わせで前を見ます'};
+function footItems(){return [
+ [ok[1],'倉庫で開けたら 80 ctn（'+nf(PCT,1)+'％）がへこんでいた。現場を残し、写真と数を控えた'],
+ [ok[2],'封印 '+SEAL+' は切られていない → 積んだあと開けていない'],
+ [ok[3]&&ok[4]&&ok[5],'保険は積む前の事故で出ない／L/C は書類で払う／B/L の CLEAN は船会社に言えない'],
+ [ok[8],'事故は 12 Jan（積む前）→ CFR なので、危険は売り手'],
+ [ok[9],'証拠ファイル：写真・サーベイ・レポート・封印・事故の記録'],
+ [go,'売り手にクレームを出した。「この程度は売れる」と言われた'],
+ [ok[10],'揉めたら 和解 ＞ 調停 ＞ 仲裁 ＞ 訴訟'],
+ [ok[12],'品質要求書を書き直した（へこみ・封印・積み込みの立ち会い・クレームの期限）'],
+ [ok[13],'80 ctn × USD 10.00 ＝ USD 800.00 の値引き']]}
+function renderSteps(){
+ S=steps();var box=$('steps');box.innerHTML='';
+ var c=cur(),blocked=(c>=LOCK_AT&&!go);
+ S.forEach(function(s,i){
+  if(i===LOCK_AT)box.appendChild(lockEl());
+  var d=document.createElement('div'),dn=ok[i],isCur=(i===c&&!blocked);d.className='step'+(dn?' done':(!isCur?' lock':''));
+  try{
+  var tg=s.nt?'<span class="tag nt">聞いて選ぶ｜'+s.sec+'</span>':'<span class="tag wk">▶ '+s.sec+'</span>';
+  var head='<div class="qq">'+noB(i<LOCK_AT?i+1:i+2)+tg+esc(s.q)+'</div>';
+  if(s.ev){
+   if(dn)d.innerHTML=head+evHtml(true)+'<div class="mean"><b>意味</b>　'+esc(s.m)+'</div>';
+   else if(isCur)d.innerHTML=head+'<p class="how2">1つずつ「使える」か「使えない」を選ぶ。正しいと、理由が出ます。</p>'+evHtml(false)+'<div class="msg" id="ms"></div>';
+   else d.innerHTML=head;
+  }else if(s.type){
+   if(dn)d.innerHTML=head+'<div class="oldl"><s>Cans: No dents, rust or swelling</s><br><b>Cans: '+esc(qline())+'</b></div><div class="mean"><b>意味</b>　'+esc(s.m)+'</div>';
+   else if(isCur)d.innerHTML=head+'<div class="oldl"><s>Cans: No dents, rust or swelling</s></div><p class="how2">どんな大きさでも（any size）、缶の胴（body）と巻き締め部（seam）まで。薄い字をなぞって打つ。</p><div class="ghost">'+esc(GHOST)+'</div><input class="qin" id="qin" autocomplete="off" autocapitalize="off" placeholder="ここに打つ" value="'+esc(D.q||'')+'"><button class="w" id="qok" style="margin-top:6px">この行で直す</button><div class="msg" id="ms"></div><div class="hint" id="ht">No dents of ＿＿＿＿ on the body or the seam（大きさを問わず）</div><button class="g" id="hb" style="margin-top:8px">ヒント</button>';
+   else d.innerHTML=head;
+  }else if(s.walk){
+   if(dn)d.innerHTML=head+walkHtml(s,i,s.walk.length)+'<div class="mean"><b>意味</b>　'+esc(s.m)+'</div>';
+   else if(isCur){var n=wk[i]||1;d.innerHTML=head+walkHtml(s,i,n)+'<button class="w" id="wn" style="margin-top:8px">'+(n<s.walk.length?'次の行に進む（'+n+'／'+s.walk.length+'）':'確かめた')+'</button>'}
+   else d.innerHTML=head;
+  }else if(dn)d.innerHTML=head+'<div class="msg ok">'+esc(s.f)+'</div><div class="mean"><b>意味</b>　'+esc(s.m)+'</div>';
+  else if(isCur){
+   var hw=s.how?'<p class="how2">'+esc(s.how)+'</p>':'';var pm=PERM[i]||s.choice.map(function(_,j){return j});
+   d.innerHTML=head+hw+'<div class="chs">'+pm.map(function(j){return '<button data-c="'+j+'">'+esc(s.choice[j])+'</button>'}).join('')+'</div><div class="msg" id="ms"></div>'+(s.hint?'<div class="hint" id="ht">'+esc(s.hint)+'</div><button class="g" id="hb" style="margin-top:8px">ヒント</button>':'');
+  }else d.innerHTML=head;
+  }catch(err){d.innerHTML='<div class="qq">'+noB(i<LOCK_AT?i+1:i+2)+esc(s.q)+'</div><div class="msg ng">表示できませんでした。下の「困ったとき」→「自分でやり直す」を押してください。</div>';D={ev:[0,0,0,0,0,0],q:''};saveD()}
+  box.appendChild(d);
+  if(dn&&DOCS[i]){var dc=document.createElement('div');dc.innerHTML=docHtml(DOCS[i][0],DOCS[i][1],DOCS[i][2]);dc.firstChild.classList.add('j'+i);box.appendChild(dc.firstChild)}
+  if(dn&&i===12){var ex=document.createElement('div');ex.className='mean';ex.style.margin='8px 0';ex.innerHTML='<b>ほかの行も直しました</b><br>⑥ 外箱：封印番号を船積通知に書く（封印の控えが効いた）<br>⑧ 検品：積み込みの立ち会い・日時入りの写真<br>⑨ 新しい行：クレームの期限と、仲裁条項';box.appendChild(ex)}
+  if(s.stop&&dn){var st=document.createElement('div');st.innerHTML=stopHtml(STOPS[i]||'');st.firstChild.classList.add('j'+i);box.appendChild(st.firstChild)}
+ });
+ if(c>=N){var e=document.createElement('div');e.className='foot';e.innerHTML='<h3>今日の足あと（あなたがやったこと）</h3><ol>'+footItems().map(function(x){return '<li>'+esc(x[1])+'</li>'}).join('')+'</ol><p class="how2" style="margin:8px 0 0">この足あとは、PDF の1ページ目にも載ります。次回（第13回）は、ここまでの総仕上げです。</p>';box.appendChild(e)}
+ $('pg').style.width=(ok.filter(Boolean).length/N*100)+'%';
+ if(c<N&&!blocked){var s=S[c];
+  if(s.ev){box.querySelectorAll('.evr button').forEach(function(b){b.onclick=function(){var j=+b.dataset.e,v=b.dataset.v==='1';
+    if(v===EVID[j].a){D.ev[j]=1;saveD();if(D.ev.every(Boolean)){jump=c;ok[c]=true;render()}else renderSteps()}
+    else{bad(EVID[j].a?'これは使えます。事実を示す証拠です':'これは使えません。'+EVID[j].r)}}})}
+  else if(s.type){var hb=$('hb');if(hb)hb.onclick=function(){$('ht').style.display='block'};
+   $('qin').addEventListener('input',function(){D.q=this.value;saveD()});
+   $('qok').onclick=function(){var t=z($('qin').value).toLowerCase();if(t.indexOf('dent')>=0&&t.indexOf('any size')>=0){D.q=$('qin').value.trim();saveD();jump=c;ok[c]=true;render()}else bad('「どんな大きさでも」を英語で。any size を入れてみましょう（ヒント参照）')}}
+  else if(s.walk){$('wn').onclick=function(){var n=wk[c]||1;if(n<s.walk.length){wk[c]=n+1;renderSteps()}else{jump=c;ok[c]=true;render()}}}
+  else{var hb2=$('hb');if(hb2)hb2.onclick=function(){$('ht').style.display='block'};
+   box.querySelectorAll('.chs button').forEach(function(b){b.onclick=function(){answerChoice(+b.dataset.c)}})}}
+ box.querySelectorAll('[data-doc]').forEach(function(b){b.onclick=function(){tab=+b.dataset.doc;renderDocs();$('tabs').scrollIntoView({behavior:'smooth',block:'start'})}});
+ var w=$('wd');if(w){$('nx').onclick=openGo;w.addEventListener('keydown',function(e){if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter')openGo()})}
+}
+function noB(n){return '<span class="no">'+n+'</span>'}
+function replyHtml(){return '<div class="reply"><b>ORANGE HARBOR FOODS CO., LTD.</b>　January 22, 2027<br>Thank you for your claim. The dents are minor and the cans of this degree are saleable. We cannot accept your claim.<div style="margin-top:6px;color:#5b6773;font-size:14px">（日本語）軽いへこみです。この程度の缶は売れます。クレームは受け入れられません。</div></div>'}
+function lockEl(){
+ var d=document.createElement('div');
+ if(go){d.className='step done';d.innerHTML='<div class="qq">'+noB(LOCK_AT+1)+'<span class="tag">売り手</span>売り手（先生）から、返事が来ました</div>'+replyHtml()+'<div class="mean"><b>意味</b>　売り手は、すぐには認めません。ここから「揉める」が始まります。弊社は、へこみの程度の食い違いと、証拠の力を、このあと確かめます。</div>';return d}
+ var ready=ok.slice(0,LOCK_AT).every(Boolean);d.className='lockcard'+(ready?'':' step lock');
+ d.innerHTML='<div class="qq">'+noB(LOCK_AT+1)+'売り手の窓口：先生（売り手）がクレームを受け取ると（受け入れるとは限らない）、合言葉が出ます</div>'+(ready?'<p class="how2">売り手（先生）に、証拠ファイルを見せてクレームを出してください。合言葉を入れてください（半角英字）。</p><div class="row"><input id="wd" autocomplete="off" placeholder="合言葉（半角英字）"><button id="nx">返事をもらう</button></div><div class="msg" id="wm"></div>':'<p class="how2">⑩までやると、ここが開きます。</p>');
+ return d;
+}
+function openGo(){var w=z($('wd').value).replace(/[Ａ-Ｚａ-ｚ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).trim().toLowerCase();if(w!==WORD){var m=$('wm');m.className='msg ng';m.textContent='合言葉が違います。先生（売り手）が言う言葉を、半角英字で入れてください';return}jump=LOCK_AT;go=true;render()}
+
+/* ===== 書類 ===== */
+function B(x,w){x=(x==null?'':String(x)).trim();return x?esc(x):'<span class="blank" style="min-width:'+(w||7)+'em"></span>'}
+function A(i,t,w){return ok[i]?t:B('',w||8)}
+function dentSvg(){var s='<svg viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif"><rect width="360" height="120" fill="#e9e4da"/>';
+ for(var r=0;r<2;r++)for(var k=0;k<8;k++){var x=22+k*42,y=22+r*50,dent=(r===1&&(k===2||k===3||k===6))||(r===0&&k===5);
+  s+='<rect x="'+x+'" y="'+y+'" width="34" height="38" rx="4" fill="#d9a441" stroke="#7a5a1a" stroke-width="1.5"/><ellipse cx="'+(x+17)+'" cy="'+y+'" rx="17" ry="5" fill="#eed9a0" stroke="#7a5a1a" stroke-width="1.5"/>';
+  if(dent)s+='<path d="M'+(x+4)+' '+(y+14)+' q13 10 26 0 q-8 16 -26 0z" fill="#8a5d10"/><path d="M'+(x+6)+' '+(y+13)+' l22 6" stroke="#5a3d08" stroke-width="2"/>'}
+ return s+'<text x="352" y="114" font-size="10" fill="#444" text-anchor="end">19 JAN 2027 14:20</text></svg>'}
+function sheet1(){
+ var c=val('company')||'（会社名）';
+ var r=function(a,b,cc){return '<tr><td>'+a+'</td><td>'+b+'</td><td>'+cc+'</td></tr>'};
+ return '<h3>CLAIM FILE</h3><div class="h3s">事件ファイル　Contract No. OHF-2026-118　B/L No. '+BLNO+'　'+esc(c)+'</div>'+
+ '<div class="two2"><div class="photo">'+(ok[0]?dentSvg():'<div style="height:100px"></div>')+'授業用の図（実際は、日時入りの写真）</div>'+
+ '<div><table class="ft"><tr><th>へこんだ数</th><td>'+A(1,DENT+' ctn',5)+'</td></tr><tr><th>割合（80 ÷ 1,600）</th><td>'+A(1,nf(PCT,1)+' ％',5)+'</td></tr><tr><th>無事な数</th><td>'+A(1,nf(GOOD)+' ctn（店に並べられる）',8)+'</td></tr><tr><th>呼び方</th><td>'+A(1,'分損（Partial Loss）',8)+'</td></tr></table></div></div>'+
+ '<h4>① 経過（日付を並べる）</h4><table class="ft"><tr><th style="width:16%">日付</th><th>できごと</th></tr>'+
+ '<tr><td>11 Jan</td><td>'+A(7,'工場でバンニング・封印 '+SEAL,10)+'</td></tr>'+
+ '<tr><td>12 Jan</td><td>'+A(7,'港へ向かうトラックが軽く衝突／CY に搬入（EIR にかすり傷）',12)+'</td></tr>'+
+ '<tr><td>15 Jan</td><td>'+A(7,'船に積む＝ここから弊社の危険（CFR）',10)+'</td></tr>'+
+ '<tr><td>19 Jan</td><td>'+A(0,'弊社の倉庫で開封。80 ctn にへこみ。封印は '+SEAL+' のまま',12)+'</td></tr>'+
+ '<tr><td>20 Jan</td><td>'+A(7,'サーベイ・レポート '+SURVNO+'（'+SURV+'）',10)+'</td></tr></table>'+
+ '<h4>② 誰に言える？</h4><table class="ft"><tr><th style="width:24%">相手</th><th style="width:22%">言える？</th><th>理由</th></tr>'+
+ r('保険会社',A(3,'<span class="ng2">出ない見込み</span>',6),A(3,'積む前の事故（弊社が損をする前）',10))+
+ r('銀行（L/C）',A(4,'<span class="ng2">払う</span>',6),A(4,'書類どおりなら払う約束。品質は見ない',10))+
+ r('船会社',A(5,'<span class="ng2">言えない</span>',6),A(5,'中身は見ていない（SAID TO CONTAIN）',10))+
+ r('売り手',A(8,'<span class="ok2">言える</span>',6),A(8,'積む前の事故＝売り手の危険（CFR）',10))+'</table>'+
+ '<h4>③ 証拠ファイル</h4><table class="ft"><tr><th>証拠</th><th style="width:16%">判定</th></tr>'+EVID.map(function(e){return '<tr><td>'+esc(e.t)+'</td><td>'+A(9,e.a?'<span class="ok2">使える</span>':'<span class="ng2">使えない</span>',5)+'</td></tr>'}).join('')+'</table>'+
+ '<h4>今日の足あと</h4><table class="ft"><tr><td>'+footItems().map(function(x){return (x[0]?'✓ ':'□ ')+esc(x[1])}).join('<br>')+'</td></tr></table>'+
+ '<div class="note">会社名・番号・日付・写真は授業用（架空）。</div>';
+}
+function sheet2(){
+ var c=val('company')||'（会社名）',a=val('addr'),sg=val('signer');
+ var r=function(k,v){return '<tr><th style="width:30%">'+k+'</th><td>'+v+'</td></tr>'};
+ return '<h3>CLAIM LETTER</h3><div class="h3s">クレーム・レター（売り手へ）</div><div class="letter">'+
+ '<div style="text-align:right">Date: January 21, 2027</div>'+
+ '<p>To: '+SELLER+'<br>Shanghai, China</p>'+
+ '<p>From: '+esc(c)+'<br>'+esc(a)+'</p>'+
+ '<table class="ft">'+r('Re','Sales Contract No. OHF-2026-118, Canned Mandarin Oranges, 1,600 cartons')+r('B/L No. ／ Container ／ Seal',BLNO+'　／　'+CNTR+'　／　'+SEAL)+r('Claim',A(1,'Dented cans: '+DENT+' cartons out of '+nf(QTY)+' ('+nf(PCT,1)+'%)',10))+'</table>'+
+ '<p>Dear Sirs,</p><p>On opening the container at our warehouse on January 19, 2027, we found dented cans in '+A(1,DENT+' cartons',5)+'. The container seal was intact and its number agreed with the shipping documents.</p>'+
+ '<p>According to the enclosed records, the damage occurred '+A(7,'on January 12, 2027, when the truck carrying the container to the port was involved in a collision',14)+', before loading on board.</p>'+
+ '<p>We therefore claim compensation for the damaged cartons: '+A(13,DENT+' cartons x USD '+nf(UNIT,2)+' = <b>USD '+nf(CLAIM,2)+'</b>',14)+'.</p>'+
+ '<table class="ft"><tr><th>Enclosed（添付）</th></tr><tr><td>'+A(9,'1. Photographs (dated)<br>2. Survey Report No. '+SURVNO+'<br>3. Container seal record (No. '+SEAL+')<br>4. Accident record of the trucking company and EIR',14)+'</td></tr></table>'+
+ '<p>Yours faithfully,<br>'+esc(c)+'<br>'+B(sg,14)+'</p></div>'+
+ '<div class="note">英語は、契約書・Offer と同じ「型」です。数字と日付を確かめれば十分です。売り手・鑑定会社の名前・番号は授業用（架空）。</div>';
+}
+function sheet3(){
+ var c=val('company'),sg=val('signer');
+ var it=[['Net content','425 g per can','425 g per can',0],['Drained weight','234 g per can','234 g per can',0],
+  ['Cans','No dents, rust or swelling',null,1],
+  ['Syrup','Light syrup, Brix 14% or more and less than 18%, clear','Light syrup, Brix 14% or more and less than 18%, clear',0],
+  ['Segments','Whole segments, size M: 21–35 segments per 100 g; broken segments max. 10%','Whole segments, size M: 21–35 segments per 100 g; broken segments max. 10%',0],
+  ['Carton','24 cans per carton; shipping marks as instructed by the Buyer; strong enough for stacking','24 cans per carton; shipping marks as instructed by the Buyer; strong enough for stacking. <b>Container seal number to be stated in the Shipping Advice.</b>',1],
+  ['Label','Japanese label as per the Buyer\'s artwork, applied at the factory','Japanese label as per the Buyer\'s artwork, applied at the factory',0],
+  ['Inspection','Inspection before shipment; send photos to the Buyer','Inspection before shipment; send photos to the Buyer. <b>The Buyer\'s inspector may attend the loading of the container; dated photos of the loading to be sent.</b>',1],
+  ['Claims','—','<b>Claims to be notified within 7 days after arrival, with a survey report. Any dispute to be settled by arbitration.</b>',1]];
+ var rows=it.map(function(r,j){var chg=r[3]&&ok[12];var nw=r[0]==='Cans'?(ok[12]?'<b>Cans: '+esc(qline())+'. Photo samples attached (OK / NG).</b>':r[1]):(r[3]&&!ok[12]?r[1]:r[2]);
+  return '<tr'+(chg?' class="chg"':'')+'><td>'+(j+1)+'</td><td>'+r[0]+'</td><td class="sm">'+r[1]+'</td><td>'+nw+'</td></tr>'}).join('');
+ return '<h3>QUALITY REQUIREMENTS</h3><div class="h3s">品質要求書・改訂版（次の取引用）　左＝第10回の要求、右＝改訂（直した行はオレンジ）</div>'+
+ '<table class="ft"><colgroup><col style="width:20%"><col style="width:80%"></colgroup><tr><th>To</th><td>'+SELLER+'</td></tr><tr><th>From</th><td>'+B(c,14)+'　'+B(sg,12)+'</td></tr><tr><th>Date ／ Re</th><td>February 1, 2027 ／ For the next order, based on Contract No. OHF-2026-118</td></tr></table>'+
+ '<table class="qt"><colgroup><col style="width:7%"><col style="width:13%"><col style="width:31%"><col style="width:49%"></colgroup><tr><th>No.</th><th>Item</th><th>第10回（2 Dec）</th><th>改訂版</th></tr>'+rows+'</table>'+
+ '<h4>どこを、なぜ直したか（「あああ！」）</h4><table class="ft"><tr><th style="width:20%">行</th><th>なぜ</th></tr>'+
+ '<tr><td>3 Cans</td><td>'+A(12,'「No dents」の中身を決めていなかった。売り手は「小さいのは OK」と読んだ',14)+'</td></tr>'+
+ '<tr><td>6 Carton</td><td>'+A(12,'封印番号を控えておいたのが効いた。次は最初から書類に書く',14)+'</td></tr>'+
+ '<tr><td>8 Inspection</td><td>'+A(12,'工場の検品は、積み込みと輸送を見ていない。立ち会い・写真を足す',14)+'</td></tr>'+
+ '<tr><td>9 Claims</td><td>'+A(12,'揉めたときの期限と決め方を、先に決めておく（仲裁条項）',14)+'</td></tr></table>'+
+ '<div class="note">補足：コンテナ貨物は、本来 CIP が向く（積む前から保険が効く）。実務は今も FOB・CFR・CIF が主流。</div>';
+}
+function renderDocs(){
+ var hs=[sheet1(),sheet2(),sheet3()];
+ $('pvs').innerHTML=hs.map(function(h,i){return '<div class="pv'+(i!==tab?' tabhide':'')+(i===2?' lastp':'')+'"><div class="sheet">'+h+'</div></div>'}).join('');
+ $('tabs').innerHTML=['① 事件ファイル','② クレーム・レター','③ 品質要求書 改訂版'].map(function(t,i){return '<button data-t="'+i+'" class="'+(i===tab?'on':'')+'">'+t+'</button>'}).join('');
+ $('tabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){tab=+b.dataset.t;renderDocs()}});fit();
+}
+function fit(){document.querySelectorAll('.pv').forEach(function(pv){var sh=pv.firstElementChild,w=pv.clientWidth;if(!w)return;var k=Math.min(1,w/794);sh.style.transform=k<1?'scale('+k+')':'';pv.style.height=k<1?Math.ceil(sh.offsetHeight*k)+'px':''})}
+window.addEventListener('resize',fit);
+function all(a,b){return ok.slice(a,b).every(Boolean)}
+function renderFlow(){var st=[['開封',all(0,2)],['後出し',all(2,7)],['原因・証拠',all(7,10)],['クレーム',go],['揉める',all(10,12)],['書き直し',ok[12]],['値引き',all(13,15)]];var on=st.findIndex(function(x){return !x[1]});
+ $('flow').innerHTML=st.map(function(x,i){return '<span class="'+(x[1]?'dn':(i===on?'on':''))+'">'+(x[1]?'✓ ':'')+x[0]+'</span>'}).join('<span style="border:0;background:none;padding:3px 0">→</span>')}
+function renderChecks(){var L=[];function add(c,t){L.push('<li class="'+(c?'y':'n')+'">'+(c?'○ ':'× ')+t+'</li>')}
+ add(!!val('company')&&!!val('signer'),'会社名と署名する人が入っている');add(!!val('addr'),'住所が入っている（クレーム・レター）');add(all(0,7),'開けたとき・封印・保険・L/C・B/L・検品を確かめた');add(all(7,10),'原因を調べ、証拠ファイルをそろえた');add(go,'売り手にクレームを出した');add(all(10,12)&&ok[12],'揉め方を確かめ、品質要求書を書き直した');add(all(13,15),'値引きの額を出した');$('checks').innerHTML=L.join('')}
+function scrollNext(){if(jump<0)return;var j=jump;jump=-1;
+ var t=document.querySelector('#steps .stop.j'+j)||document.querySelector('#steps .done-doc.j'+j)||document.querySelector('#steps .step:not(.done):not(.lock)')||document.querySelector('#steps .lockcard')||document.querySelector('#steps .foot');
+ if(!t)return;var r=t.getBoundingClientRect();if(r.top<60||r.top>window.innerHeight*0.6){try{t.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){t.scrollIntoView()}}}
+function render(){if(jump>=0&&$('hm'))$('hm').textContent='';renderSteps();renderDocs();renderChecks();renderFlow();$('prev').innerHTML=prevHtml();savePg();scrollNext()}
+
+KEYS.forEach(function(k){$(k).addEventListener('input',function(){saveIn();renderDocs();renderChecks()})});
+$('imp').onclick=function(){var m=$('impMsg'),g=applyPrev();saveIn();render();m.className=g.length?'msg ok':'msg ng';m.textContent=g.length?'読み込みました：'+g.join('・')+'。目で確認してください。':'読み込める内容がありません。手で入力するか、困ったときの「見本を入れる」を使ってください。'};
+$('back').onclick=function(){var e=document.querySelector('#steps .step:not(.done):not(.lock)')||document.querySelector('#steps .lockcard')||$('steps');e.scrollIntoView({behavior:'smooth',block:'center'})};
+$('print').onclick=function(){var old=document.title,cn=val('company').replace(/[^\w\-]+/g,'_').replace(/^_+|_+$/g,'');document.title='Claim_docs_'+(cn||'draft');$('pm').className='msg';$('pm').textContent='印刷画面で「PDFに保存」を選んでください（3ページ）。';try{window.print()}catch(e){$('pm').textContent='印刷画面を開けませんでした。ブラウザのメニューから「印刷」を選んでください。'}setTimeout(function(){document.title=old},1500)};
+function fillFrom(one){var g=0;while(g++<40){var c=ok.indexOf(false);if(c<0)break;if(c>=LOCK_AT&&!go)break;if(c===9)D.ev=[1,1,1,1,1,1];if(c===12&&!(D.q||'').trim())D.q=GHOST;ok[c]=true;if(one)break}saveD()}
+$('h1').onclick=function(){var c=ok.indexOf(false);if(c<0)return;if(c>=LOCK_AT&&!go){$('hm').textContent='ここから先は、先生（売り手）の返事が必要です。合言葉を待ってください。';return}fillFrom(true);render();$('hm').textContent='答えを入れました。「意味」を確認してください。'};
+$('h2').onclick=function(){fillFrom(false);render();$('hm').textContent=ok.every(Boolean)?'最後まで入りました。入った答えと「意味」を読んでください。':'証拠ファイルまで入りました。この先は、先生（売り手）の返事のあとです。合言葉を入れたら、もう一度このボタンを押せます。'};
+$('h3').onclick=function(){ok=ok.map(function(){return false});wk={};D={ev:[0,0,0,0,0,0],q:''};saveD();render();$('hm').textContent='④の最初に戻りました。（売り手の返事は、そのままです）'};
+$('hS').onclick=function(){if(!val('company'))$('company').value='SAMPLE TRADING CO., LTD.';if(!val('signer'))$('signer').value='Hanako Sato, Import Manager';if(!val('addr'))$('addr').value='静岡県静岡市清水区○○町1-2-3';saveIn();render();$('hm').textContent='見本を入れました。会社名などは、自分のものに直してください。'};
+if(teacher){var tb=$('tbar');tb.style.display='block';
+ tb.innerHTML='<b>先生用</b>　合言葉（売り手）：<b>'+WORD+'</b>　へこみ '+DENT+' ctn／'+nf(QTY)+' ctn＝'+nf(PCT,1)+'％　値引き '+DENT+' × USD '+nf(UNIT,2)+' ＝ USD '+nf(CLAIM,2)+'　代金 JPY '+nf(PAY)+'<br><button id="tA">返事の前まで全部入れる</button> <button id="tP">売り手の返事を出す</button> <button id="tB">全部入れる</button> <button id="tC">空にする</button>';
+ $('tA').onclick=function(){fillFrom(false);render()};$('tP').onclick=function(){go=true;render()};$('tB').onclick=function(){go=true;D.ev=[1,1,1,1,1,1];if(!(D.q||'').trim())D.q=GHOST;ok=ok.map(function(){return true});saveD();render()};$('tC').onclick=function(){ok=ok.map(function(){return false});go=false;wk={};D={ev:[0,0,0,0,0,0],q:''};saveD();render()};}
+loadAll();render();
+})();
+</script>
+</body></html>
