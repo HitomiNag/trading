@@ -144,11 +144,12 @@ button.g{background:var(--soft);color:var(--fg);border:1px solid var(--line)}but
 <div class="f"><label for="ceo">CEO の名前（あなたの名前。漢字でもローマ字でも）</label><input id="ceo" autocomplete="off" placeholder="例：清水 花子"></div>
 <div class="msg" id="impMsg"></div></div>
 <div id="eps"></div>
-<div class="card" id="pvwrap"><h2>書類を見る（A4）</h2>
+<div class="card" id="pvwrap"><h2 id="pvh">書類を見る（A4）</h2>
 <p class="sub" style="margin:0 0 4px">番号を押すと、その書類が A4 で出ます。</p>
+<button class="w" id="back0" style="display:none"></button>
 <div id="pvs"></div>
-<button class="w" id="pdf1">この書類を PDF で保存</button>
-<button class="w g" id="back">↑ 打つ所に戻る</button>
+<button class="w" id="back">↑ 打つ所に戻る</button>
+<button class="w g" id="pdf1">この書類を PDF で保存（自由）</button>
 <div class="tabs" id="tabs"></div></div>
 <div id="certwrap"><h2 class="sec">修了証</h2>
 <p class="sub" id="cs"></p>
@@ -168,6 +169,7 @@ button.g{background:var(--soft);color:var(--fg);border:1px solid var(--line)}but
 <button class="w g" id="hReset">最初からやり直す</button><div class="msg" id="hm"></div></details>
 <div id="allp"></div>
 </main>
+<div id="nbar" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(251,248,241,.96);border-top:2px solid #8C6A2B;padding:8px 14px calc(8px + env(safe-area-inset-bottom))"><button class="w" id="back1" style="margin:0 auto;max-width:652px;display:block"></button></div>
 <script>
 (function(){
 'use strict';
@@ -337,13 +339,13 @@ function judge(d,v){var w=d.own?val(d.own):want(d);if(!norm(v))return 0;
  if(!w)return 1;if(norm(v)===norm(w))return 2;
  var isN=/^[\d,]+(\.\d+)?$/.test(w);if(isN&&/^\d+(\.\d*)?$/.test(norm(v))&&parseFloat(norm(v))===parseFloat(norm(w)))return 1;
  return 0} /* 2＝すぐ完成　1＝打ち終わるのを待って完成 */
-var timer=null;
+var timer=null,after='';
 function lastOf(i){return i===N-1||DOCS[i+1].ep!==DOCS[i].ep}
 function done(i,quiet){clearTimeout(timer);if(ok[i])return;ok[i]=true;tab=i;savePg();if(quiet)return;
  var nx=ok.indexOf(false,i+1);if(nx<0)nx=ok.indexOf(false);open=nx;
  var ae=document.activeElement;if(ae&&ae.blur)ae.blur();
  render();pop(DOCS[i].s);
- setTimeout(function(){var all=nx<0,t=all?$('certwrap'):(lastOf(i)?$('stop'+DOCS[i].ep):$('d'+nx));if(t)t.scrollIntoView({behavior:'smooth',block:all?'start':(lastOf(i)?'center':'start')})},650)}
+ after=nx<0?'cert':(lastOf(i)?'stop'+DOCS[i].ep:'d'+nx);tab=i;renderPv();setTimeout(function(){$('pvwrap').scrollIntoView({behavior:'smooth',block:'start'})},650)}
 function pop(s){var p=$('pop');p.innerHTML='<div><span>'+s[0]+'</span><span>'+s[1]+'</span></div>';p.classList.add('on');setTimeout(function(){p.classList.remove('on')},760)}
 /* ===== 画面 ===== */
 function headT(d){return typeof d.head==='function'?d.head():d.head}
@@ -377,7 +379,7 @@ function fit(){document.querySelectorAll('#pvs .pv').forEach(function(pv){var sh
 window.addEventListener('resize',fit);
 function renderPv(){var t='';DOCS.forEach(function(d,i){if(i===0)t+='<div class="tg">輸入</div>';if(i===13)t+='<div class="tg">輸出</div>';t+='<button data-t="'+i+'" class="'+(i===tab?'on':(ok[i]?'':'nd'))+'">'+(i+1)+' '+esc(d.lb)+'</button>'});
  $('tabs').innerHTML=t;$('tabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){tab=+b.dataset.t;renderPv();$('pvwrap').scrollIntoView({behavior:'smooth',block:'start'})}});
- $('pvs').innerHTML='<div class="pv">'+sheet(tab)+'</div>';fit()}
+ $('pvs').innerHTML='<div class="pv">'+sheet(tab)+'</div>';fit();var nw=after&&ok[tab];$('pvh').textContent=nw?'📄 できた！ A4 で確かめよう（'+(tab+1)+' '+DOCS[tab].lb+'）':'書類を見る（A4）';$('nbar').style.display=nw?'block':'none';$('back0').style.display=nw?'block':'none';$('back').textContent=nw?(after==='cert'?'確かめた → 修了証へ':(after.indexOf('stop')===0?'確かめた → 前のスクリーンを見る':'確かめた → 次の書類へ')):'↑ 打つ所に戻る';$('back0').textContent=$('back1').textContent=$('back').textContent}
 var R=[-6,3,-3,5,-5,2,-4,6,-2,4];
 function grid(id,a,b){var g=$(id);if(!g.children.length)g.innerHTML=DOCS.slice(a,b).map(function(d,i){return '<div class="cell"><div class="seal" style="--r:'+R[i%10]+'deg"><span>'+d.s[0]+'</span><span>'+d.s[1]+'</span></div><div class="lb">'+esc(d.lb)+'</div></div>'}).join('');
  [].forEach.call(g.children,function(c,i){c.classList.toggle('on',ok[a+i])})}
@@ -387,13 +389,13 @@ function renderCert(){var n=ok.filter(Boolean).length,all=n===N;grid('gi',0,13);
  $('cnt').textContent=n+' ／ '+N;$('mini').innerHTML=ok.map(function(x,i){return '<i class="'+(x?'on':'')+'"></i>'+(i===12?'':'')}).join('')}
 /* ===== PDF ===== */
 function clr(){document.body.classList.remove('pdoc','pall');$('allp').innerHTML='';fit()}
-function pr(cls,title){document.body.classList.remove('pdoc','pall');if(cls)document.body.classList.add(cls);var old=document.title;document.title=title;try{window.print()}catch(e){}setTimeout(function(){document.title=old},1500)}
+function pr(cls,title){setTimeout(clr,4000);document.body.classList.remove('pdoc','pall');if(cls)document.body.classList.add(cls);var old=document.title;document.title=title;try{window.print()}catch(e){}setTimeout(function(){document.title=old},1500)}
 window.addEventListener('afterprint',clr);
 function fn(){return (val('company').replace(/[^\w\-]+/g,'_').replace(/^_+|_+$/g,'')||'draft')}
 $('pdf1').onclick=function(){pr('pdoc','Doc'+(tab+1)+'_'+fn())};
 $('print').onclick=function(){pr('','Certificate_'+fn())};
 $('printAll').onclick=function(){if(ok.indexOf(true)<0)return;$('allp').innerHTML=ok.map(function(x,i){return x?'<div class="pv">'+sheet(i)+'</div>':''}).join('');pr('pall','Documents_'+fn())};
-$('back').onclick=function(){if(open<0)open=ok.indexOf(false);if(open<0){$('certwrap').scrollIntoView({behavior:'smooth'});return}render();$('d'+open).scrollIntoView({behavior:'smooth',block:'start'})};
+$('back0').onclick=function(){$('back').onclick()};$('back1').onclick=function(){$('back').onclick()};$('back').onclick=function(){if(after){var a=after;after='';renderPv();var t=a==='cert'?$('certwrap'):$(a);if(a.indexOf('d')===0)render(),t=$(a);if(t){t.scrollIntoView({behavior:'smooth',block:a.indexOf('stop')===0?'center':'start'});return}}if(open<0)open=ok.indexOf(false);if(open<0){$('certwrap').scrollIntoView({behavior:'smooth'});return}render();$('d'+open).scrollIntoView({behavior:'smooth',block:'start'})};
 ['company','ceo'].forEach(function(k){$(k).addEventListener('input',function(){saveIn();renderCert();renderPv()});$(k).addEventListener('change',function(){render()})});
 function fillAll(){for(var i=0;i<N;i++)if(!ok[i]){fill(i);done(i,true)}open=-1;render()}
 function reset(){ok=ok.map(function(){return false});open=0;tab=0;savePg();render()}
