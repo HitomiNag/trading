@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第14回 原価計算表（自分の商品を輸出する）</title>
+<style>
+:root{--blue:#1A5FB4;--or:#C45A00;--orl:#FCE9D8;--g:#555;--line:#ccc}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;color:#222;background:#f6f7f9;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:8px 0 4px}
+.sub{color:var(--g);font-size:13px;margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 14px}
+.card h2{font-size:16px;margin:0 0 8px;color:var(--blue)}
+label{display:block;font-weight:bold;margin:10px 0 4px}
+.row{display:flex;align-items:center;gap:6px}
+.row input{min-width:0}
+input{font-size:20px;padding:8px 10px;width:100%;border:2px solid var(--blue);border-radius:8px}
+input:focus{outline:3px solid #c9dcf5}
+.unit{white-space:nowrap;font-weight:bold}
+.hint{font-size:13px;color:var(--g);margin:4px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{border-bottom:1px solid #eee;padding:6px 4px;vertical-align:top}
+td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.big td{font-size:17px;font-weight:bold;color:var(--or);border-top:2px solid var(--or)}
+.fix{color:var(--g);font-size:12px}
+.ans{background:var(--orl);border:2px solid var(--or);border-radius:12px;padding:14px;text-align:center}
+.ans .p{font-size:28px;font-weight:bold;color:var(--or)}
+.ans .s{font-size:14px}
+.note{font-size:13px;color:var(--g)}
+.warn{color:#C00000;font-weight:bold;font-size:13px}
+button{font-size:16px;padding:10px 14px;border-radius:8px;border:0;background:var(--blue);color:#fff;font-weight:bold;width:100%;margin-top:6px}
+button.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.ph figure{margin:0;position:relative;width:31%;}
+.ph img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.ph .x{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;border:0;font-size:16px;line-height:28px;padding:0;margin:0}
+@media print{.ph .x{display:none}}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:12px;line-height:1.45}
+  .wrap{max-width:none;padding:0}
+  h1{font-size:18px}
+  .noprint,#phcard.empty,#clrnote,.hint{display:none!important}
+  .card{padding:8px 12px;margin:0 0 8px;break-inside:avoid}
+  .card h2{font-size:14px;margin:0 0 4px}
+  input{font-size:13px;padding:3px 6px;border-width:1px}
+  label{margin:6px 0 2px}
+  td{padding:3px 4px}
+  table{font-size:12px}
+  tr.big td{font-size:14px}
+  .ans{padding:8px;break-inside:avoid;break-before:avoid}
+  .ans .p{font-size:22px}
+  .ph figure{width:30%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>原価計算表：自分の商品を輸出する</h1>
+<p class="sub"><b>年末年始の宿題</b>（第14回 1月13日までに）。売りたい商品の <b>仕入れ値・大きさ・重さ</b> を入れて <b>1箱の入数</b> を決めると、ジプン国（Pakpo）向けの値段が出ます。入れた数字は、このスマホの中だけに保存されます。</p>
+
+<div class="card">
+<h2>① 箱は全員同じ。中に入る数は、あなたの商品で決まる</h2>
+<p class="note" style="margin:0">コンテナ1本に積む箱は、全員 <b>1,000 箱</b>（輸出用の箱：50×33×20 cm、0.033 m³、1箱 20 kg まで）。20フィートコンテナ（33 m³・20,000 kg）に、容積でも重さでもちょうど 1,000 箱。<br>実際は商品ごとに箱を決めるので、こんなことは普通はありません。授業では<b>便宜上</b>、みんな同じ箱に詰めることにします。</p>
+</div>
+
+<div class="card">
+<h2>② 自分の商品を測る</h2>
+<label for="item">商品名（メモ。なくても計算できます）</label>
+<input id="item" type="text" placeholder="例：うなぎパイ" style="font-size:17px">
+<label for="cost">1個の仕入れ値</label>
+<div class="row"><span class="unit">JPY</span><input id="cost" type="number" inputmode="decimal" min="0" step="1" placeholder="例：100"><span class="unit">／個</span></div>
+<p class="hint">お店で買う値段（税抜）でかまいません。</p>
+<label>1個の大きさ（箱や袋ごと。いちばん出っぱった所で測る）</label>
+<div class="row"><input id="d1" type="number" inputmode="decimal" min="0" step="0.1" placeholder="縦"><input id="d2" type="number" inputmode="decimal" min="0" step="0.1" placeholder="横"><input id="d3" type="number" inputmode="decimal" min="0" step="0.1" placeholder="高さ"><span class="unit">cm</span></div>
+<label for="wt">1個の重さ</label>
+<div class="row"><input id="wt" type="number" inputmode="decimal" min="0" step="1" placeholder="例：120"><span class="unit">g</span></div>
+<p class="hint">はかりがなければ、袋に書いてある内容量でかまいません。</p>
+</div>
+
+<div class="card" id="phcard">
+<h2>写真（3枚まで）</h2>
+<p class="note" style="margin:0 0 6px">第14回のカタログで使います。スマホで撮るか、写真フォルダから選ぶ。<br>・自分で撮った写真か、メーカーが使ってよいとしている画像だけ。<br>・人の顔は写さない。<br>・写真はこのスマホの中にだけ保存され、どこにも送られません。</p>
+<div class="ph" id="phs"></div>
+<input id="phin" type="file" accept="image/*" style="display:none">
+<button class="ghost noprint" id="phbtn" type="button">＋ 写真を入れる</button>
+<p class="warn" id="phw"></p>
+</div>
+
+<div class="card">
+<h2>③ 1箱に何個入る？</h2>
+<table>
+<tr><td>1個の容積（縦 × 横 × 高さ ÷ 1,000,000）</td><td class="v" id="v1">—</td></tr>
+<tr><td>容積から（0.033 ÷ 1個の容積）<br><span class="fix">すき間を考えない数</span></td><td class="v" id="v2">—</td></tr>
+<tr><td>並べたとき（縦・横・高さに何個ずつ並ぶか）<br><span class="fix" id="v3s">向きを変えて、いちばん多く入る並べ方</span></td><td class="v" id="v3">—</td></tr>
+<tr><td>重さから（20 kg ÷ 1個の重さ）</td><td class="v" id="v4">—</td></tr>
+<tr class="big"><td>入れられる上限</td><td class="v" id="v5">—</td></tr>
+</table>
+<p class="note" id="vnote">容積で割った数と、並べた数。どちらが多い？　なぜ違う？</p>
+<label for="qty">1箱の入数（自分で決める）</label>
+<div class="row"><input id="qty" type="number" inputmode="numeric" min="1" step="1" placeholder="上限以下で"><span class="unit">個／箱</span></div>
+<p class="hint">すき間に緩衝材を入れるなら、上限より少なくしてもかまいません。</p>
+</div>
+
+<div class="card">
+<h2>レート：今日の TTB で計算する</h2>
+<p class="note" style="margin:0 0 6px">輸出者は、受け取ったドルを銀行に売って円にします。銀行がドルを買うレート＝<b>TTB（電信買い相場）</b>（第10回）。<br>銀行のサイトで「外国為替相場 TTB」と検索して、<b>米ドル（USD）の TTB</b> を入れよう。レートは毎日変わるので、同じ商品でも、調べた日によってドルの値段が変わります。</p>
+<label for="ttb">今日の TTB（USD 1 ＝ JPY ？）</label>
+<div class="row"><span class="unit">JPY</span><input id="ttb" type="number" inputmode="decimal" min="0" step="0.01" placeholder="例：158.00"></div>
+<label for="ttbd">調べた日と、どこで調べたか</label>
+<input id="ttbd" type="text" placeholder="例：12月28日、○○銀行" style="font-size:17px">
+</div>
+
+<div class="card">
+<h2>④ 値段の計算（自動）</h2>
+<table>
+<tr><td>1箱の仕入れ（仕入れ値 × 入数）</td><td class="v" id="r1">—</td></tr>
+<tr><td>利益 20%<br><span class="fix">全員同じ。必ず儲ける！</span></td><td class="v" id="r2">—</td></tr>
+<tr><td>日本の諸掛り（1箱）<br><span class="fix">陸送 45,000＋通関 15,000＋THC 30,000 ＝ 90,000 ÷ 1,000 箱</span></td><td class="v">JPY 90.0</td></tr>
+<tr><td>1箱の合計（円）</td><td class="v" id="r3">—</td></tr>
+<tr><td id="fobl">FOB 単価（÷ TTB）</td><td class="v" id="r4">—</td></tr>
+<tr><td>海上運賃（1箱）<br><span class="fix">USD 1,000／コンテナ ÷ 1,000 箱</span></td><td class="v">USD 1.00</td></tr>
+<tr class="big"><td>CFR Pakpo 単価（1箱）</td><td class="v" id="r5">—</td></tr>
+<tr><td>コンテナ1本（1,000 箱）の合計</td><td class="v" id="r6">—</td></tr>
+<tr><td>1個あたり（CFR ÷ 入数）<br><span class="fix">参考。第15回、ジプン国の輸入者が見る値段</span></td><td class="v" id="r7">—</td></tr>
+</table>
+<p class="note">諸掛り・運賃は、みかん缶の輸出（第4〜8回）と同じ（コンテナ1本あたり）。箱の数だけ 1,000 箱。レートは自分で調べた今日の TTB。円は小数第1位、ドルはセントまで（四捨五入）。</p>
+</div>
+
+<div class="ans" id="ans">
+<div class="s">あなたの Offer の値段</div>
+<div class="p" id="big">USD —</div>
+<div class="s" id="bigs">per carton, CFR Pakpo, JITPUN</div>
+</div>
+<p class="warn" id="warn"></p>
+
+<div class="card noprint" style="margin-top:14px">
+<h2>⑤ 次にやること</h2>
+<p class="note" style="margin:0">・ジプン国の関税表で、自分の商品が入る行を選んでおく（税率だけで選ばなくていい。売りたいものを選んで、税率は確かめるだけ）。<br>・1月13日は、<b>商品の現物</b>を持ってくる（ない人は写真でOK）。<br>・入れた数字と写真は、第14回のツールで自動で読み込みます（同じスマホ・同じブラウザで開いてください）。</p>
+<button onclick="window.print()">この計算を PDF で保存</button>
+<button class="ghost" onclick="clr()">入れた数字と写真を消す</button>
+<p class="warn" id="clrnote"></p>
+</div>
+</div>
+<script>
+var KEY='boeki14-genka-v1';var F=['item','cost','d1','d2','d3','wt','qty','ttb','ttbd'];
+var $=function(i){return document.getElementById(i)};
+function r1d(x){return Math.round(x*10)/10}
+function r2d(x){return Math.round((x+1e-9)*100)/100}
+function yen(x){return 'JPY '+x.toLocaleString('ja-JP',{minimumFractionDigits:1,maximumFractionDigits:1})}
+function usd(x){return 'USD '+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function packMax(a,b,c){var B=[50,33,20],P=[[a,b,c],[a,c,b],[b,a,c],[b,c,a],[c,a,b],[c,b,a]],best=0,bp=null;
+  P.forEach(function(p){var n=[Math.floor(B[0]/p[0]+1e-9),Math.floor(B[1]/p[1]+1e-9),Math.floor(B[2]/p[2]+1e-9)],t=n[0]*n[1]*n[2];if(t>best){best=t;bp=n}});return {n:best,p:bp}}
+function sizes(){
+  var a=parseFloat($('d1').value),b=parseFloat($('d2').value),c=parseFloat($('d3').value),w=parseFloat($('wt').value);
+  var out={max:null};['v1','v2','v3','v4','v5'].forEach(function(i){$(i).textContent='—'});$('v3s').textContent='向きを変えて、いちばん多く入る並べ方';
+  if(a>0&&b>0&&c>0){var v=a*b*c/1e6;$('v1').textContent=v.toFixed(6)+' m³';$('v2').textContent=Math.floor(0.033/v+1e-9)+' 個';
+    var pk=packMax(a,b,c);out.pack=pk.n;$('v3').textContent=pk.n+' 個';if(pk.p)$('v3s').textContent=pk.p[0]+' × '+pk.p[1]+' × '+pk.p[2]+'（向きを変えて、いちばん多く入る並べ方）';
+    if(pk.n===0)$('v3s').textContent='どの向きでも箱に入りません。入数は自分で決めて入れてください（先生に相談）。'}
+  if(w>0){out.wmax=Math.floor(20000/w+1e-9);$('v4').textContent=out.wmax+' 個'}
+  if(out.pack>0&&out.wmax>0)out.max=Math.min(out.pack,out.wmax);else if(out.pack>0)out.max=out.pack;else if(out.wmax>0&&out.pack===undefined)out.max=null;
+  if(out.max)$('v5').textContent=out.max+' 個';
+  return out;
+}
+function calc(){
+  var sz=sizes();
+  var c=parseFloat($('cost').value), q=parseInt($('qty').value,10);
+  var ids=['r1','r2','r3','r4','r5','r6','r7'];
+  $('warn').textContent='';
+  var tmp=false;
+  if(!(q>0)&&sz.max){q=sz.max;tmp=true}
+  if(!(c>0)||!(q>0)){ids.forEach(function(i){$(i).textContent='—'});$('big').textContent='USD —';$('bigs').textContent='per carton, CFR Pakpo, JITPUN';save();return}
+  var box=r1d(c*q), prof=r1d(box*0.2), dom=90, tot=r1d(box+prof+dom);
+  var rt=parseFloat($('ttb').value), rtmp=false; if(!(rt>0)){rt=158;rtmp=true}
+  $('fobl').textContent='FOB 単価（÷ '+(rtmp?'158（仮）':rt.toFixed(2))+'）';
+  var fob=r2d(tot/rt), cfr=r2d(fob+1), all=r2d(cfr*1000), per=r2d(cfr/q);
+  $('r1').textContent=yen(box);$('r2').textContent=yen(prof);$('r3').textContent=yen(tot);
+  $('r4').textContent=usd(fob);$('r5').textContent=usd(cfr);$('r6').textContent=usd(all);$('r7').textContent=usd(per);
+  $('big').textContent=usd(cfr);
+  $('bigs').textContent='per carton（1箱 '+q+' 個入り）, CFR Pakpo, JITPUN';
+  if(tmp)$('warn').textContent='入数をまだ決めていないので、いまは上限の '+q+' 個で計算しています。';
+  else if(sz.max&&q>sz.max)$('warn').textContent='入数が上限（'+sz.max+' 個）を超えています。本当に入る？（このままでも計算はできます）';
+  if(c*q>1000000)$('warn').textContent='1箱の仕入れが100万円を超えています。位が違わない？';
+  if(rtmp)$('warn').textContent=($('warn').textContent?$('warn').textContent+' ':'')+'TTB がまだ入っていないので、いまは 158円で仮に計算しています。';
+  else if(rt<50||rt>500)$('warn').textContent='TTB が '+rt+'円？ 位が違わない？';
+  save();
+}
+function save(){try{var o={};F.forEach(function(i){o[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d==='object'){F.forEach(function(i){$(i).value=(typeof d[i]==='string')?d[i]:''})}}catch(e){}}
+function confirmClr(){var el=$('clrnote');if(el.dataset.ok==='1'){el.dataset.ok='';el.textContent='';return true}el.dataset.ok='1';el.textContent='もう一度押すと、数字と写真が全部消えます。';return false}
+function clr(){if(!confirmClr())return;F.forEach(function(i){$(i).value=''});PH=[];try{localStorage.removeItem(KEY+'_photo')}catch(e){};phDraw();try{localStorage.removeItem(KEY)}catch(e){};calc()}
+F.forEach(function(i){$(i).addEventListener('input',calc)});
+load();calc();
+var PKEY=KEY+'_photo';var PH=[];
+function phLoad(){try{var d=JSON.parse(localStorage.getItem(PKEY)||'[]');if(Array.isArray(d))PH=d.filter(function(x){return typeof x==='string'&&x.indexOf('data:image/')===0}).slice(0,3)}catch(e){PH=[]}}
+function phSave(){try{localStorage.setItem(PKEY,JSON.stringify(PH));$('phw').textContent='';return true}catch(e){$('phw').textContent='写真を保存できませんでした（スマホの空きが足りない可能性）。1枚消してから入れ直してください。';return false}}
+function phDraw(){var box=$('phs');box.innerHTML='';PH.forEach(function(src,i){var f=document.createElement('figure');var im=document.createElement('img');im.src=src;im.alt='商品の写真 '+(i+1);var x=document.createElement('button');x.className='x';x.type='button';x.textContent='×';x.setAttribute('aria-label','写真 '+(i+1)+' を消す');x.onclick=function(){PH.splice(i,1);phSave();phDraw()};f.appendChild(im);f.appendChild(x);box.appendChild(f)});
+  $('phbtn').style.display=PH.length>=3?'none':'block';$('phcard').classList.toggle('empty',PH.length===0)}
+function shrink(file,cb){var fr=new FileReader();fr.onload=function(){var img=new Image();img.onload=function(){var M=900,w=img.width,h=img.height,k=Math.min(1,M/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.75))};img.onerror=function(){$('phw').textContent='この写真は読み込めませんでした。別の写真を選んでください。'};img.src=fr.result};fr.readAsDataURL(file)}
+$('phbtn').onclick=function(){$('phin').click()};
+$('phin').onchange=function(){var f=this.files&&this.files[0];this.value='';if(!f)return;shrink(f,function(u){PH.push(u);if(!phSave())PH.pop();phDraw()})};
+phLoad();phDraw();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>総仕上げ：2周目は、儲ける（第13回）</title>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#1d2733;--sub:#5b6773;--line:#d9dee3;--ac:#1a5fb4;--ok:#1b7a3d;--ng:#b3261e;--soft:#f4f6f8;--or:#c05a00;--seal:#B3261E;
+ --fude:'Yuji Syuku','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif;--min:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif}
+*{box-sizing:border-box}
+html,body,button,input{touch-action:manipulation}
+body{margin:0;background:#fff;color:var(--fg);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden}
+main{max-width:720px;margin:0 auto;padding:12px 16px 80px}
+h1{font-size:22px;margin:8px 0 4px;line-height:1.35}h2.sec{font-size:19px;margin:26px 0 4px}
+.sub{color:var(--sub);font-size:16px;margin:0 0 12px}
+button{font:inherit;font-size:18px;padding:10px 16px;border:0;border-radius:8px;background:var(--ac);color:#fff;cursor:pointer}
+button.g{background:var(--soft);color:var(--fg);border:1px solid var(--line)}button.w{width:100%;margin:5px 0}
+.card{background:var(--soft);border-radius:10px;padding:12px 14px;margin:12px 0}.card h2{font-size:17px;margin:0 0 6px}
+.f{margin:8px 0}.f label{display:block;font-size:15px;color:var(--sub)}
+.f input{width:100%;font-size:18px;padding:9px 10px;border:2px solid var(--line);border-radius:8px;background:#fff;color:var(--fg)}
+.msg{font-size:16px;margin:8px 0 0;color:var(--sub)}.msg.ok{color:var(--ok);font-weight:700}
+/* 上の帯 */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:6px 12px}
+.top .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.mini{flex:1;display:grid;grid-template-columns:repeat(13,1fr);gap:3px}
+.mini i{height:11px;border:1px solid #cbbfa9;border-radius:2px;background:#fff}.mini i.on{background:var(--seal);border-color:var(--seal)}
+.mini i.x{border-color:transparent;background:none}
+.cnt{font-weight:700;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* 話 */
+.ep{display:flex;align-items:baseline;gap:8px;margin:24px 0 6px;font-weight:700;font-size:18px}
+.ep b{color:#fff;background:var(--ac);border-radius:5px;padding:1px 9px;font-size:15px}.ep.x b{background:#2e6b33}
+.ep small{font-weight:400;color:var(--sub);font-size:14px}
+/* 書類カード */
+.doc{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff;scroll-margin-top:58px}
+.hd{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;color:var(--fg);padding:10px 12px;border-radius:10px}
+.hd .n{flex:none;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:15px;background:#222;color:#fff;font-size:16px;font-weight:700}
+.hd .t{flex:1;min-width:0;font-size:17px;font-weight:700;line-height:1.35}.hd .k{font-size:13px;color:var(--sub);white-space:nowrap}
+.doc.cur{border:2px solid var(--or)}.doc.cur .n{background:var(--or);min-width:38px;height:38px;line-height:38px;border-radius:19px;font-size:20px}
+.doc.ok{background:#fbf8f1;border-color:#e2d6bd}
+.mk{flex:none;width:34px;height:34px;background:var(--seal);border-radius:4px;color:#FBF8F1;font:15px/1 var(--fude);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-5deg)}
+.bd{padding:0 12px 12px}
+.paper{border:1px solid #888;border-radius:4px;background:#fff;padding:8px 10px}
+.lh{text-align:center;font-size:14px;color:#444;margin:0 0 6px}
+.pic{margin:0 0 8px;border:1px solid var(--line);overflow-x:auto}.pic svg{display:block;width:100%}
+.r{display:flex;gap:8px;border-top:1px solid var(--line);padding:6px 2px;font-size:16px;line-height:1.4}.r:first-of-type{border-top:0}
+.r .k{flex:0 0 36%;color:var(--sub);font-size:14.5px;overflow-wrap:anywhere}.r .v{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.r.ask{background:#fff3c4;border:2px solid #e0a800;border-radius:8px;padding:9px 8px;margin:4px -4px;display:block;animation:gl 1.5s ease-in-out infinite alternate}
+@keyframes gl{from{box-shadow:0 0 0 0 rgba(224,168,0,.55)}to{box-shadow:0 0 0 7px rgba(224,168,0,.12)}}
+.r.ask .k{display:block;color:#7a5200;font-weight:700;margin-bottom:4px}
+.iw{display:flex;align-items:center;gap:6px;font-weight:700}
+.iw input{flex:1;min-width:0;font-size:20px;font-weight:700;padding:9px 10px;border:2px solid #e0a800;border-radius:8px;background:#fff;color:var(--fg)}
+.iw input::placeholder{color:#b3bac2;font-weight:400;opacity:1}
+.r.got .v{color:var(--ok)}
+.tip{font-size:15px;color:#7a5200;margin:8px 0 6px}
+.done-a{display:flex;gap:8px;padding:0 12px 12px;align-items:center;font-size:15px;color:#8a5a00;font-weight:700}
+.done-a button{margin-left:auto;font-size:15px;padding:7px 12px;background:var(--or)}
+.stop{background:var(--ac);color:#fff;border-radius:10px;padding:12px 14px;margin:12px 0;font-weight:700;text-align:center;scroll-margin-top:70px}
+.stop small{display:block;font-weight:400;font-size:15px;color:#dce8f7}
+/* A4 */
+#pvwrap,#certwrap{scroll-margin-top:58px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
+.tabs .tg{grid-column:1/-1;font-size:14px;font-weight:700;color:var(--sub);margin-top:4px}
+.tabs button{background:#fff;color:#1D4F9E;border:2px solid #1D4F9E;font-size:14px;padding:7px 1px;line-height:1.2}
+.tabs button.nd{color:#7d8791;border-color:#d5dae0}.tabs button.on{background:#1D4F9E;color:#fff;border-color:#1D4F9E}
+.pv{width:100%;overflow:hidden;margin:8px 0}
+.sheet{width:794px;min-height:1123px;padding:44px 52px 60px;background:#fff;color:#18202b;font:14px/1.5 Arial,"Hiragino Sans","Noto Sans CJK JP",sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.2),0 6px 20px rgba(0,0,0,.12);transform-origin:0 0;position:relative}
+.sheet h3{text-align:center;font:600 25px/1.2 Arial,"Hiragino Sans","Noto Sans CJK JP",sans-serif;letter-spacing:.09em;margin:0 0 4px}
+.sheet .h3s{text-align:center;font-size:12.5px;color:#444;margin:0 0 14px}
+.sheet h4{font:600 15px/1.3 Arial,"Hiragino Sans","Noto Sans CJK JP",sans-serif;margin:16px 0 3px}
+.sheet table{width:100%;border-collapse:collapse;margin:9px 0;table-layout:fixed}
+.sheet td,.sheet th{border:1px solid #222;padding:7px 9px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.sheet th{font:600 12.5px/1.4 Arial,"Hiragino Sans","Noto Sans CJK JP",sans-serif;background:#eee}
+.sheet .num{text-align:right}.sheet .lbl{display:block;font:10.5px/1.3 Arial,sans-serif;color:#444;text-transform:uppercase}
+.sheet table.nb td{border:0;padding:3px 4px}
+.sheet .box{border:1px solid #222;padding:7px 9px;margin:9px 0}
+.sheet .blank{display:inline-block;min-width:7em;height:1.25em;background:#fff3c4;border-bottom:2px solid #e0a800;vertical-align:middle}
+.sheet .nm{display:inline-block;min-width:9em;border-bottom:1px solid #888;height:1em}
+.sheet .got{background:#fff3c4;padding:0 4px}
+.sheet .sig{margin:34px 0 0 auto;width:58%;border-top:1px solid #222;padding-top:5px;font-size:13px}
+.sheet .note{font-size:11.5px;color:#444;margin-top:10px}
+.sheet .stamp{display:inline-block;border:3px solid #c62828;color:#c62828;border-radius:8px;padding:5px 14px;transform:rotate(-7deg);font:700 19px/1.25 Arial,"Hiragino Sans","Noto Sans CJK JP",sans-serif;text-align:center}
+.sheet .stamp small{display:block;font-size:11.5px}
+.sheet .tr{text-align:right;margin:10px 20px}
+.sheet .surr{border:5px solid #b3261e;color:#b3261e;font:700 40px/1.1 Arial,sans-serif;letter-spacing:.1em;padding:10px 20px;opacity:.88;text-align:center;transform:rotate(-7deg);width:470px;margin:34px auto}
+.sheet .surr small{display:block;font-size:13px;letter-spacing:.03em}
+.sheet .copy{position:absolute;top:18px;left:52px;font:700 13px Arial,sans-serif;color:#555;border:2px solid #555;padding:1px 8px}
+.sheet .hk{position:absolute;right:30px;top:20px;width:58px;height:58px;background:var(--seal);border-radius:5px;color:#FBF8F1;font:23px/1.02 var(--fude);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-5deg);box-shadow:inset 0 0 0 2.5px var(--seal),inset 0 0 0 4px #FBF8F1}
+.sheet .ft{position:absolute;left:52px;right:52px;bottom:24px;border-top:1px solid #ccc;padding-top:4px;font-size:11.5px;color:#666;display:flex;justify-content:space-between}
+.sheet p{margin:10px 0}.sheet .chg td{background:#fff6e8}.sheet .art svg{display:block;width:100%}.sheet .two{display:flex;gap:14px}.sheet .two>div{flex:1;min-width:0}
+.sheet .old{color:#888;text-decoration:line-through}
+#allp{display:none}
+/* 修了証（16） */
+.cert{max-width:660px;margin:8px auto;background:#FBF8F1;border-radius:12px;padding:8px}
+.frame{border:3px double #8C6A2B;border-radius:6px;padding:20px 12px 16px;text-align:center;color:#2B2520}
+.kicker{font-size:12px;letter-spacing:.35em;color:#8C6A2B;font-family:var(--min);padding-left:.35em}
+.ttl{font-family:var(--fude);font-size:36px;letter-spacing:.5em;margin:2px 0 12px;padding-left:.5em;line-height:1.3}
+.co{font-size:30px;font-weight:700;line-height:1.2;font-family:var(--min);letter-spacing:.02em;overflow-wrap:anywhere}
+.pres{font-family:var(--min);font-size:24px;margin:10px 0 2px;font-weight:700}
+.pres span{font-family:Arial,sans-serif;font-size:14px;letter-spacing:.15em;color:#8C6A2B;margin-right:12px}
+.cm{font-family:var(--min);font-size:min(15px,3.4vw);color:#5e5347;margin:10px 0 12px;line-height:1.8}
+.sc{font-family:var(--min);font-size:14px;font-weight:700;color:#8C6A2B;margin:10px 0 6px;text-align:left;letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cell{border:1px dashed #cbbfa9;border-radius:6px;height:76px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px}
+.cell .lb{font-size:11.5px;color:#766b5c;line-height:1.2;white-space:nowrap}
+.seal{position:absolute;top:5px;left:50%;width:48px;height:48px;margin-left:-24px;background:var(--seal);border-radius:5px;color:#FBF8F1;font:20px/1 var(--fude);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:inset 0 0 0 2.5px var(--seal),inset 0 0 0 4px #FBF8F1;filter:url(#ink);opacity:0;transform:rotate(-6deg) scale(1.7);transition:transform .22s ease-out,opacity .18s}
+.cell.on .seal{opacity:.94;transform:rotate(var(--r,-4deg)) scale(1)}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;font-family:var(--min);font-size:14px;color:#5e5347;text-align:left}
+.big{width:92px;height:92px;border:4px solid var(--seal);border-radius:6px;color:var(--seal);font:30px/1 var(--fude);display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:6px;filter:url(#ink);transform:rotate(-5deg) scale(1.5);opacity:0;transition:transform .35s ease-out,opacity .3s}
+.done .big{opacity:.92;transform:rotate(-5deg) scale(1)}
+/* ハンコが押される瞬間 */
+#pop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:50;pointer-events:none}
+#pop.on{display:flex}
+#pop div{background:var(--seal);color:#FBF8F1;width:132px;height:132px;border-radius:12px;font:54px/1 var(--fude);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 6px var(--seal),inset 0 0 0 10px #FBF8F1,0 8px 30px rgba(0,0,0,.25);animation:st .75s ease-out both}
+@keyframes st{0%{transform:scale(2.1) rotate(-12deg);opacity:0}30%{transform:scale(1) rotate(-6deg);opacity:1}75%{transform:scale(1) rotate(-6deg);opacity:1}100%{transform:scale(.9) rotate(-6deg);opacity:0}}
+#tbar{display:none;background:#fff3cd;border:1px solid #e0c36a;border-radius:8px;padding:8px;font-size:14px}#tbar button{font-size:14px;padding:6px 10px;margin:2px}
+@media (prefers-reduced-motion:reduce){.r.ask,#pop div{animation:none}.seal,.big{transition:none}}
+@page{size:A4;margin:11mm}
+@media print{
+ body{background:#fff}.top,#pop{display:none!important}
+ main{padding:0!important;max-width:none!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body:not(.pdoc):not(.pall) main>*:not(#certwrap){display:none!important}
+ #certwrap>*:not(.cert){display:none!important}
+ .cert{margin:0 auto;max-width:none;border-radius:0;break-inside:avoid}.cell{height:84px}.frame{padding:30px 30px 24px}
+ .co{font-size:34px}.pres{font-size:27px}.cm{font-size:15px}
+ .seal,.big{transition:none!important}
+ body.pdoc main>*:not(#pvwrap),body.pdoc #pvwrap>*:not(#pvs){display:none!important}
+ body.pdoc #pvwrap{padding:0;margin:0;background:none}
+ body.pall main>*:not(#allp){display:none!important}body.pall #allp{display:block!important}
+ .pv{height:auto!important;overflow:visible;margin:0}
+ .sheet{transform:none!important;box-shadow:none;width:100%;min-height:268mm;padding:0 0 40px}
+ .sheet .ft{left:0;right:0;bottom:0}.sheet .hk{right:4px;top:8px}.sheet .copy{left:0;top:0}
+ #allp .pv+.pv{break-before:page}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></svg>
+<div class="top"><div class="in"><div class="mini" id="mini" aria-hidden="true"></div><div class="cnt" id="cnt" aria-live="polite"></div></div></div>
+<div id="pop" aria-hidden="true"></div>
+<main>
+<h1>総仕上げ　2周目は、儲ける</h1>
+<p class="sub">同じみかん缶で、2回目の取引です。今まで作った書類を、儲かる数字で作り直します。前のスライドの「ツール n」と同じ番号の書類で、<b>光っている所を1か所だけ</b>打つ。できたら、修了証にハンコが押されます。</p>
+<div id="tbar"></div>
+<div class="card" id="who"><h2>修了証に載る名前</h2>
+<div class="f"><label for="company">会社名</label><input id="company" autocomplete="off" placeholder="例：○○ TRADING CO., LTD."></div>
+<div class="f"><label for="ceo">CEO の名前（あなたの名前。漢字でもローマ字でも）</label><input id="ceo" autocomplete="off" placeholder="例：清水 花子"></div>
+<div class="msg" id="impMsg"></div></div>
+<div id="eps"></div>
+<div class="card" id="pvwrap"><h2>書類を見る（A4）</h2>
+<p class="sub" style="margin:0 0 4px">番号を押すと、その書類が A4 で出ます。</p>
+<div id="pvs"></div>
+<button class="w" id="pdf1">この書類を PDF で保存</button>
+<button class="w g" id="back">↑ 打つ所に戻る</button>
+<div class="tabs" id="tabs"></div></div>
+<div id="certwrap"><h2 class="sec">修了証</h2>
+<p class="sub" id="cs"></p>
+<div class="cert" id="cert"><div class="frame">
+<div class="kicker">TRADE PRACTICE 2026</div><div class="ttl">修了証</div>
+<div class="co" id="cco"></div><div class="pres"><span>CEO</span><b id="cceo"></b>　殿</div>
+<div class="cm">あなたは、みかん缶の取引で<br>契約から引き取りまで、貿易の流れを一周しました。</div>
+<div class="sc">輸入の書類</div><div class="grid" id="gi"></div><div class="sc">輸出の書類</div><div class="grid" id="ge"></div>
+<div class="foot"><div>2026年12月23日<br>貿易実務　第13回</div><div class="big"><span>修</span><span>之</span><span>了</span><span>印</span></div></div>
+</div></div>
+<button class="w" id="print" style="margin-top:12px">修了証を PDF で保存（これを提出）</button>
+<button class="w g" id="printAll">できた書類をまとめて PDF にする（手元に残す用）</button>
+<p class="sub">印刷の画面が出たら「PDF に保存」を選びます。iPhone は、印刷の画面で紙の絵を2本の指で広げると、PDF になります。</p></div>
+<details class="card" id="help"><summary style="font-weight:700;cursor:pointer">困ったとき</summary>
+<p class="sub" style="margin:8px 0">入れてもらった答えも、ハンコになります。押したことは記録しません。</p>
+<button class="w" id="hAll">残りの書類に、全部答えを入れる</button>
+<button class="w g" id="hReset">最初からやり直す</button><div class="msg" id="hm"></div></details>
+<div id="allp"></div>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var VER='boeki13-plan-v3',N=23;
+var teacher=location.hash==='#teacher';
+var KS=['boeki12-claim-v1_in','boeki11-arrival-v1_in','boeki10-lc-v1_in','boeki9-import-v3_in','boeki9-import-v2_in','boeki8-advice-v1_in','boeki7-otsunaka-v1_in','boeki6-docs-v1_in'];
+function rd(k){try{var o=JSON.parse(localStorage.getItem(k)||'null');return o&&typeof o==='object'?o:null}catch(e){return null}}
+function wr(k,o){if(teacher)return;try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+function str(v,n){return typeof v==='string'?v.trim().slice(0,n||80):''}
+var P={company:'',signer:'',addr:'',m1:'A01',m2:'B02',invno:'INV-022',invdate:'11 May 2027',qline:''};
+var ok=[],open=0,tab=0,S=[];for(var i=0;i<N;i++)ok.push(false);
+var BRANDS=['ひなたみかん','すっきりみかん','みかんびより','こもれびみかん'];
+var ARTS=[['whole','丸ごと'],['seg','房'],['slice','断面'],['face','イラスト風']];
+var COLORS=[['#F28C1B','#C45A00','#FFF3E3','オレンジ'],['#4FA14F','#2E6B33','#EAF6EA','みどり'],['#2F6FBF','#1D4F9E','#E8F1FC','あお'],['#D2423B','#9E1F1A','#FDECEA','あか']];
+var COPIES=['やさしい甘さ','そのままでも、デザートにも','毎日ひとつ、ほっとひと息'];
+/* ===== 絵とバーコード ===== */
+function artSvg(t,cx,cy,r,col){var a=COLORS[col==null?D.col:col],main=a[0],ink=a[1];
+ var leaf='<path d="M'+cx+' '+(cy-r)+' q'+(r*.1)+' '+(-r*.35)+' '+(r*.4)+' '+(-r*.3)+' q'+(-r*.05)+' '+(r*.3)+' '+(-r*.4)+' '+(r*.3)+'z" fill="#3E8E41"/>';
+ if(t==='whole')return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+main+'" stroke="'+ink+'" stroke-width="3"/><ellipse cx="'+(cx-r*.35)+'" cy="'+(cy-r*.35)+'" rx="'+(r*.22)+'" ry="'+(r*.15)+'" fill="#fff" opacity=".45"/>'+leaf;
+ if(t==='slice'){var s='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+main+'" stroke="'+ink+'" stroke-width="3"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.86)+'" fill="#FFE2A8"/>';for(var i=0;i<8;i++){var an=i*Math.PI/4;s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+Math.cos(an)*r*.86)+'" y2="'+(cy+Math.sin(an)*r*.86)+'" stroke="'+main+'" stroke-width="3"/>'}return s+'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.08)+'" fill="'+main+'"/>'}
+ if(t==='seg'){var sg=function(dx,dy,k,rot){var x=cx+dx,y=cy+dy,R=r*k;return '<g transform="rotate('+rot+' '+x+' '+y+')"><path d="M'+(x-R)+' '+(y-R*.15)+' A'+R+' '+(R*.95)+' 0 0 0 '+(x+R)+' '+(y-R*.15)+' Q'+x+' '+(y+R*.25)+' '+(x-R)+' '+(y-R*.15)+'Z" fill="'+main+'" stroke="'+ink+'" stroke-width="3"/><path d="M'+(x-R*.5)+' '+(y+R*.2)+' Q'+x+' '+(y+R*.55)+' '+(x+R*.5)+' '+(y+R*.2)+'" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/></g>'};return sg(-r*.42,-r*.3,.8,-16)+sg(r*.42,-r*.3,.8,16)+sg(0,r*.15,.95,0)}
+ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+main+'" stroke="'+ink+'" stroke-width="3"/>'+leaf+'<circle cx="'+(cx-r*.3)+'" cy="'+(cy-r*.05)+'" r="'+(r*.07)+'" fill="#222"/><circle cx="'+(cx+r*.3)+'" cy="'+(cy-r*.05)+'" r="'+(r*.07)+'" fill="#222"/><path d="M'+(cx-r*.28)+' '+(cy+r*.28)+' q'+(r*.28)+' '+(r*.28)+' '+(r*.56)+' 0" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>'}
+var EL=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'],EG=['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'],EP=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+function eanBits(code){var p=EP[+code[0]],b='101';for(var i=1;i<7;i++)b+=(p[i-1]==='L'?EL:EG)[+code[i]];b+='01010';for(var j=7;j<13;j++)b+=EL[+code[j]].replace(/./g,function(x){return x==='1'?'0':'1'});return b+'101'}
+function janSvg(x,y,m,h,code){var b=eanBits(code),s='';for(var i=0;i<b.length;i++)if(b[i]==='1'){var g=(i<3||(i>=45&&i<50)||i>=92);s+='<rect x="'+(x+i*m).toFixed(2)+'" y="'+y+'" width="'+m+'" height="'+(h+(g?8:0))+'" fill="#000"/>'}
+ var ty=y+h+16,t='<text x="'+(x-10)+'" y="'+ty+'" font-size="15" font-family="Arial">'+code[0]+'</text>';for(var k=0;k<6;k++){t+='<text x="'+(x+(3+k*7+3.5)*m).toFixed(1)+'" y="'+ty+'" font-size="15" font-family="Arial" text-anchor="middle">'+code[1+k]+'</text><text x="'+(x+(50+k*7+3.5)*m).toFixed(1)+'" y="'+ty+'" font-size="15" font-family="Arial" text-anchor="middle">'+code[7+k]+'</text>'}return s+t}
+var ITF=['nnwwn','wnnnw','nwnnw','wwnnn','nnwnw','wnwnn','nwwnn','nnnww','wnnwn','nwnwn'];
+function itfSvg(x,y,n,h,code){var m=[[1,1],[0,1],[1,1],[0,1]];for(var i=0;i<code.length;i+=2){var a=ITF[+code[i]],b=ITF[+code[i+1]];for(var k=0;k<5;k++){m.push([1,a[k]==='w'?3:1]);m.push([0,b[k]==='w'?3:1])}}m.push([1,3],[0,1],[1,1]);
+ var W=0;m.forEach(function(e){W+=e[1]});var q=8*n,s='<rect x="'+x+'" y="'+y+'" width="'+(W*n+2*q)+'" height="'+h+'" fill="none" stroke="#000" stroke-width="4"/>',cx=x+q;m.forEach(function(e){if(e[0])s+='<rect x="'+cx.toFixed(2)+'" y="'+(y+8)+'" width="'+(e[1]*n)+'" height="'+(h-16)+'" fill="#000"/>';cx+=e[1]*n});
+ return s+'<text x="'+(x+(W*n+2*q)/2)+'" y="'+(y+h+22)+'" font-size="20" text-anchor="middle" font-family="Arial">'+code.replace(/^(\d)(\d{2})(\d{5})(\d{5})(\d)$/,'$1 $2 $3 $4 $5')+'</text>'}
+function frontSvg(){var a=COLORS[D.col],cp=COPIES[D.cp],b=brand();
+ return '<svg viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Hiragino Sans,Noto Sans JP,sans-serif"><rect x="1" y="1" width="378" height="298" rx="6" fill="'+a[2]+'" stroke="#bbb"/>'+artSvg(ARTS[D.art][0],190,105,72)+'<text x="190" y="225" font-size="'+(b.length>6?30:36)+'" font-weight="700" fill="'+a[1]+'" text-anchor="middle">'+esc(b)+'</text><text x="190" y="256" font-size="17" fill="#333" text-anchor="middle">'+esc(cp)+'</text><text x="190" y="284" font-size="14" fill="#555" text-anchor="middle">みかん・シラップづけ（ライト）　425 g</text></svg>'}
+function labelSvg(){var a=COLORS[D.col],b=brand(),cp=COPIES[D.cp],co=val('company')||'（会社名）',ad=val('addr')||'（住所）';
+ var rows=[['名称','みかん・シラップづけ（ライト）'],['原材料名','みかん、砂糖／酸味料'],['内容総量','425 g'],['固形量','234 g'],['賞味期限','缶底に記載'],['保存方法','直射日光を避け、常温で保存'],['原産国名','中国'],['輸入者','']];
+ var s='<svg viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Hiragino Sans,Noto Sans JP,sans-serif"><rect x="1" y="1" width="998" height="418" fill="'+a[2]+'" stroke="#999"/>';
+ s+=artSvg(ARTS[D.art][0],140,150,95)+'<text x="140" y="300" font-size="'+(b.length>6?28:34)+'" font-weight="700" fill="'+a[1]+'" text-anchor="middle">'+esc(b)+'</text>';
+ var c1=cp.length>13?cp.slice(0,13):cp,c2=cp.length>13?cp.slice(13):'';
+ s+='<text x="140" y="333" font-size="17" fill="#333" text-anchor="middle">'+esc(c1)+'</text>'+(c2?'<text x="140" y="355" font-size="17" fill="#333" text-anchor="middle">'+esc(c2)+'</text>':'')+'<text x="140" y="398" font-size="15" fill="#333" text-anchor="middle">みかん・シラップづけ（ライト）</text>';
+ s+='<rect x="270" y="14" width="400" height="392" fill="#fff" stroke="#000" stroke-width="2"/>';
+ rows.forEach(function(r,i){var y=44+i*48;s+='<text x="282" y="'+y+'" font-size="17" font-weight="700">'+r[0]+'</text>';
+  if(r[0]==='輸入者')s+='<text x="372" y="'+y+'" font-size="14">'+esc(co.slice(0,26))+'</text><text x="372" y="'+(y+20)+'" font-size="13">'+esc(ad.slice(0,28))+'</text>';else s+='<text x="372" y="'+y+'" font-size="'+(r[1].length>13?15:17)+'">'+r[1]+'</text>'});
+ s+='<rect x="685" y="14" width="300" height="236" fill="#fff" stroke="#000" stroke-width="2"/><text x="697" y="42" font-size="20" font-weight="700">栄養成分表示</text><text x="697" y="64" font-size="15">100 g当たり</text><line x1="685" y1="72" x2="985" y2="72" stroke="#000"/>';
+ [['熱量','63 kcal'],['たんぱく質','0.5 g'],['脂質','0.1 g'],['炭水化物','15.4 g'],['食塩相当量','0.02 g']].forEach(function(r,i){var y=100+i*32;s+='<text x="697" y="'+y+'" font-size="16">'+r[0]+'</text><text x="973" y="'+y+'" font-size="16" text-anchor="end">'+r[1]+'</text>'});
+ return s+'<rect x="685" y="262" width="300" height="144" fill="#fff" stroke="#999"/>'+janSvg(722,276,2.4,84,JAN)+'</svg>'}
+function cartonSvg(){var t=ini(),br=brand();
+ var L=400,H=124,D=250,vx=Math.round(D*0.74*0.866),vy=-Math.round(D*0.74*0.5),X0=12,Y0=12-vy;
+ var K1='#D9B887',K2='#C9A26B',K3='#B48C55',ink='#000';
+ var W=X0+L+vx+12,Ht=Y0+H+12;
+ var s='<svg viewBox="0 0 '+W+' '+(Ht+30)+'" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Hiragino Sans,Noto Sans JP,sans-serif">';
+ /* 天面：無地（ガムテープだけ） */
+ s+='<polygon points="'+X0+','+Y0+' '+(X0+L)+','+Y0+' '+(X0+L+vx)+','+(Y0+vy)+' '+(X0+vx)+','+(Y0+vy)+'" fill="'+K1+'" stroke="#8A6A38" stroke-width="2"/>';
+ var m0=X0+vx/2,m1=Y0+vy/2;s+='<line x1="'+m0+'" y1="'+m1+'" x2="'+(m0+L)+'" y2="'+m1+'" stroke="#C7A06A" stroke-width="16"/><text x="'+(X0+L/2+vx/2)+'" y="'+(m1-14)+'" font-size="12" fill="#8A6A38" text-anchor="middle">天面は印刷しない（積むと見えない）</text>';
+ /* 短い側面（右）：荷印 */
+ s+='<polygon points="'+(X0+L)+','+Y0+' '+(X0+L+vx)+','+(Y0+vy)+' '+(X0+L+vx)+','+(Y0+vy+H)+' '+(X0+L)+','+(Y0+H)+'" fill="'+K3+'" stroke="#8A6A38" stroke-width="2"/>';
+ s+='<g transform="matrix('+(vx/D).toFixed(4)+','+(vy/D).toFixed(4)+',0,1,'+(X0+L)+','+Y0+')">'+
+  '<polygon points="58,10 100,48 58,86 16,48" fill="none" stroke="'+ink+'" stroke-width="4"/><text x="58" y="'+(t.length>2?58:61)+'" font-size="'+(t.length>2?24:30)+'" font-weight="700" text-anchor="middle" fill="'+ink+'">'+esc(t)+'</text>'+
+  '<text x="10" y="112" font-size="20" font-weight="700" fill="'+ink+'">SHIMIZU</text>'+
+  '<text x="116" y="30" font-size="19" font-weight="700" fill="'+ink+'">C/NO. 1-1600</text>'+
+  '<text x="116" y="58" font-size="19" font-weight="700" fill="'+ink+'">N.W. 10.2 kg</text>'+
+  '<text x="116" y="86" font-size="19" font-weight="700" fill="'+ink+'">G.W. 12.0 kg</text>'+
+  '<text x="116" y="112" font-size="17" font-weight="700" fill="'+ink+'">MADE IN CHINA</text></g>';
+ /* 長い側面（手前）：商品名・ITF */
+ s+='<rect x="'+X0+'" y="'+Y0+'" width="'+L+'" height="'+H+'" fill="'+K2+'" stroke="#8A6A38" stroke-width="2"/>';
+ s+='<text x="'+(X0+12)+'" y="'+(Y0+40)+'" font-size="'+(br.length>6?24:28)+'" font-weight="700" fill="'+ink+'">'+esc(br)+'</text>'+
+  '<text x="'+(X0+12)+'" y="'+(Y0+70)+'" font-size="18" font-weight="700" fill="'+ink+'">みかん・シラップづけ</text>'+
+  '<text x="'+(X0+12)+'" y="'+(Y0+94)+'" font-size="11.5" font-weight="700" fill="'+ink+'">CANNED MANDARIN ORANGES</text>'+
+  '<text x="'+(X0+12)+'" y="'+(Y0+114)+'" font-size="16" font-weight="700" fill="'+ink+'">425 g × 24 cans</text>';
+ s+='<g>'+itfSvg(X0+214,Y0+14,1.22,72,ITFN).replace('font-size="20"','font-size="13"')+'</g>';
+ s+='<text x="'+X0+'" y="'+(Ht+14)+'" font-size="12.5" fill="#555">手前：長い側面（商品名・ITF）　右：短い側面（荷印・重さ・原産国）　黒1色刷り</text>';
+ return s+'</svg>'}
+
+
+var JAN='4912345670014',ITFN='14912345670011';
+var D={b:0,free:'',art:0,col:0,cp:0,ini:''};
+function val(k){if(k==='addr')return P.addr||'静岡県静岡市';return $(k).value.trim()}
+function brand(){return (D.free||'').trim()||BRANDS[D.b]}
+function ini(){var s=(D.ini||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,3);if(s)return s;var m=val('company').match(/[A-Za-z]+/g);return m?m.filter(function(w){return !/^(CO|LTD|INC|CORP|THE)$/i.test(w)}).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()||'ST':'ST'}
+function load(){
+ KS.forEach(function(k){var o=rd(k);if(!o)return;['company','signer','addr'].forEach(function(f){if(!P[f]&&str(o[f]))P[f]=str(o[f])})});
+ ['boeki8-advice-v1_in','boeki7-otsunaka-v1_in','boeki6-docs-v1_in'].forEach(function(k){var o=rd(k);if(!o)return;['m1','m2'].forEach(function(f){if(str(o[f],24))P[f]=str(o[f],24)})});
+ var l=rd('boeki11-arrival-v1_label');if(l){var lim={b:BRANDS.length,art:ARTS.length,col:COLORS.length,cp:COPIES.length};for(var k in lim){var v=l[k];if(typeof v==='number'&&v>=0&&v<lim[k]&&Math.floor(v)===v)D[k]=v}D.free=str(l.free,8);D.ini=str(l.ini,3)}
+ var c=rd('boeki12-claim-v1_doc');if(c)P.qline=str(c.q,80);
+ var me=rd(VER+'_in');
+ $('company').value=me?str(me.company):P.company;$('ceo').value=me?str(me.ceo,40):P.signer.split(/[,、]/)[0].trim();
+ if(!me&&P.company){$('impMsg').className='msg ok';$('impMsg').textContent='前の回のデータを読み込みました。名前を確かめてください。'}
+ else if(!me)$('impMsg').textContent='前の回のデータがない人は、ここに入れれば始められます。';
+ var p=rd(VER+'_pg');if(p&&Array.isArray(p.ok)&&p.ok.length===N)ok=p.ok.map(Boolean);
+ open=ok.indexOf(false);tab=open<0?0:open}
+function saveIn(){wr(VER+'_in',{company:$('company').value,ceo:$('ceo').value})}
+function savePg(){wr(VER+'_pg',{ok:ok})}
+/* ===== 書類 ===== */
+var OHF='ORANGE HARBOR FOODS CO., LTD.',SH='SH TRADING CO., LTD.',SHA='Attn: Mr. Li Wei, Purchasing Manager<br>100 Example Road, Shanghai, China',BANK='HARBOR CITY BANK, LTD.',LINE='SURUGA BRIDGE LINE',FWD='SURUGA FORWARDING CO., LTD.',BLNO='SRBG27SHZ0312',CNTR='SBLU 2703127',SEAL='SH 273306';
+function co(){var c=val('company');return c?esc(c):'<span class="nm"></span>'}
+function coT(){return val('company')||'（会社名）'}
+function sgI(){return P.signer?esc(P.signer.replace(/Export Manager/,'Import Manager')):esc(val('ceo'))}
+function sgE(){return P.signer?esc(P.signer.replace(/Import Manager/,'Export Manager')):esc(val('ceo'))}
+function q(i,t){return ok[i]?'<b class="got">'+t+'</b>':'<span class="blank"></span>'}
+function tr(k,v){return '<tr><th style="width:32%">'+k+'</th><td>'+v+'</td></tr>'}
+function kv(a){return '<table>'+a.map(function(r){return tr(r[0],r[1])}).join('')+'</table>'}
+function lb(l,v){return '<span class="lbl">'+l+'</span>'+v}
+function cols(w){return '<colgroup>'+w.map(function(x){return '<col style="width:'+x+'%">'}).join('')+'</colgroup>'}
+var GD='Canned Mandarin Oranges<br>425 g × 24 cans per carton',GDU='CANNED MANDARIN ORANGES<br>425 g × 24 cans per carton';
+function h(t,s){return '<h3>'+t+'</h3><div class="h3s">'+s+'</div>'}
+function sig(n){return '<div class="sig">Signed by: '+n+'<br>for '+co()+'</div>'}
+function mk(){return esc(P.m1)+'<br>'+esc(P.m2)}
+function parties(a){return '<table><tr><td style="width:50%">'+lb(a,'<b>'+co()+'</b><br>Shizuoka, Japan')+'</td>'}
+/* rows：スマホの書類（項目・値）。a：打つ行。pre／suf：入力欄の前後に出る文字。sh：A4 */
+var DOCS=[
+/* 輸入 */
+{ep:0,s:'検討',lb:'採算メモ',kai:'第9回',t:'採算メモ（2周目）',head:'1 February 2027',a:6,pre:'JPY',rows:function(){return [['お客様','3月中に店頭。売値 JPY 2,300 で OK'],['仕入れ','USD 9.50 をねらう（前回 10.00）'],['レート','円安。TTS 162円（前回 158円）'],['輸入原価','JPY 1,965（前回 2,016）'],['前回の値引き','USD 800.00 を差し引く（1ケース JPY 81）'],['値引き後の原価','JPY 1,884'],['利益（1ケース）','416'],['1周目の見積もり','JPY 184']]},
+ sh:function(i){var w=function(a,b,c){return '<tr><td>'+a+'</td><td class="num">'+b+'</td><td class="num">'+c+'</td></tr>'};return h('PROFIT PLAN','採算メモ・2周目（'+co()+'）　1 February 2027')+kv([['お客様のニーズ','3月中に店に並べたい。売値は JPY 2,300 で OK（国産は JPY 2,400）'],['相手','ORANGE HARBOR（2回目の取引）']])+'<table>'+cols([44,28,28])+'<tr><th>輸入原価と利益（1ケース）</th><th class="num">1周目の見積もり</th><th class="num">2周目</th></tr>'+w('CFR 単価','USD 10.00','USD 9.50')+w('CIF','USD 10.01','USD 9.51')+w('レート（銀行が売る TTS）','JPY 158','JPY 162（円安）')+w('課税価格','JPY 1,582','JPY 1,541')+w('関税（23.8%）','JPY 377','JPY 367')+w('諸掛り','JPY 57','JPY 57')+w('<b>輸入原価（税抜）</b>','<b>JPY 2,016</b>','<b>JPY 1,965</b>')+w('前回の値引き（USD 800.00 × 162 ÷ 1,600）','—','− JPY 81')+w('値引き後の原価','JPY 2,016','JPY 1,884')+w('売値','JPY 2,200','JPY 2,300')+w('<b>利益</b>','JPY 184','JPY '+q(i,'416'))+'</table><div class="note">円は1円未満を切り上げ。2周目は円安で、レートは USD 1 ＝ JPY 162（銀行がドルを売る TTS）。L/C の手数料などは含めない見積もり。関税は、値引きを引く前の金額で計算する。</div>'}},
+{ep:0,s:'交渉',lb:'返事',kai:'第9回',t:'Counter Offer（値段の交渉）',head:'To: '+OHF,a:2,pre:'USD',suf:'CFR',rows:function(){return [['Date','2 February 2027'],['届いた Offer','USD 10.00（前回と同じ）'],['Unit Price','9.50'],['Quantity','1,600 ctn'],['前回の値引き','USD 800.00 を代金から差し引く'],['Quality','書き直した品質要求書どおり'],['Shipment','By 15 March 2027'],['Payment','Irrevocable L/C at sight']]},
+ sh:function(i){return h('COUNTER OFFER','売り手への返事（メール）')+kv([['From',sgI()+'（'+co()+'）'],['To',OHF],['Date','2 February 2027'],['Subject','Re: Offer – Canned Mandarin Oranges (2nd order)']])+'<p>Dear Sir/Madam,</p><p>Thank you for your offer dated 1 February 2027. We would like to place our second order on the following terms.</p><p><b>1. Price</b><br>This is our second order, and we hope to continue. Please revise the unit price from USD 10.00 to USD '+q(i,'9.50')+' per carton, CFR Shimizu. Quantity: 1,600 cartons. Total: USD 15,200.00.</p><p><b>2. Credit for the previous claim</b><br>Please deduct the agreed compensation of <b>USD 800.00</b> (Contract No. OHF-2026-118) from this payment. Net payable: USD 14,400.00.</p><p><b>3. Quality</b><br>As per the attached Quality Requirements (revised February 1, 2027).</p><p><b>4. Other terms</b><br>Shipment by 15 March 2027, payment by irrevocable L/C at sight, insurance to be covered by the Buyer.</p><p>We look forward to your reply by 4 February 2027.</p><p>Best regards,<br>'+sgI()+'<br>'+co()+'</p>'}},
+{ep:1,s:'契約',lb:'契約書',kai:'第9回',t:'SALES CONTRACT（輸入の契約書）',head:'No. OHF-2027-021　4 February 2027',a:6,pre:'USD',rows:function(){return [['Seller',OHF],['Buyer',coT()],['Quantity','1,600 ctn'],['Unit Price','USD 9.50 CFR Shimizu'],['Total Amount','USD 15,200.00'],['前回の値引き','− USD 800.00'],['Net Payable（払う金額）','14,400.00'],['Quality','品質要求書（改訂版）どおり'],['Shipment','By 15 March 2027'],['Payment','Irrevocable L/C at sight']]},
+ sh:function(i){return h('SALES CONTRACT','Contract No. OHF-2027-021　　Date: 4 February 2027')+'<table><tr><td style="width:50%">'+lb('Seller','<b>'+OHF+'</b><br>Shanghai, China')+'</td><td>'+lb('Buyer','<b>'+co()+'</b><br>Shizuoka, Japan')+'</td></tr></table>'+kv([['Commodity',GD],['Quality','As per the attached Quality Requirements (revised February 1, 2027)'],['Quantity','1,600 cartons'],['Unit Price','USD 9.50 per carton, CFR Shimizu'],['Total Amount','USD 15,200.00'],['Less: Credit','USD 800.00 (claim under Contract No. OHF-2026-118)'],['Net Payable','USD '+q(i,'14,400.00')],['Shipment','By 15 March 2027, from Shanghai to Shimizu'],['Payment','Irrevocable L/C at sight'],['Insurance','To be covered by the Buyer'],['Arbitration','Any dispute to be settled by arbitration']])+'<div class="two" style="margin-top:40px"><div style="border-top:1px solid #222;padding-top:5px">Seller<br>'+OHF+'</div><div style="border-top:1px solid #222;padding-top:5px">Buyer　'+sgI()+'<br>'+co()+'</div></div>'}},
+{ep:2,s:'品質',lb:'品質要求',kai:'第10・12回',t:'品質要求書（改訂版）',head:'2周目の契約に付ける　February 1, 2027',a:1,rows:function(){return [['Cans（第10回）','No dents, rust or swelling'],['Cans（改訂）','No dents of any size'],['場所','on the body or the seam（胴・巻き締め）'],['見本','Photo samples attached（OK / NG）'],['Carton','Seal No. を船積通知に書く'],['Inspection','積み込みの立ち会い、日時入りの写真'],['Claims','到着から7日以内。揉めたら仲裁']]},
+ sh:function(i){var ql=P.qline||'No dents of any size on the body or the seam',m=/no dents of any size/i,x=m.test(ql)?esc(ql).replace(m,q(i,'No dents of any size')):q(i,'No dents of any size')+' on the body or the seam';var it=[['Net content','425 g per can','425 g per can',0],['Drained weight','234 g per can','234 g per can',0],['Cans','No dents, rust or swelling',x+'.<br>Photo samples attached (OK / NG).',1],['Syrup','Light syrup, Brix 14–18%, clear','（同じ）',0],['Segments','Size M: 21–35 per 100 g; broken max. 10%','（同じ）',0],['Carton','24 cans; shipping marks as instructed; strong enough','Same. <b>Container seal number to be stated in the Shipping Advice.</b>',1],['Label',"Japanese label as per the Buyer's artwork",'（同じ）',0],['Inspection','Before shipment; send photos',"Same. <b>The Buyer's inspector may attend the loading of the container; dated photos to be sent.</b>",1],['Claims','—','<b>Claims to be notified within 7 days after arrival, with a survey report. Any dispute to be settled by arbitration.</b>',1]];return h('QUALITY REQUIREMENTS','品質要求書・改訂版（2周目の契約に付ける）')+kv([['To',OHF],['From',co()+'　'+sgI()],['Date ／ Re','February 1, 2027 ／ 2nd order, 1,600 cartons (Contract No. OHF-2027-021)']])+'<table>'+cols([7,16,32,45])+'<tr><th>No.</th><th>Item</th><th>第10回（2 Dec）</th><th>改訂版</th></tr>'+it.map(function(r,j){return '<tr'+(r[3]?' class="chg"':'')+'><td>'+(j+1)+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</table><div class="note">オレンジの行＝「後出しで、あああ！」から直した行。</div>'}},
+{ep:2,s:'表示',lb:'ラベル',kai:'第10・11回',t:'日本語ラベル',head:'あなたがデザインしたラベル',pic:function(){return labelSvg()},own:'company',a:4,rows:function(){return [['名称','みかん・シラップづけ（ライト）'],['原材料名','みかん、砂糖／酸味料'],['内容総量・固形量','425 g ・ 234 g'],['原産国名','中国'],['輸入者',coT()]]},
+ sh:function(i){return h('JAPANESE LABEL','日本語ラベルの版下（工場で印刷して、缶に貼る）')+'<div class="art">'+labelSvg()+'</div>'+kv([['名称','みかん・シラップづけ（ライト）'],['原材料名','みかん、砂糖／酸味料'],['内容総量','425 g'],['固形量','234 g'],['賞味期限','缶底に記載'],['保存方法','直射日光を避け、常温で保存'],['原産国名','中国'],['輸入者',q(i,co())+'<br>'+esc(val('addr'))]])+'<div class="note">JAN コードの番号、栄養成分の数字、ブランド名は授業用の例。</div>'}},
+{ep:3,s:'信用',lb:'L/C',kai:'第10回',t:'L/C 開設依頼書',head:'To: '+BANK+'　10 February 2027',a:5,rows:function(){return [['Applicant',coT()],['Beneficiary',OHF],['Amount','USD 14,400.00（値引き後）'],['Latest shipment','15 March 2027'],['Expiry','30 March 2027'],['B/L made out','TO ORDER'],['B/L（つづき）','Blank endorsed, freight prepaid'],['Insurance','To be covered by the Applicant']]},
+ sh:function(i){return h('APPLICATION FOR OPENING L/C','信用状発行依頼書　To: '+BANK+'　Date: 10 February 2027')+kv([['Form of credit','IRREVOCABLE DOCUMENTARY CREDIT, available by draft at sight for 100% of net invoice value'],['Applicant（申請者）',co()+'<br>'+esc(val('addr'))],['Beneficiary（受益者）',OHF+', Shanghai, China'],['Amount（金額）','USD 14,400.00 (U.S. DOLLARS FOURTEEN THOUSAND FOUR HUNDRED ONLY)'],['Latest shipment','15 March 2027'],['Expiry（有効期限）','30 March 2027'],['Shipment','From Shanghai, China to Shimizu, Japan<br>Partial shipment: NOT ALLOWED　Transhipment: NOT ALLOWED'],['Goods',"Canned Mandarin Oranges, 1,600 cartons, USD 9.50 per carton CFR Shimizu, less credit USD 800.00, as per Sales Contract No. OHF-2027-021"],['Documents required','- Commercial Invoice in triplicate<br>- Full set of clean on board B/L made out '+q(i,'TO ORDER')+' and blank endorsed, freight prepaid, notify applicant<br>- Packing List in duplicate'],['Insurance','To be covered by the Applicant'],['Presentation','Within 15 days after shipment, but within the validity of the credit'],['Signature',sgI()+'<br>'+co()]])+(ok[i]?'<div class="tr"><span class="stamp">ISSUED<small>L/C No. HCB-LC-2702-0121</small><small>10 FEB 2027　HARBOR CITY BANK</small></span></div>':'')}},
+{ep:3,s:'保険',lb:'保険',kai:'第11回',t:'保険証券',head:'MARINE INSURANCE POLICY　No. HMI-2703-0112',a:4,pre:'USD',rows:function(){return [['Assured',coT()],['Vessel','SURUGA BRIDGE Voy. 2710E（12 Mar）'],['From / To','Shanghai → Shimizu'],['Conditions','All Risks'],['Amount Insured（CFR 15,200 × 110%）','16,720.00'],['Premium（0.1%）','USD 16.72']]},
+ sh:function(i){return h('MARINE INSURANCE POLICY','HARBOR MARINE INSURANCE CO., LTD.　　Policy No. HMI-2703-0112')+kv([['Assured（被保険者）',co()],['Vessel ／ Sailing on','SURUGA BRIDGE Voy. 2710E ／ MARCH 12, 2027'],['From ／ To','SHANGHAI, CHINA → SHIMIZU, JAPAN'],['Subject-matter insured','1,600 CTNS CANNED MANDARIN ORANGES'],['Amount Insured（保険金額）','USD '+q(i,'16,720.00')+'（CFR 15,200 × 110%）'],['Conditions','ALL RISKS'],['Premium（保険料）','USD 16.72（0.1%）'],['B/L No.',BLNO]])+'<div class="box">予定保険を申し込み → 船積通知で本船が決まる → 確定 → この保険証券が届く。<br>守ってくれるのは、上海で船に積んだときから。</div>'}},
+{ep:4,s:'外箱',lb:'外箱',kai:'第11回',t:'外箱の版下',head:'CARTON ARTWORK（黒1色刷り）',pic:function(){return cartonSvg()},a:1,rows:function(){return [['ブランド',brand()],['荷印（菱形の中の文字）',ini()],['荷印の下','SHIMIZU　C/NO. 1-1600'],['入数','425 g × 24 cans'],['ITF（外箱）',ITFN]]},
+ sh:function(i){return h('LABEL &amp; CARTON ARTWORK','ラベル完成版と外箱の版下（'+OHF+' の工場へ）')+'<h4>① 缶のラベル（フルカラー）</h4><div class="art">'+labelSvg()+'</div><h4>② 外箱（黒1色刷り）</h4><div class="art" style="width:78%;margin:auto">'+cartonSvg()+'</div>'+kv([['荷印（菱形の中）',q(i,esc(ini()))],['JAN（缶・お店のレジが読む）',JAN],['ITF（外箱・倉庫が読む）',ITFN]])}},
+{ep:4,s:'保証',lb:'L/G',kai:'第11回',t:'L/G（保証状）',head:'LETTER OF GUARANTEE　March 15, 2027',own:'ceo',a:5,rows:function(){return [['To',LINE],['Vessel ／ B/L No.','SURUGA BRIDGE 2710E ／ '+BLNO],['約束','B/L が届いたら、必ず出します'],['Bank（保証）',BANK],['Importer',coT()],['署名（CEO）',val('ceo')]]},
+ sh:function(i){return h('LETTER OF GUARANTEE','保証状　　Date: March 15, 2027')+'<p>To: <b>'+LINE+'</b>, Shimizu Office</p><p>In consideration of your delivering the goods below without production of the bill of lading, we agree to indemnify you against any loss, and to surrender the bill of lading to you as soon as it reaches us.</p>'+kv([['Vessel ／ Voyage','SURUGA BRIDGE ／ 2710E'],['B/L No.',BLNO],['Port of Loading ／ Discharge','Shanghai, China ／ Shimizu, Japan'],['Goods','CANNED MANDARIN ORANGES　1,600 CTNS'],['Container ／ Seal',CNTR+' ／ '+SEAL]])+'<div class="two" style="margin-top:54px"><div style="border-top:1px solid #222;padding-top:5px">Importer（輸入者）<br>'+co()+'<br>'+q(i,esc(val('ceo')))+'</div><div style="border-top:1px solid #222;padding-top:5px">Bank（保証）<br>'+BANK+'</div></div>'}},
+{ep:4,s:'申告',lb:'輸入申告',kai:'第11回',t:'輸入申告の控え',head:'通関業者が NACCS で申告　16 March 2027',a:2,suf:'-190',rows:function(){return [['輸入者',coT()],['品名','Canned Mandarin Oranges'],['HS コード','2008.30'],['申告価格（CIF・円）','USD 15,216.00 × 162'],['課税価格','JPY 2,464,000'],['関税（23.8%）','JPY 586,400'],['消費税（8%）','JPY 244,000'],['前回の値引き 800.00','引かずに申告する']]},
+ sh:function(i){return h('IMPORT DECLARATION','輸入申告の控え（通関業者が NACCS で申告。授業用の簡易版）')+kv([['輸入者',co()+'<br>'+esc(val('addr'))],['申告者（通関業者）',FWD],['積出地 ／ 本船','Shanghai, China ／ SURUGA BRIDGE Voy. 2710E'],['品名','Canned Mandarin Oranges　1,600 ctn　19,200 kg'],['HS コード',q(i,'2008.30')+'-190（関税率 23.8%）'],['申告価格（CIF・円建て）','USD 15,216.00 × 162 ＝ JPY 2,464,992'],['前回の値引き USD 800.00','引かずに申告する（クレームの相殺は、課税価格から引けない）'],['課税価格（1,000円未満切り捨て）','JPY 2,464,000'],['関税（100円未満切り捨て）','JPY 586,400'],['消費税 8%（100円未満切り捨て）','JPY 244,000'],['納付額','<b>JPY 830,400</b>'],['審査区分','区分1（簡易審査）→ 納税 → 許可']])+(ok[i]?'<div class="tr"><span class="stamp">輸入許可<small>16 MAR 2027　税関</small></span></div>':'')}},
+{ep:4,s:'引取',lb:'D/O',kai:'第11回',t:'D/O（荷渡指図書）',head:'DELIVERY ORDER　March 15, 2027',a:2,rows:function(){return [['To','CY OPERATOR, SHIMIZU'],['Please deliver to',coT()],['Container No.',CNTR],['Seal No.',SEAL],['Packages','1,600 CTNS　19,200 KGS'],['Free Time','5 days（MAR 15 – MAR 19）']]},
+ sh:function(i){return h('DELIVERY ORDER','荷渡指図書　　'+LINE+'　　March 15, 2027')+kv([['To','CY OPERATOR, SHIMIZU'],['Please deliver to','<b>'+co()+'</b>'],['Vessel ／ Voyage','SURUGA BRIDGE ／ 2710E'],['B/L No.',BLNO],['Container No.',q(i,CNTR)],['Seal No.',SEAL],['Description of Goods','CANNED MANDARIN ORANGES'],['Packages','1,600 CTNS　19,200 KGS　27.000 M3'],['Free Time','5 DAYS (MAR 15 – MAR 19)'],['Issued by',LINE]])+(ok[i]?'<div class="tr"><span class="stamp">D/O<small>DELIVERY ORDER</small><small>15 MAR 2027　SURUGA BRIDGE</small></span></div>':'')}},
+{ep:5,s:'検品',lb:'検品記録',kai:'第12回',t:'検品の記録',head:'INSPECTION RECORD　March 16, 2027',a:3,suf:'cartons',rows:function(){return [['場所','弊社の倉庫（清水）'],['Seal','No. '+SEAL+'　船積通知と同じ・切られていない'],['開けた数','1,600 cartons'],['Dented cans（へこみ）','0'],['さび・膨らみ','0 cartons'],['写真','積み込みのとき・開けたとき（日時入り）'],['結果','合格。1,600 ctn 全部、売れる']]},
+ sh:function(i){return h('INSPECTION RECORD','検品の記録（'+co()+' の倉庫）')+kv([['Date ／ Place','March 16, 2027 ／ Shimizu, Japan'],['Contract No.','OHF-2027-021'],['B/L ／ Container',BLNO+' ／ '+CNTR],['Seal No.',SEAL+'（船積通知の番号と同じ。切られていない）']])+'<table>'+cols([36,26,38])+'<tr><th>Item</th><th class="num">1周目（19 Jan）</th><th class="num">2周目（16 Mar）</th></tr><tr><td>開けた数</td><td class="num">1,600 cartons</td><td class="num">1,600 cartons</td></tr><tr><td><b>Dented cans（へこみ）</b></td><td class="num">80 cartons（5.0%）</td><td class="num">'+q(i,'0')+' cartons</td></tr><tr><td>Rust / swelling（さび・膨らみ）</td><td class="num">0</td><td class="num">0</td></tr><tr><td>売れる数</td><td class="num">1,520 cartons</td><td class="num"><b>1,600 cartons</b></td></tr></table>'+kv([['Photos','Dated photos: loading at the factory / opening at our warehouse'],['品質要求書（改訂版）','No dents of any size / 積み込みの立ち会い / 封印番号を船積通知に書く → すべて守られた'],['Result','ACCEPTED（合格）']])+'<div class="sig">Inspected by: '+sgI()+'<br>for '+co()+'</div>'}},
+{ep:5,s:'利益',lb:'利益',kai:'第9〜12回',t:'取引の成績表（2周目）',head:'コンテナ1本　1,600 ctn',a:3,pre:'JPY',rows:function(){return [['売上','2,300 × 1,600 ＝ 3,680,000'],['原価','1,965 × 1,600 ＝ 3,144,000'],['前回の値引き','USD 800.00 ＝ 129,600'],['利益','665,600'],['1ケースの利益','JPY 416'],['1周目の見積もり','JPY 294,400'],['1周目（事故のあと）','JPY 72,000']]},
+ sh:function(i){var w=function(a,b,c){return '<tr><td>'+a+'</td><td class="num">'+b+'</td><td class="num">'+c+'</td></tr>'};return h('PROFIT REPORT','取引の成績表（'+co()+'）')+'<table>'+cols([36,40,24])+'<tr><th>2周目　コンテナ1本</th><th class="num">計算</th><th class="num">JPY</th></tr>'+w('売上','2,300 × 1,600 ctn','3,680,000')+w('原価','1,965 × 1,600 ctn','− 3,144,000')+w('前回の値引き','USD 800.00 × 162','＋ 129,600')+w('<b>利益</b>','1ケース 416 × 1,600 ctn',q(i,'665,600'))+'</table><table>'+cols([52,24,24])+'<tr><th>くらべる</th><th class="num">1ケース</th><th class="num">コンテナ1本</th></tr>'+w('1周目の見積もり','JPY 184','JPY 294,400')+w('1周目（へこみ 80 ctn のあと）','JPY 47','JPY 72,000')+w('<b>2周目</b>','<b>JPY 416</b>','<b>JPY 665,600</b>')+'</table>'+kv([['儲かった理由','① 仕入れを交渉した（USD 10.00 → 9.50）<br>② 売値を上げた（JPY 2,200 → 2,300）<br>③ 証拠で勝ち取った値引き USD 800.00 を差し引いた<br>④ 品質要求書を書き直して、へこみがゼロだった<br>※ 円安（158 → 162円）で原価は上がったが、①〜④で取り返した']])+'<div class="note">L/C の手数料などは含めない概算。「1周目（へこみのあと）」は、第11回までの費用を足した原価 2,045 と、売れた 1,520 ctn で計算。</div>'}},
+/* 輸出 */
+{ep:6,s:'原価',lb:'原価計算',kai:'第4・5回',t:'輸出原価計算（2周目）',head:'値段は据え置き　TTB 160円',a:6,pre:'JPY',rows:function(){return [['積める数','1,600 ctn（重さで決まる）'],['値段（据え置き）','FOB USD 17.07／CFR USD 17.70'],['レート（銀行が買う TTB）','円安。JPY 160（前回 158）'],['FOB を円に','17.07 × 160 ＝ JPY 2,731.2'],['仕入値','JPY 2,400.0'],['陸送・通関・THC','JPY 56.3'],['利益（1ケース）','274.9'],['1周目の利益','JPY 240.8']]},
+ sh:function(i){var w=function(a,b,c){return '<tr><td>'+a+'</td><td class="num">'+b+'</td><td class="num">'+c+'</td></tr>'};return h('EXPORT COST SHEET','輸出原価計算・2周目（1ケース）　'+co())+kv([['商品',GD],['積める数','<b>1,600 ctn</b>（容積から 1,958、重さから 1,666 → 100未満切り捨て）'],['値段','前回と同じ。FOB USD 17.07 ＋ 海上運賃 0.63 ＝ CFR USD 17.70']])+'<table>'+cols([46,27,27])+'<tr><th>1ケース</th><th class="num">1周目</th><th class="num">2周目</th></tr>'+w('レート（銀行が買う TTB）','JPY 158','JPY 160（円安）')+w('FOB USD 17.07 を円に','JPY 2,697.1','JPY 2,731.2')+w('仕入値','− JPY 2,400.0','− JPY 2,400.0')+w('陸送 45,000 ＋ 通関 15,000 ＋ THC 30,000（÷ 1,600）','− JPY 56.3','− JPY 56.3')+w('<b>利益</b>','JPY 240.8','JPY '+q(i,'274.9'))+'</table>'+kv([['コンテナ1本の利益','1周目 JPY 385,280　→　2周目 JPY 439,840'],['わかること','値段を上げなくても、円安なら、受け取ったドルが多くの円になる。輸入には逆風、輸出には追い風']])+'<div class="note">1周目は「仕入値 ＋ 利益 10% ＋ 諸掛り」÷ 158 で値段を決めた。2周目は値段を変えずに、円で手元にいくら残るかを見る。円は小数第1位。</div>'}},
+{ep:6,s:'申込',lb:'Offer',kai:'第5回',t:'OFFER',head:'To: '+SH+'　7 April 2027',a:2,pre:'USD',rows:function(){return [['Commodity','Canned Mandarin Oranges'],['Quantity','1,600 ctn'],['Unit Price（CFR Shanghai）','17.70'],['Total','USD 28,320.00'],['Quality',"As per seller's sample"],['Payment','T/T in advance（100%）'],['Shipment','By 31 May 2027'],['Validity','14 April 2027']]},
+ sh:function(i){return h('OFFER','Date: 7 April 2027')+'<table>'+'<tr><td style="width:50%">'+lb('To','<b>'+SH+'</b><br>'+SHA)+'</td><td>'+lb('From','<b>'+co()+'</b><br>Shizuoka, Japan')+'</td></tr></table><p>Dear Mr. Li Wei,</p><p>Thank you for your first order. For the second order, we are pleased to offer you the following goods:</p>'+kv([['Commodity',GD],['Quality',"As per seller's sample"],['Quantity','1,600 ctn (1 × 20ft container)'],['Unit Price','USD '+q(i,'17.70')+' per carton, CFR Shanghai, China'],['Total','USD 28,320.00'],['Shipment','By 31 May 2027'],['Payment','T/T in advance (100% before shipment)'],['Insurance','To be covered by the Buyer'],['Validity','14 April 2027']])+sig(sgE())}},
+{ep:7,s:'契約',lb:'契約書',kai:'第5回',t:'CONFIRMATION OF SALE（輸出の契約書）',head:'12 April 2027',a:5,pre:'USD',rows:function(){return [['Seller',coT()],['Buyer',SH],['Quality',"As per seller's sample"],['Quantity','1,600 cartons'],['Unit Price','USD 17.70 CFR Shanghai'],['Amount','28,320.00'],['Time of Shipment','By 31 May 2027'],['Payment','T/T in advance（100%）'],['Insurance','To be covered by the Buyer']]},
+ sh:function(i){return h('CONFIRMATION OF SALE','輸出の契約書　　Date: 12 April 2027')+parties('Seller')+'<td>'+lb('Buyer','<b>'+SH+'</b><br>'+SHA)+'</td></tr></table>'+kv([['Commodity &amp; Quality',"Canned Mandarin Oranges, 425 g × 24 cans<br>As per seller's sample"],['Quantity','1,600 cartons'],['Unit Price','USD 17.70 per carton'],['Amount','USD '+q(i,'28,320.00')],['Terms of Delivery','CFR Shanghai, China'],['Port of Shipment','Shimizu, Japan'],['Port of Destination','Shanghai, China'],['Time of Shipment','By 31 May 2027'],['Insurance','To be covered by the Buyer'],['Payment','T/T in advance (100% before shipment)']])+'<div class="two" style="margin-top:44px"><div style="border-top:1px solid #222;padding-top:5px">Buyer<br>'+SH+'</div><div style="border-top:1px solid #222;padding-top:5px">Seller　'+sgE()+'<br>'+co()+'</div></div>'}},
+{ep:8,s:'送状',lb:'Invoice',kai:'第6回',t:'COMMERCIAL INVOICE',head:function(){return 'No. '+P.invno+'　'+P.invdate},a:1,suf:'CO., LTD.',rows:function(){return [['Seller',coT()],['Sold to / Buyer','SH TRADING'],['Marks',P.m1+' ／ '+P.m2],['Description','Canned Mandarin Oranges'],['Quantity','1,600 ctn'],['Unit Price','USD 17.70 CFR Shanghai'],['TOTAL','USD 28,320.00'],['Payment','T/T in advance']]},
+ sh:function(i){return h('COMMERCIAL INVOICE','商業送り状')+inv()+parties('Seller')+'<td>'+lb('Sold to / Buyer',q(i,'SH TRADING')+' <b>CO., LTD.</b><br>'+SHA)+'</td></tr></table><table><tr><td>'+lb('Port of loading','Shimizu, Japan')+'</td><td>'+lb('Port of discharge','Shanghai, China')+'</td></tr><tr><td>'+lb('Terms of delivery','CFR Shanghai, China')+'</td><td>'+lb('Payment','T/T in advance (100% before shipment)')+'</td></tr><tr><td>'+lb('Contract date','12 April 2027')+'</td><td>'+lb('Shipment','By 31 May 2027')+'</td></tr></table><table>'+cols([16,34,15,17,18])+'<tr><th>Marks</th><th>Description of goods</th><th class="num">Quantity</th><th class="num">Unit price (USD/ctn)</th><th class="num">Amount (USD)</th></tr><tr><td>'+mk()+'</td><td>'+GD+'</td><td class="num">1,600 ctn</td><td class="num">17.70</td><td class="num">28,320.00</td></tr><tr><td colspan="4" class="num"><b>TOTAL</b></td><td class="num"><b>28,320.00</b></td></tr></table>'+sig(sgE())}},
+{ep:8,s:'包装',lb:'P/L',kai:'第6回',t:'PACKING LIST',head:function(){return 'Invoice No. '+P.invno},a:4,suf:'kg',rows:function(){return [['Sold to / Buyer',SH],[P.m1,'960 ctn　G.W. 11,520 kg　16.2 m³'],[P.m2,'640 ctn　G.W. 7,680 kg　10.8 m³'],['TOTAL  Net Weight','16,320 kg'],['TOTAL  Gross Weight','19,200'],['TOTAL  Measurement','27.0 m³']]},
+ sh:function(i){var l=function(m,c,n,g,v){return '<tr><td>'+esc(m)+'</td><td>'+GD+'</td><td class="num">'+c+' ctn</td><td class="num">'+n+'</td><td class="num">'+g+'</td><td class="num">'+v+'</td></tr>'};return h('PACKING LIST','梱包明細書')+inv()+parties('Seller')+'<td>'+lb('Sold to / Buyer','<b>'+SH+'</b><br>'+SHA)+'</td></tr></table><table><tr><td>'+lb('Port of loading','Shimizu, Japan')+'</td><td>'+lb('Port of discharge','Shanghai, China')+'</td></tr></table><table>'+cols([12,32,14,14,14,14])+'<tr><th>Marks</th><th>Description of goods</th><th class="num">Cartons</th><th class="num">N.W. (kg)</th><th class="num">G.W. (kg)</th><th class="num"><span style="font-size:11px">Measurement</span> (m³)</th></tr>'+l(P.m1,'960','9,792','11,520','16.2')+l(P.m2,'640','6,528','7,680','10.8')+'<tr><td colspan="2" class="num"><b>TOTAL</b></td><td class="num"><b>1,600 ctn</b></td><td class="num"><b>16,320</b></td><td class="num">'+q(i,'19,200')+'</td><td class="num"><b>27.0</b></td></tr></table><div class="box">Per carton: N.W. 10.2 kg ／ G.W. 12 kg ／ 0.01685 m³<br>Packed in: 1 × 20ft container</div>'+sig(sgE())}},
+{ep:8,s:'依頼',lb:'SI',kai:'第6回',t:'SHIPPING INSTRUCTIONS（船積み依頼書）',head:'To: Forwarder（乙仲）',a:4,rows:function(){return [['Shipper',coT()],['Consignee',SH],['Notify party',SH],['Port','Shimizu → Shanghai'],['Freight（CFR）','FREIGHT PREPAID'],['Marks',P.m1+' ／ '+P.m2],['Cartons ／ G.W.','1,600 ctn ／ 19,200 kg'],['B/L','3 originals']]},
+ sh:function(i){return h('SHIPPING INSTRUCTIONS','船積み依頼書　　To: '+FWD)+inv()+parties('Shipper')+'<td>'+lb('Consignee','<b>'+SH+'</b><br>'+SHA)+'</td></tr><tr><td>'+lb('Notify party','<b>'+SH+'</b><br>Attn: Mr. Li Wei')+'</td><td>'+lb('Freight',q(i,'FREIGHT PREPAID')+' (CFR)')+'</td></tr><tr><td>'+lb('Port of loading','Shimizu, Japan')+'</td><td>'+lb('Port of discharge','Shanghai, China')+'</td></tr><tr><td>'+lb('Container','1 × 20ft container')+'</td><td>'+lb('Shipment by','31 May 2027')+'</td></tr></table><table>'+cols([16,38,15,15,16])+'<tr><th>Marks</th><th>Description of goods</th><th class="num">Cartons</th><th class="num">G.W. (kg)</th><th class="num"><span style="font-size:11px">Measurement</span> (m³)</th></tr><tr><td>'+mk()+'</td><td>'+GD+'</td><td class="num">1,600 ctn</td><td class="num">19,200</td><td class="num">27.0</td></tr></table><div class="box">'+lb('B/L instructions','Bill of Lading: 3 originals, consignee as above.')+'</div>'+sig(sgE())}},
+{ep:9,s:'予約',lb:'Booking',kai:'第7回',t:'BOOKING CONFIRMATION（船の予約）',head:'Booking No. SZB-2705-0163',a:1,suf:'Voy. 2705W',rows:function(){return [['Shipper',coT()],['Vessel','SURUGA BRIDGE'],['CY Cut','19 May 2027'],['ETD','21 May 2027'],['ETA','24 May 2027'],['Container','1 × 20ft'],['Port','Shimizu → Shanghai']]},
+ sh:function(i){return h('BOOKING CONFIRMATION','船の予約の確認（乙仲 → 商社）')+'<table class="nb"><tr><td>'+lb('Booking No.','SZB-2705-0163')+'</td><td>'+lb('Date','12 May 2027')+'</td></tr></table>'+parties('To (Shipper)')+'<td>'+lb('From (Forwarder)',FWD)+'</td></tr></table><table><tr><td>'+lb('Vessel / Voyage',q(i,'SURUGA BRIDGE')+' / Voy. 2705W')+'</td><td>'+lb('CY Cut','19 May 2027')+'</td></tr><tr><td>'+lb('Port of loading','Shimizu, Japan')+'</td><td>'+lb('ETD','21 May 2027')+'</td></tr><tr><td>'+lb('Port of discharge','Shanghai, China')+'</td><td>'+lb('ETA','24 May 2027')+'</td></tr><tr><td>'+lb('Container','1 × 20ft dry container')+'</td><td>'+lb('Container No. / Seal No.','MKNU 2705213 / SZ 051527')+'</td></tr></table><table>'+cols([20,44,18,18])+'<tr><th>Marks</th><th>Description of goods</th><th class="num">Cartons</th><th class="num">G.W. (kg)</th></tr><tr><td>'+mk()+'</td><td>'+GDU+'</td><td class="num">1,600 ctn</td><td class="num">19,200</td></tr></table><div class="box">'+lb('Remarks','Please deliver the container to the CY (Shimizu) by the CY Cut. Shipment must be completed by 31 May 2027 (contract).')+'</div>'}},
+{ep:9,s:'許可',lb:'輸出申告',kai:'第7回',t:'輸出申告の控え',head:'乙仲が NACCS で申告　18 May 2027',a:4,pre:'JPY',rows:function(){return [['輸出者',coT()],['仕向地','Shanghai, China'],['申告の条件','FOB Shimizu（USD 17.07 × 1,600）'],['申告価格（USD）× レート','27,312.00 × 162'],['申告価格（円）','4,424,544'],['貨物','1,600 ctn ／ 19,200 kg']]},
+ sh:function(i){return h('EXPORT DECLARATION','輸出申告の控え（授業用の簡易版。実際は NACCS で申告します）')+parties('Exporter（輸出者）')+'<td>'+lb('Declarant（申告者・通関業者＝乙仲）',FWD)+'</td></tr><tr><td>'+lb('Destination（仕向地）','Shanghai, China')+'</td><td>'+lb('Vessel（積込予定船）','SURUGA BRIDGE / Voy. 2705W')+'</td></tr><tr><td>'+lb('Invoice No.',esc(P.invno))+'</td><td>'+lb('Container No.','MKNU 2705213')+'</td></tr></table><table>'+cols([40,18,20,22])+'<tr><th>Description（品名）</th><th class="num">Quantity</th><th class="num">Gross Weight</th><th class="num">Terms of value</th></tr><tr><td>'+GDU+'</td><td class="num">1,600 ctn</td><td class="num">19,200 kg</td><td class="num">FOB Shimizu</td></tr></table><table><tr><td>'+lb('FOB unit price','USD 17.07 / ctn')+'</td><td>'+lb('Declared value（申告価格・USD）','USD 27,312.00')+'</td></tr><tr><td>'+lb('Exchange rate（換算レート）','USD 1 = JPY 162')+'</td><td>'+lb('Declared value（申告価格・円）','JPY '+q(i,'4,424,544'))+'</td></tr></table><div class="box">'+lb('Note','Invoice amount (CFR Shanghai): USD 28,320.00. The declared value is FOB (ocean freight excluded).')+'</div>'+(ok[i]?'<div class="tr"><span class="stamp">輸出許可<small>EXPORT PERMIT</small></span></div>':'')}},
+{ep:10,s:'船荷',lb:'B/L',kai:'第7・8回',t:'BILL OF LADING（サレンダー）',head:'B/L No. SRBG27SHA0163　COPY',a:6,rows:function(){return [['Shipper',coT()],['Consignee',SH],['Vessel','SURUGA BRIDGE / 2705W'],['Container / Seal','MKNU 2705213 / SZ 051527'],['Freight','FREIGHT PREPAID'],['Shipped on board','21 May 2027'],['B/L の扱い','SURRENDERED']]},
+ sh:function(i){return '<span class="copy">COPY</span>'+h('BILL OF LADING','船荷証券（コピー・Non-negotiable）')+parties('Shipper')+'<td>'+lb('B/L No.','SRBG27SHA0163')+lb('Booking No.','SZB-2705-0163')+'</td></tr><tr><td>'+lb('Consignee','<b>'+SH+'</b><br>100 Example Road, Shanghai, China')+'</td><td>'+lb('Carrier',LINE)+lb('Forwarder',FWD)+'</td></tr></table><table><tr><td>'+lb('Ocean vessel / Voy. No.','SURUGA BRIDGE / 2705W')+'</td><td>'+lb('Port of loading','Shimizu, Japan')+'</td><td>'+lb('Port of discharge','Shanghai, China')+'</td></tr></table><table>'+cols([23,16,31,15,15])+'<tr><th>Container / Seal / Marks</th><th class="num">Packages</th><th>Description of goods</th><th class="num">Gross Weight</th><th class="num"><span style="font-size:11px">Measurement</span></th></tr><tr><td>MKNU 2705213<br>Seal SZ 051527<br>'+mk()+'</td><td class="num">1,600 CARTONS</td><td>1 × 20ft container<br>SHIPPER\'S LOAD &amp; COUNT<br>SAID TO CONTAIN:<br>'+GDU+'</td><td class="num">19,200 kg</td><td class="num">27.0 m³</td></tr></table><table><tr><td>'+lb('Freight','<b>FREIGHT PREPAID</b>')+'</td><td>'+lb('Number of original B/L','THREE (3)')+'</td></tr><tr><td>'+lb('Shipped on board','21 May 2027')+'</td><td>'+lb('Remarks','CLEAN ON BOARD')+'</td></tr></table>'+(ok[i]?'<div class="surr">SURRENDERED<small>Original B/L (3/3) collected at Shimizu<br>21 May 2027</small></div>':'<p>B/L の扱い：'+q(i,'')+'</p>')}},
+{ep:10,s:'通知',lb:'船積通知',kai:'第8回',t:'SHIPPING ADVICE（船積通知）',head:'Messrs. '+SH,a:1,suf:'May 2027',rows:function(){return [['Name of Vessel','SURUGA BRIDGE / Voy. 2705W'],['ETD（出港日）','21'],['Port','Shimizu → Shanghai'],['ETA（到着予定日）','24 May 2027'],['Packages','1,600 CARTONS'],['Remarks','Seal SZ 051527 ／ B/L SURRENDERED'],['Insurance','To be covered by the Buyer']]},
+ sh:function(i){return '<div style="border:2px solid #222;padding:8px;text-align:center;margin:0 90px 18px 40px"><b style="font-size:18px">'+co()+'</b><br>Shizuoka, Japan</div>'+h('SHIPPING ADVICE','船積通知')+'<div style="text-align:right">Date: 21 May 2027</div><div class="box" style="width:70%">Messrs.<br><b>'+SH+'</b><br>'+SHA+'</div><p>We are pleased to inform you that we have shipped your order as follows:</p>'+kv([['Name of Vessel','SURUGA BRIDGE / Voy. 2705W'],['ETD',q(i,'21')+' May 2027'],['Port of Loading','Shimizu, Japan'],['Port of Discharge','Shanghai, China'],['ETA','24 May 2027'],['Number of Packages','1,600 CARTONS（G.W. 19,200 kg / 27.0 m³）'],['Remarks','20F × 1 Container（MKNU 2705213 / Seal SZ 051527）<br>Marks: '+esc(P.m1)+', '+esc(P.m2)+'　Invoice No. '+esc(P.invno)+'<br>B/L No. SRBG27SHA0163（<b>SURRENDERED</b> at Shimizu）<br>Terms: CFR Shanghai (marine insurance to be covered by the Buyer)']])+'<p>Enclosed: copies of Invoice, Packing List and B/L (SURRENDERED)</p><p>We trust that this shipment will reach you in good order.</p>'+sig(sgE())}}
+];
+function inv(){return '<table class="nb"><tr><td>'+lb('Invoice No.',esc(P.invno))+'</td><td>'+lb('Date',esc(P.invdate))+'</td></tr></table>'}
+var EPS=[['輸入①','採算と交渉'],['輸入②','契約'],['輸入③','品質とラベル'],['輸入④','L/C と保険'],['輸入⑤','着いて引き取る'],['輸入⑥','検品と利益'],['輸出⑦','原価と Offer'],['輸出⑧','契約'],['輸出⑨','書類3枚'],['輸出⑩','船の予約と申告'],['輸出⑪','船積みと通知']];
+/* ===== 判定 ===== */
+function z(s){return String(s==null?'':s).replace(/[！-～]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/　/g,' ')}
+function norm(s){return z(s).toLowerCase().replace(/[\s,，、]/g,'').replace(/\.$/,'')}
+function want(d){return d.rows()[d.a][1]}
+function judge(d,v){var w=d.own?val(d.own):want(d);if(!norm(v))return 0;
+ if(!w)return 1;if(norm(v)===norm(w))return 2;
+ var isN=/^[\d,]+(\.\d+)?$/.test(w);if(isN&&/^\d+(\.\d*)?$/.test(norm(v))&&parseFloat(norm(v))===parseFloat(norm(w)))return 1;
+ return 0} /* 2＝すぐ完成　1＝打ち終わるのを待って完成 */
+var timer=null;
+function lastOf(i){return i===N-1||DOCS[i+1].ep!==DOCS[i].ep}
+function done(i,quiet){clearTimeout(timer);if(ok[i])return;ok[i]=true;tab=i;savePg();if(quiet)return;
+ var nx=ok.indexOf(false,i+1);if(nx<0)nx=ok.indexOf(false);open=nx;
+ var ae=document.activeElement;if(ae&&ae.blur)ae.blur();
+ render();pop(DOCS[i].s);
+ setTimeout(function(){var all=nx<0,t=all?$('certwrap'):(lastOf(i)?$('stop'+DOCS[i].ep):$('d'+nx));if(t)t.scrollIntoView({behavior:'smooth',block:all?'start':(lastOf(i)?'center':'start')})},650)}
+function pop(s){var p=$('pop');p.innerHTML='<div><span>'+s[0]+'</span><span>'+s[1]+'</span></div>';p.classList.add('on');setTimeout(function(){p.classList.remove('on')},760)}
+/* ===== 画面 ===== */
+function headT(d){return typeof d.head==='function'?d.head():d.head}
+function card(d,i){var st=ok[i]?'ok':(i===open?'cur':'');
+ var hd='<button class="hd" data-o="'+i+'" aria-expanded="'+(i===open)+'"><span class="n">'+(i+1)+'</span><span class="t">'+esc(d.t)+'</span>'+(ok[i]?'<span class="mk"><span>'+d.s[0]+'</span><span>'+d.s[1]+'</span></span>':'<span class="k">'+d.kai+'</span>')+'</button>',b='';
+ if(i===open){var rows=d.rows().map(function(r,j){
+   if(j===d.a&&!ok[i]){var ph=d.own?(val(d.own)||(d.own==='ceo'?'あなたの名前':'弊社の名前')):r[1];var nu=/^[\d,]+(\.\d+)?$/.test(ph);
+    return '<div class="r ask"><label class="k" for="in'+i+'">'+esc(r[0])+'</label><div class="iw">'+(d.pre?'<span>'+d.pre+'</span>':'')+'<input id="in'+i+'" data-i="'+i+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"'+(nu?' inputmode="decimal"':'')+' placeholder="'+esc(ph)+'">'+(d.suf?'<span>'+esc(d.suf)+'</span>':'')+'</div></div>'}
+   var v=j===d.a?(d.pre?d.pre+' ':'')+r[1]+(d.suf?(d.suf[0]==='-'?'':' ')+d.suf:''):r[1];
+   return '<div class="r'+(j===d.a?' got':'')+'"><span class="k">'+esc(r[0])+'</span><span class="v">'+esc(v||'＿＿＿')+'</span></div>'}).join('');
+  b='<div class="bd"><div class="paper"><div class="lh">'+esc(headT(d))+'</div>'+(d.pic?'<div class="pic">'+d.pic()+'</div>':'')+rows+'</div>'+(ok[i]?'':'<p class="tip">光っている所に、薄い字のとおり打とう</p><button class="g w" data-skip="'+i+'">この書類の答えを入れる</button>')+'</div>'}
+ if(ok[i])b+='<div class="done-a">📄 できた！<button data-pv="'+i+'">A4 で見る</button></div>';
+ return '<section class="doc '+st+'" id="d'+i+'">'+hd+b+'</section>'}
+function render(){var out='',le=-1;
+ DOCS.forEach(function(d,i){if(d.ep!==le){le=d.ep;out+='<div class="ep'+(le>5?' x':'')+'"><b>'+EPS[le][0]+'</b>'+EPS[le][1]+'</div>'}
+  out+=card(d,i);
+  if(lastOf(i)){var a=DOCS.every(function(x,j){return x.ep!==le||ok[j]});if(a&&i<N-1)out+='<div class="stop" id="stop'+le+'">ここまで。前のスクリーンを見てください<small>次は「'+EPS[le+1][0]+' '+EPS[le+1][1]+'」</small></div>';else out+='<div id="stop'+le+'"></div>'}});
+ $('eps').innerHTML=out;bind();renderPv();renderCert()}
+function bind(){
+ $('eps').querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){var i=+b.dataset.o;if(open===i&&!ok[i]){$("in"+i).focus();return}open=open===i?-1:i;if(open>=0)tab=open;render();var e=$('d'+i);if(e.getBoundingClientRect().top<50)e.scrollIntoView({block:'start'})}});
+ $('eps').querySelectorAll('[data-skip]').forEach(function(b){b.onclick=function(){fill(+b.dataset.skip);done(+b.dataset.skip)}});
+ $('eps').querySelectorAll('[data-pv]').forEach(function(b){b.onclick=function(){tab=+b.dataset.pv;renderPv();$('pvwrap').scrollIntoView({behavior:'smooth',block:'start'})}});
+ $('eps').querySelectorAll('input[data-i]').forEach(function(e){var i=+e.dataset.i,d=DOCS[i],comp=false;
+  function fin(){if(d.own&&!val(d.own)){$(d.own).value=z(e.value).trim();saveIn()}done(i)}
+  function chk(now){if(comp)return;clearTimeout(timer);var j=judge(d,e.value);if(j===2||(j===1&&now))fin();else if(j===1&&!(d.own&&!val(d.own)))timer=setTimeout(fin,1100)}
+  e.addEventListener('compositionstart',function(){comp=true});e.addEventListener('compositionend',function(){comp=false;chk(false)});
+  e.addEventListener('input',function(){chk(false)});e.addEventListener('keydown',function(k){if(k.key==='Enter'&&!k.isComposing&&k.keyCode!==229)chk(true)});e.addEventListener('change',function(){chk(true)})})}
+function fill(i){var d=DOCS[i];if(d.own&&!val(d.own)){$(d.own).value=d.own==='ceo'?'（名前）':'SHIZUOKA TRADING CO., LTD.';saveIn()}}
+function sheet(i){var d=DOCS[i];return '<div class="sheet">'+(ok[i]?'<div class="hk"><span>'+d.s[0]+'</span><span>'+d.s[1]+'</span></div>':'')+d.sh(i)+'<div class="ft"><span>貿易実務　第13回　総仕上げ（会社名・番号・日付は授業用）</span><span>'+(i+1)+' ／ '+N+'</span></div></div>'}
+function fit(){document.querySelectorAll('#pvs .pv').forEach(function(pv){var sh=pv.firstElementChild,w=pv.clientWidth;if(!w)return;var k=Math.min(1,w/794);sh.style.transform=k<1?'scale('+k+')':'';pv.style.height=k<1?Math.ceil(sh.offsetHeight*k)+'px':''})}
+window.addEventListener('resize',fit);
+function renderPv(){var t='';DOCS.forEach(function(d,i){if(i===0)t+='<div class="tg">輸入</div>';if(i===13)t+='<div class="tg">輸出</div>';t+='<button data-t="'+i+'" class="'+(i===tab?'on':(ok[i]?'':'nd'))+'">'+(i+1)+' '+esc(d.lb)+'</button>'});
+ $('tabs').innerHTML=t;$('tabs').querySelectorAll('button').forEach(function(b){b.onclick=function(){tab=+b.dataset.t;renderPv();$('pvwrap').scrollIntoView({behavior:'smooth',block:'start'})}});
+ $('pvs').innerHTML='<div class="pv">'+sheet(tab)+'</div>';fit()}
+var R=[-6,3,-3,5,-5,2,-4,6,-2,4];
+function grid(id,a,b){var g=$(id);if(!g.children.length)g.innerHTML=DOCS.slice(a,b).map(function(d,i){return '<div class="cell"><div class="seal" style="--r:'+R[i%10]+'deg"><span>'+d.s[0]+'</span><span>'+d.s[1]+'</span></div><div class="lb">'+esc(d.lb)+'</div></div>'}).join('');
+ [].forEach.call(g.children,function(c,i){c.classList.toggle('on',ok[a+i])})}
+function renderCert(){var n=ok.filter(Boolean).length,all=n===N;grid('gi',0,13);grid('ge',13,23);
+ $('cert').classList.toggle('done',all);$('cco').textContent=val('company')||'（会社名）';$('cceo').textContent=val('ceo')||'（名前）';
+ $('cs').textContent=all?'23個そろいました。よくやった！ 会社名と名前を確かめて、PDF で保存しよう。':'ハンコ '+n+'個。あと '+(N-n)+'個で完成です。途中でも PDF にできます。';
+ $('cnt').textContent=n+' ／ '+N;$('mini').innerHTML=ok.map(function(x,i){return '<i class="'+(x?'on':'')+'"></i>'+(i===12?'':'')}).join('')}
+/* ===== PDF ===== */
+function clr(){document.body.classList.remove('pdoc','pall');$('allp').innerHTML='';fit()}
+function pr(cls,title){document.body.classList.remove('pdoc','pall');if(cls)document.body.classList.add(cls);var old=document.title;document.title=title;try{window.print()}catch(e){}setTimeout(function(){document.title=old},1500)}
+window.addEventListener('afterprint',clr);
+function fn(){return (val('company').replace(/[^\w\-]+/g,'_').replace(/^_+|_+$/g,'')||'draft')}
+$('pdf1').onclick=function(){pr('pdoc','Doc'+(tab+1)+'_'+fn())};
+$('print').onclick=function(){pr('','Certificate_'+fn())};
+$('printAll').onclick=function(){if(ok.indexOf(true)<0)return;$('allp').innerHTML=ok.map(function(x,i){return x?'<div class="pv">'+sheet(i)+'</div>':''}).join('');pr('pall','Documents_'+fn())};
+$('back').onclick=function(){if(open<0)open=ok.indexOf(false);if(open<0){$('certwrap').scrollIntoView({behavior:'smooth'});return}render();$('d'+open).scrollIntoView({behavior:'smooth',block:'start'})};
+['company','ceo'].forEach(function(k){$(k).addEventListener('input',function(){saveIn();renderCert();renderPv()});$(k).addEventListener('change',function(){render()})});
+function fillAll(){for(var i=0;i<N;i++)if(!ok[i]){fill(i);done(i,true)}open=-1;render()}
+function reset(){ok=ok.map(function(){return false});open=0;tab=0;savePg();render()}
+$('hAll').onclick=function(){fillAll();$('certwrap').scrollIntoView({behavior:'smooth',block:'start'})};
+var armed=false;$('hReset').onclick=function(){if(!armed){armed=true;$('hm').textContent='ハンコが全部消えます。やり直すなら、もう一度押してください。';return}armed=false;$('hm').textContent='';reset();window.scrollTo(0,0)};
+load();
+if(teacher){$('tbar').style.display='block';$('tbar').innerHTML='先生用（保存しません）<br><button id="tA">全部入れる</button><button id="tC">空にする</button>';$('tA').onclick=fillAll;$('tC').onclick=reset}
+render();
+})();
+</script></body></html>
