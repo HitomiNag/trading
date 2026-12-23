@@ -59,7 +59,15 @@ button.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
 <body>
 <div class="wrap">
 <h1>原価計算表：自分の商品を輸出する</h1>
-<p class="sub"><b>年末年始の宿題</b>（第14回 1月13日までに）。売りたい商品の <b>仕入れ値・大きさ・重さ</b> を入れて <b>1箱の入数</b> を決めると、ジプン国（Pakpo）向けの値段が出ます。入れた数字は、このスマホの中だけに保存されます。</p>
+<p class="sub"><b>年末年始の宿題</b>（1月12日（火）23:59 までに、PDF を Forms から提出）。売りたい商品の <b>仕入れ値・大きさ・重さ</b> を入れて <b>1箱の入数</b> を決めると、ジプン国（Pakpo）向けの値段が出ます。入れた数字は、このスマホの中だけに保存されます。</p>
+
+<div class="card" id="cocard">
+<h2>あなたの会社名</h2>
+<label for="company">会社名（英語）</label>
+<input id="company" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="例：ORANGE TRADING CO., LTD." style="font-size:17px">
+<p class="hint" id="comsg"></p>
+<p class="hint">第14回のカタログと、第15回の「どの会社から買う？」のランキングに、この名前で出ます。本名は入れなくてかまいません。</p>
+</div>
 
 <div class="card">
 <h2>① 箱は全員同じ。中に入る数は、あなたの商品で決まる</h2>
@@ -129,7 +137,7 @@ button.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
 <p class="note">諸掛り・運賃は、みかん缶の輸出（第4〜8回）と同じ（コンテナ1本あたり）。箱の数だけ 1,000 箱。レートは自分で調べた今日の TTB。円は小数第1位、ドルはセントまで（四捨五入）。</p>
 </div>
 
-<div class="ans" id="ans">
+<div class="ans" id="ans"><div class="s" id="ansco" style="font-weight:bold;overflow-wrap:anywhere"></div>
 <div class="s">あなたの Offer の値段</div>
 <div class="p" id="big">USD —</div>
 <div class="s" id="bigs">per carton, CFR Pakpo, JITPUN</div>
@@ -145,7 +153,7 @@ button.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
 </div>
 </div>
 <script>
-var KEY='boeki14-genka-v1';var F=['item','cost','d1','d2','d3','wt','qty','ttb','ttbd'];
+var KEY='boeki14-genka-v1';var F=['company','item','cost','d1','d2','d3','wt','qty','ttb','ttbd'];
 var $=function(i){return document.getElementById(i)};
 function r1d(x){return Math.round(x*10)/10}
 function r2d(x){return Math.round((x+1e-9)*100)/100}
@@ -165,6 +173,7 @@ function sizes(){
   return out;
 }
 function calc(){
+  $('ansco').textContent=$('company').value.trim();
   var sz=sizes();
   var c=parseFloat($('cost').value), q=parseInt($('qty').value,10);
   var ids=['r1','r2','r3','r4','r5','r6','r7'];
@@ -190,9 +199,13 @@ function calc(){
 function save(){try{var o={};F.forEach(function(i){o[i]=$(i).value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d==='object'){F.forEach(function(i){$(i).value=(typeof d[i]==='string')?d[i]:''})}}catch(e){}}
 function confirmClr(){var el=$('clrnote');if(el.dataset.ok==='1'){el.dataset.ok='';el.textContent='';return true}el.dataset.ok='1';el.textContent='もう一度押すと、数字と写真が全部消えます。';return false}
-function clr(){if(!confirmClr())return;F.forEach(function(i){$(i).value=''});PH=[];try{localStorage.removeItem(KEY+'_photo')}catch(e){};phDraw();try{localStorage.removeItem(KEY)}catch(e){};calc()}
+function clr(){if(!confirmClr())return;F.forEach(function(i){if(i!=='company')$(i).value=''});PH=[];try{localStorage.removeItem(KEY+'_photo')}catch(e){};phDraw();try{localStorage.removeItem(KEY)}catch(e){};calc()}
 F.forEach(function(i){$(i).addEventListener('input',calc)});
-load();calc();
+function coLoad(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(d&&typeof d.company==='string'&&d.company.trim())return;
+  var ks=['boeki13-plan-v4_in','boeki13-plan-v3_in'].concat(['boeki12-claim-v1_in','boeki11-arrival-v1_in','boeki10-lc-v1_in','boeki9-import-v3_in','boeki9-import-v2_in','boeki8-advice-v1_in','boeki7-otsunaka-v1_in','boeki6-docs-v1_in']);
+  for(var i=0;i<ks.length;i++){try{var o=JSON.parse(localStorage.getItem(ks[i])||'null');if(o&&typeof o.company==='string'&&o.company.trim()){$('company').value=o.company.trim().slice(0,40);$('comsg').textContent='前の回の会社名を入れました。このままでも、変えてもかまいません。';return}}catch(e){}}}
+load();coLoad();calc();
 var PKEY=KEY+'_photo';var PH=[];
 function phLoad(){try{var d=JSON.parse(localStorage.getItem(PKEY)||'[]');if(Array.isArray(d))PH=d.filter(function(x){return typeof x==='string'&&x.indexOf('data:image/')===0}).slice(0,3)}catch(e){PH=[]}}
 function phSave(){try{localStorage.setItem(PKEY,JSON.stringify(PH));$('phw').textContent='';return true}catch(e){$('phw').textContent='写真を保存できませんでした（スマホの空きが足りない可能性）。1枚消してから入れ直してください。';return false}}
